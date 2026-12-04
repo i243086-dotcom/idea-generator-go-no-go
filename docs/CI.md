@@ -111,4 +111,15 @@ individual Docker requirements existed to remove. The merged aggregate workflow 
 Bash outcome combinations were verified. Actual API evidence and screenshot instructions:
 [protection evidence](evidence/phase1/member1/branch-protection/README.md); detailed
 [handoff](../AI_COORDINATION/handoffs/P1-BRANCH-PROTECTION.md). No bypass or PR merge was performed
-by the agent. This documentation update is local and not yet published.
+by the agent. The protection documentation/evidence was preserved and is included in the centralized Phase1 successor.
+
+## Centralized Phase1 successor
+
+The successor introduces all six runtime services; inventory automatically includes their image
+build/startup jobs. Root pytest now discovers184 passing backend cases including the native TCP
+five-service test against real disposable PostgreSQL/Redis. Native logs/results are retained in
+the Python-test artifact. Tests/review is a separately labeled/provenance-checked56-case adapter;
+the original private file remains unchanged and its harness failures are disclosed. No assertions
+were silently weakened. Local discovery/lint/types/image inventories and deployment results are
+in completion evidence. Final latest online checks are recorded in P1-COMPLETION handoff.
+The same eight mandatory check names remain unchanged; no protection/review relaxation needed.

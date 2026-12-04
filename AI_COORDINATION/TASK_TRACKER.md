@@ -31,3 +31,16 @@ omitted those services; expanded checks are locally verified against main and th
 reviewed head. Available task specifications/provenance are in tasks/. No full integration authorized.
 
 Verified repository facts: PR #2 merged as f6d4537 and PR #3 merged as b08e944; Phase 0 accepted for progression. Earlier Phase 0 rows/handoffs are historical snapshots, superseded by this note. Member 2 GitHub CLI installation is human-confirmed; its actual laptop version is not verifiable from this machine. Member 2 independent P1 report must remain untouched. No full integrated behavior is verified yet.
+
+## Superseding verified Phase1 status — 5 December2026
+
+| Task ID | Owner | Dependencies | Status | Branch | Issue | PR |
+|---|---|---|---|---|---|---|
+| P1-COMPLETION | Member1 (explicit coordinator takeover) | Member2 stopped c458b10; PR8 peer-approved/merged a2fbb63; main integrated | VERIFIED (local implementation/integration; human review pending) | feat/p1-completion | [9](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/9) | Publication recorded in completion handoff |
+| P1-CI-CORRECTION | Member1 | PR5 merged | VERIFIED (peer-approved/merged PR8) | fix/p1-ci-coverage |7|8|
+| P1-BRANCH-PROTECTION | Member1, administrator authorized | PR8 merged | VERIFIED (API) | Preserved in successor | Not separately created | Successor includes sanitized evidence |
+
+Earlier P1-M2 and integration-blocked rows describe historical pre-takeover state. P1-M2 handed
+over at c458b10; its PR6 remains open/unmerged, not approved. Authorized full integration now passed
+locally through actual services, without requiring the incomplete original PR6 merge. Human peer
+review/coordinator acceptance pending; no Phase2 task started. Full details: handoffs/P1-COMPLETION.md.

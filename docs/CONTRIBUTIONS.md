@@ -10,3 +10,10 @@ Official Guide Section 11.2 template; human hours and signatures must be supplie
 | Signature | PENDING: Syed Ayaan Haider must sign | PENDING: Shaheer Shoaib must sign |
 
 Member 1 coordinates integration/CI/CD and final report consolidation; both members review shared contracts, integrate, verify and understand the full system. Do not infer hours or reviews from generated text.
+
+5 December2026 correction: PRs2/3/5/8 were human-reviewed/merged (actual API records in handoffs).
+Member2 authored the original M3/M11/M13/rubric contribution through c458b10 on PR6; all commits
+are preserved. Coordinator then transferred remaining Phase1 fixes and integration to Member1.
+Member1's Codex session implemented those corrections and actual integration on feat/p1-completion.
+Successor human review remains pending; this does not claim Member2 authored the takeover changes
+or that Member1 originated preserved Member2 code. Hours and signatures remain for the humans.

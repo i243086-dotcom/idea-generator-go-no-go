@@ -1,0 +1,20 @@
+{
+  "total": 184,
+  "failed": 0,
+  "skipped": 0,
+  "by_module": {
+    "services.gateway.tests.test_gateway": 12,
+    "services.profile.tests.test_profile": 13,
+    "services.profile.tests.test_recovery": 2,
+    "tests.agentops.test_storage": 4,
+    "tests.ci.test_ci_scope": 2,
+    "tests.integration.test_native_workflow": 1,
+    "tests.orchestrator.test_runtime": 8,
+    "tests.review.test_adapter_provenance": 1,
+    "tests.review.test_phase1_acceptance": 56,
+    "tests.schemas.test_contracts": 22,
+    "tests.test_verdict": 3,
+    "tests.test_verdict_analysis": 4,
+    "tests.verdict.test_acceptance": 56
+  }
+}

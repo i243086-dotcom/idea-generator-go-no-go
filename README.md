@@ -66,3 +66,23 @@ Images must be tagged with the actual implementation commit for reviewable deplo
 Preserve foundation-check. New checks: python-lint, python-types, schema-check, python-tests (real Postgres/Redis), ui-check, docker-build (profile), docker-build (gateway), docker-build (ui), manifest-check. Ask administrator to require them once actual runs are green; human review remains mandatory. Retrieval gate/image scanning/Jenkins/nightly evaluation are future tasks, not dummy jobs.
 
 Each agent uses its task branch and own report. Member 2 reviews P1-M1; no self-approval or merge. Full integration requires both implementation PRs reviewed/merged and separate human authorization. No Phase 2 work is included. [Audit](docs/ENVIRONMENT_AUDIT.md), [screenshots](docs/SCREENSHOT_TRACKER.md), [AI log](docs/AI_USAGE_LOG.md) and [evidence](docs/evidence/phase1/member1/README.md) distinguish actual results from pending work.
+
+## Verified Phase1 thin workflow
+
+The centralized successor completes actual gateway/profile/orchestrator/verdict/AgenticOps/UI
+integration. Start with the documented ignored.env (never commit it), set IMAGE_TAG to a tested
+commit, then `docker compose build` and `docker compose up -d`. Open http://127.0.0.1:8080.
+Register/login, save a profile, enter an idea and Validate. M11 returns genuine INSUFFICIENT_EVIDENCE
+with six abstentions because retrieval/scoring are later work; no invented numerical scores.
+
+`python scripts/verify_phase1_runtime.py --mode compose --output .runtime/compose/results.json`
+creates synthetic checks and tests restart persistence. For existing dedicated kind, load the
+six SHA-tagged images and run `python -m scripts.deploy_p1 --tag <tested-sha>`; then use the probe's
+`--mode kubernetes`. Exact archive/import/validation commands are in
+[completion commands](docs/evidence/phase1/member1/completion/COMMANDS.md). Do not delete volumes.
+The probe targets only kind-idea-p1/idea-validator and restarts only three named project services.
+No browser-visible internal token; UI always uses the same-origin gateway proxy.
+
+Operational journal and trace PVCs require local filesystem locking (single-node deployment);
+PostgreSQL remains authoritative and Redis cache only. Details, actual tests/deployments and
+remaining future work: [completion handoff](AI_COORDINATION/handoffs/P1-COMPLETION.md).

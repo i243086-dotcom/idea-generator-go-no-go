@@ -1,7 +1,7 @@
 # CHATGPT HANDOFF REPORT
 
-Last updated: 4 December 2026 (Asia/Karachi).
-Current milestone: Phase 1 parallel implementation; reports remain separate until authorized integration.
+Last updated: 5 December 2026 (Asia/Karachi).
+Current milestone: authorized centralized Phase 1 completion and real integration; human review pending.
 Overall project status: IN PROGRESS
 
 Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b08e944 is accepted for progression. Member 2 GitHub CLI installation is human-confirmed; its exact laptop version is not verified here. Member 2 Phase 0 report below is preserved as a historical snapshot; its former pending-PR/tool notes are superseded by this correction. P1 task reports: AI_COORDINATION/handoffs/P1-M1.md and P1-M2.md (when supplied). Full integrated P1 behavior is not verified and requires a separate human-authorized continuation.
@@ -9,6 +9,8 @@ Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b0
 ---
 
 ## MEMBER 1 - CODEX 1
+
+Current authoritative Phase1 report: [P1-COMPLETION](handoffs/P1-COMPLETION.md). The coordinator authorized takeover after Member2 stopped at c458b10 and authorized full integration. 184 backend/8 UI tests and actual native/Compose/Kubernetes thin workflow/restart checks pass locally. Member2 original commits/report are preserved; PR6 remains open. Earlier paragraphs and both Phase0 reports below are historical snapshots. Latest successor publication/CI is recorded in the completion handoff.
 
 Current Member 1 continuation: shared CI correction only, branch fix/p1-ci-coverage, issue #7.
 Detailed separate report: [P1-CI-CORRECTION](handoffs/P1-CI-CORRECTION.md). PR #5 is merged;
@@ -112,27 +114,27 @@ historical snapshot; Member 2's independent section remains unchanged.
 
 ## INTEGRATION STATUS
 
-- Phase 0: PR #2 merged as f6d4537 and PR #3 as b08e944; accepted for progression.
-- Phase 1: separate P1-M1/P1-M2 branches and reports; no full integration or merge is claimed.
-- Verified P1-M1 subset results and limitations belong in AI_COORDINATION/handoffs/P1-M1.md; Member 2 report remains independently owned.
-- Full M3/M11/M13 wiring and validation/trace integration are blocked until both reviewed PRs merge and human authorizes a separate continuation. No Phase 2 work.
+- Phase0 accepted; PR5 merged; PR8 peer-approved/merged a2fbb63. Eight mandatory strict checks and prior protections API-verified.
+- Explicit coordinator authorization superseded the old prerequisite that PR6 be merged first. Successor feat/p1-completion preserves c458b10 and merges latest main; original PR6 remains open pending human supersession approval.
+- Phase1 local thin integration VERIFIED: real auth/profile/validate/M11 IE/persistent run/verdict/trace/SSE/replay/restart on native HTTP, Compose and kind/Calico.39 resources valid; eight project pods Ready. No real RAG/scoring/model output is claimed.
+- Tests/provenance/limitations/PR/check URLs: [completion handoff](handoffs/P1-COMPLETION.md) and [evidence](../docs/evidence/phase1/member1/completion/README.md).
+- Human review and coordinator acceptance remain pending. No agent approval/merge/bypass; no Phase2.
 
 ## DECISIONS REQUIRED FROM CHATGPT
 
-1. Phase 1 domain/contracts approved; tracked technical summary AI_COORDINATION/PHASE1_DECISIONS.md supersedes Phase 0 questions.
-2. Review both task reports/PRs before assigning integration; human confirms GCR cutoff and future GPU/hosted-provider availability. No paid resources provisioned.
+1. Review consolidated Phase1 results and single-node operational storage limitations (ADR004/005).
+2. Accept/reject the human-reviewed successor before any later-phase assignment. Confirm final GCR cutoff and future data/GPU/provider permissions separately.
 
 ## RECOMMENDED NEXT TASKS
 
 ### Member 1
-- Publish verified P1-M1 PR/handoff, then stop. Human administrator adds required checks; human review before merge.
+- Finish successor publication/check verification, then stop. No further phase without coordinator prompt.
 
 ### Member 2
-- Follow independent P1-M2 prompt; preserve its report and await reviewed integration authorization.
+- Personally review the successor. Confirm with human owner when original PR6 may close as superseded; preserve contribution authorship.
 
 ## OVERALL COMPLETION STATUS
 
-- Completed requirements: Phase 0 foundation/readiness accepted; P1 task work is recorded separately.
-- Remaining requirements: reviewed P1 integration and all later data/model/workflow/platform/submission requirements.
-- Current blockers: human PR review, required-check configuration, real cross-branch integration authorization.
-- Milestone acceptance criteria met: Phase 0 YES; Phase 1 NO until reviewed integration tests pass.
+- Phase0 accepted. Phase1 mandatory local implementation/integration checks pass; reviewed successor merge/coordinator acceptance pending.
+- The semester project remains incomplete: real corpus/RAG/scoring/training/Discover/advanced Ops/Jenkins/scans/final report and human signatures/submission are later requirements.
+- Current external dependency: human peer review/merge. No requested free-tool installation blocker remains.
