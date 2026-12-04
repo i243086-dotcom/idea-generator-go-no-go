@@ -1,21 +1,21 @@
 # Requirements tracker
 
-Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both originals were read completely; they are not redistributed. Status values: NOT STARTED, IN PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED. Plans/proposals/placeholders do not satisfy functional requirements. Every requirement below remains NOT STARTED until its real assigned implementation begins; P0 artifacts have their own rows.
+Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both originals were read completely; they are not redistributed. Status values: NOT STARTED, IN PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED. Plans/proposals/placeholders do not satisfy functional requirements. Phase 1 statuses reflect the Member 1 subset only; full-module requirements remain IN PROGRESS where later work/integration is required. P0 and P1 artifact acceptance have separate rows.
 
 | ID | Source | Owner member | Requirement / acceptance | Status | Evidence required / location |
 |---|---|---|---|---|---|
-| U1 | Project Section 2 | 1+2 | Editable persisted profile changes recommendations | NOT STARTED | UI/API integration and real screenshots |
+| U1 | Project Section 2 | 1+2 | Editable persisted profile changes recommendations | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | U2 | Project Section 2 | 1+2 | Ranked Discover list with verdict and reason for niche/general request | NOT STARTED | UI/API integration and real screenshots |
-| U3 | Project Section 2 | 1+2 | Live agent, tool and spend progress | NOT STARTED | UI/API integration and real screenshots |
+| U3 | Project Section 2 | 1+2 | Live agent, tool and spend progress | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | U4 | Project Section 2 | 1+2 | Show cost and wait for approve/decline above budget | NOT STARTED | UI/API integration and real screenshots |
-| U5 | Project Section 2 | 1+2 | Validate own/generated idea and ask only result-changing clarifications | NOT STARTED | UI/API integration and real screenshots |
-| U6 | Project Section 2 | 1+2 | Verdict card: gates, six scores/evidence, weights, confidence and stability | NOT STARTED | UI/API integration and real screenshots |
+| U5 | Project Section 2 | 1+2 | Validate own/generated idea and ask only result-changing clarifications | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| U6 | Project Section 2 | 1+2 | Verdict card: gates, six scores/evidence, weights, confidence and stability | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | U7 | Project Section 2 | 1+2 | Concrete what-makes-GO changes; apply one, engine recomputes version 2 | NOT STARTED | UI/API integration and real screenshots |
 | U8 | Project Section 2 | 1+2 | Challenge rechecks evidence and defends or removes claim | NOT STARTED | UI/API integration and real screenshots |
 | U9 | Project Section 2 | 1+2 | Idea/version history and comparison across six dimensions | NOT STARTED | UI/API integration and real screenshots |
-| U10 | Project Section 2 | 1+2 | Insufficient-evidence card names missing information without guessing | NOT STARTED | UI/API integration and real screenshots |
-| M1 | Project Section 4 | 1 | Only public entrance, runtime API URL, login, rate limits, validation, chat/live progress/history, approval and component tests | NOT STARTED | Module tests, integration and module evidence |
-| M2 | Project Section 4 | 1 | Postgres users/profiles/ideas/versions/runs, Alembic migrations, routes-services-repositories layering, Redis profile/rubric-versioned keys and visible hits | NOT STARTED | Module tests, integration and module evidence |
+| U10 | Project Section 2 | 1+2 | Insufficient-evidence card names missing information without guessing | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| M1 | Project Section 4 | 1 | Only public entrance, runtime API URL, login, rate limits, validation, chat/live progress/history, approval and component tests | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| M2 | Project Section 4 | 1 | Postgres users/profiles/ideas/versions/runs, Alembic migrations, routes-services-repositories layering, Redis profile/rubric-versioned keys and visible hits | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | M3 | Project Section 4 | 2 | Testable Discover/Validate state machines, parallel agents, bounded retries/timeouts, budget pause/approval, selective rerun, traced decisions | NOT STARTED | Module tests, integration and module evidence |
 | M4 | Project Section 4 | 1 | At least three sources, scheduled CronJobs and on demand, per-source limits/failure handling, internet through M5 | NOT STARTED | Module tests, integration and module evidence |
 | M5 | Project Section 4 | 1 | Sole internet exit, connector allow-list/rates/robots/cache/sanitizer, NetworkPolicy enforcement | NOT STARTED | Module tests, integration and module evidence |
@@ -29,43 +29,43 @@ Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both o
 | M11 | Project Section 4 | 2 | Deterministic non-LLM gates/weights/thresholds/sensitivity/what-if; ConfigMap and every gate/edge tests | NOT STARTED | Module tests, integration and module evidence |
 | M12 | Project Section 4 | 2 | Claim evidence check, injection defense/fetched text as data, input rail, approval above budget | NOT STARTED | Module tests, integration and module evidence |
 | M13 | Project Section 4 | 2 | Per-run traces, budgets, prompt/rubric versions, evaluation/replay, drift and dashboard | NOT STARTED | Module tests, integration and module evidence |
-| M14 | Project Section 4 | 1 | Protected main, reviewed PRs/Actions, Jenkins delivery, individual Docker images, Kubernetes rollout/rollback | NOT STARTED | Module tests, integration and module evidence |
-| API-01 | Guide Section 3 | 1+2 | `POST /auth/register`: account creation | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-02 | Guide Section 3 | 1+2 | `POST /auth/login`: authentication | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-03 | Guide Section 3 | 1+2 | `GET /profile`: read profile | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-04 | Guide Section 3 | 1+2 | `PUT /profile`: edit/version profile | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-05 | Guide Section 3 | 1+2 | `POST /discover`: start Discover, run id | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-06 | Guide Section 3 | 1+2 | `POST /validate`: start Validate, run id | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-07 | Guide Section 3 | 1+2 | `GET /runs/{id}`: status and result | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-08 | Guide Section 3 | 1+2 | `GET /runs/{id}/events`: SSE/WebSocket progress | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-09 | Guide Section 3 | 1+2 | `POST /runs/{id}/answer`: clarification answer | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-10 | Guide Section 3 | 1+2 | `POST /runs/{id}/approve`: approve or decline expensive step | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-11 | Guide Section 3 | 1+2 | `POST /ideas/{id}/challenge`: claim challenge | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-12 | Guide Section 3 | 1+2 | `POST /ideas/{id}/whatif`: apply change/new version | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-13 | Guide Section 3 | 1+2 | `GET /ideas`: history | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-14 | Guide Section 3 | 1+2 | `GET /ideas/{id}/versions`: version list | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-15 | Guide Section 3 | 1+2 | `GET /compare`: two-idea comparison | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-16 | Guide Section 3 | 1+2 | `GET /metrics`: metrics | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-17 | Guide Section 3 | 1+2 | `M5 POST /fetch`: controlled external fetch | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-18 | Guide Section 3 | 1+2 | `M6 POST /search`: filtered ranked evidence | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-19 | Guide Section 3 | 1+2 | `M10 POST /score`: rubric/idea/evidence to dimension score | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-20 | Guide Section 3 | 1+2 | `M11 POST /verdict`: six scores/profile/config to verdict | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-21 | Guide Section 3 | 1+2 | `M11 POST /whatif`: deterministic what-if | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-22 | Guide Section 3 | 1+2 | `M12 POST /check`: claim support per evidence | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-23 | Guide Section 3 | 1+2 | `M13 POST /trace`: write trace | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-24 | Guide Section 3 | 1+2 | `M13 GET /runs/{id}/trace`: read trace | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-25 | Guide Section 3 | 1+2 | `All services GET /health`: liveness | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| API-26 | Guide Section 3 | 1+2 | `All services GET /ready`: readiness | NOT STARTED | Contract validation and real endpoint tests; schemas/CONTRACTS.md is proposal only |
-| DATA-01 | Guide Section 2 | 1+2 | Idea card minimum fields, dates, source/URL and cleaned text | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-02 | Guide Section 2 | 1+2 | Student profile minimum fields, skills/time/team/compute/goal/interests | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-03 | Guide Section 2 | 1+2 | Evidence item chunk/card identity, quote/provenance/retrieval timestamp | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-04 | Guide Section 2 | 1+2 | Dimension score six dimensions, 0-5 score, 0-1 confidence, features, real evidence ids, reason, rubric/model versions | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-05 | Guide Section 2 | 1+2 | Verdict minimum fields including gates, weights, thresholds, six scores, stability, weakest dimension, what-if, sensitivity, versions | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-06 | Guide Section 2 | 1+2 | Trace minimum fields including run/step/parent, kind/tool, input/output, tokens/cost/latency/retries/model/cache/error/timestamp | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-07 | Guide Section 2 | 1+2 | Define schemas once; repository JSON schemas validate every input and output | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-08 | Guide Section 2 | 1+2 | M2 persistence: users/profiles/ideas/versions/verdicts/scores/approvals/trace index/conversations | NOT STARTED | Schema validation, migrations and persistence integration |
+| M14 | Project Section 4 | 1 | Protected main, reviewed PRs/Actions, Jenkins delivery, individual Docker images, Kubernetes rollout/rollback | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-01 | Guide Section 3 | 1+2 | `POST /auth/register`: account creation | VERIFIED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-02 | Guide Section 3 | 1+2 | `POST /auth/login`: authentication | VERIFIED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-03 | Guide Section 3 | 1+2 | `GET /profile`: read profile | VERIFIED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-04 | Guide Section 3 | 1+2 | `PUT /profile`: edit/version profile | VERIFIED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-05 | Guide Section 3 | 1+2 | `POST /discover`: start Discover, run id | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-06 | Guide Section 3 | 1+2 | `POST /validate`: start Validate, run id | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-07 | Guide Section 3 | 1+2 | `GET /runs/{id}`: status and result | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-08 | Guide Section 3 | 1+2 | `GET /runs/{id}/events`: SSE/WebSocket progress | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-09 | Guide Section 3 | 1+2 | `POST /runs/{id}/answer`: clarification answer | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-10 | Guide Section 3 | 1+2 | `POST /runs/{id}/approve`: approve or decline expensive step | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-11 | Guide Section 3 | 1+2 | `POST /ideas/{id}/challenge`: claim challenge | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-12 | Guide Section 3 | 1+2 | `POST /ideas/{id}/whatif`: apply change/new version | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-13 | Guide Section 3 | 1+2 | `GET /ideas`: history | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-14 | Guide Section 3 | 1+2 | `GET /ideas/{id}/versions`: version list | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-15 | Guide Section 3 | 1+2 | `GET /compare`: two-idea comparison | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-16 | Guide Section 3 | 1+2 | `GET /metrics`: metrics | IMPLEMENTED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-17 | Guide Section 3 | 1+2 | `M5 POST /fetch`: controlled external fetch | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-18 | Guide Section 3 | 1+2 | `M6 POST /search`: filtered ranked evidence | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-19 | Guide Section 3 | 1+2 | `M10 POST /score`: rubric/idea/evidence to dimension score | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-20 | Guide Section 3 | 1+2 | `M11 POST /verdict`: six scores/profile/config to verdict | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-21 | Guide Section 3 | 1+2 | `M11 POST /whatif`: deterministic what-if | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-22 | Guide Section 3 | 1+2 | `M12 POST /check`: claim support per evidence | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-23 | Guide Section 3 | 1+2 | `M13 POST /trace`: write trace | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-24 | Guide Section 3 | 1+2 | `M13 GET /runs/{id}/trace`: read trace | NOT STARTED | Contract validation and real endpoint tests; Guide capability inventory; P1 schema subset approved |
+| API-25 | Guide Section 3 | 1+2 | `All services GET /health`: liveness | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| API-26 | Guide Section 3 | 1+2 | `All services GET /ready`: readiness | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-01 | Guide Section 2 | 1+2 | Idea card minimum fields, dates, source/URL and cleaned text | IMPLEMENTED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-02 | Guide Section 2 | 1+2 | Student profile minimum fields, skills/time/team/compute/goal/interests | VERIFIED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-03 | Guide Section 2 | 1+2 | Evidence item chunk/card identity, quote/provenance/retrieval timestamp | IMPLEMENTED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-04 | Guide Section 2 | 1+2 | Dimension score six dimensions, 0-5 score, 0-1 confidence, features, real evidence ids, reason, rubric/model versions | IMPLEMENTED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-05 | Guide Section 2 | 1+2 | Verdict minimum fields including gates, weights, thresholds, six scores, stability, weakest dimension, what-if, sensitivity, versions | IMPLEMENTED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-06 | Guide Section 2 | 1+2 | Trace minimum fields including run/step/parent, kind/tool, input/output, tokens/cost/latency/retries/model/cache/error/timestamp | IMPLEMENTED | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-07 | Guide Section 2 | 1+2 | Define schemas once; repository JSON schemas validate every input and output | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| DATA-08 | Guide Section 2 | 1+2 | M2 persistence: users/profiles/ideas/versions/verdicts/scores/approvals/trace index/conversations | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | DATA-09 | Guide Section 2 | 1+2 | KB persistence: cards/sources/chunks/embeddings/niches/monthly stats/ingestion runs; chunk-card/claim-card links | NOT STARTED | Schema validation, migrations and persistence integration |
-| DATA-10 | Guide Section 2 | 1+2 | Redis TTL caches only; trace/prompts/rubrics/eval files versioned or on volumes | NOT STARTED | Schema validation, migrations and persistence integration |
+| DATA-10 | Guide Section 2 | 1+2 | Redis TTL caches only; trace/prompts/rubrics/eval files versioned or on volumes | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | FLOW-01 | Project Section 3 | 2 | Discover profile/niche fit -> Ideator -> Gap Analyst -> Skeptic -> Critic -> Validate survivors -> ranked cards | NOT STARTED | State-machine and integration tests |
 | FLOW-02 | Project Section 3 | 2 | Discover debate capped at three rounds, supported defeats drop ideas | NOT STARTED | State-machine and integration tests |
 | FLOW-03 | Project Section 3 | 2 | Validate intake/clarify -> evidence/on-demand scout -> four parallel scorers -> computed features -> deterministic verdict -> challenge -> stability -> card/trace/cost | NOT STARTED | State-machine and integration tests |
@@ -118,32 +118,32 @@ Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both o
 | OPS-08 | Project M13; Guide Section 7 | 2 | Dashboard cost/verdict, latency/agent, cache, fallback, approvals and blocked injections | NOT STARTED | Real trace/replay/test/eval/drift/dashboard evidence |
 | OPS-09 | Project M13; Guide Section 7 | 2 | Recorded-response behavior tests: invalid scorer JSON, tool timeout, empty source, poisoned page | NOT STARTED | Real trace/replay/test/eval/drift/dashboard evidence |
 | PLAT-01 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Two members commit code and review each other; understand whole system | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-02 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Protected main, no direct push, PR-only, required checks and one other-member review | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-03 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | One issue per task linked PR; small task branches and conventional commits | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
+| PLAT-02 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Protected main, no direct push, PR-only, required checks and one other-member review | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-03 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | One issue per task linked PR; small task branches and conventional commits | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | PLAT-04 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Deliberate merge conflict resolved in PR, retain screenshot | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-05 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Compose local development; Kubernetes entire-system deployment | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-06 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | One independent module image, at least six distinct; own real Dockerfile; multi-stage/non-root/pinned | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-07 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Dockerignore; environment/ConfigMap config; SHA tags rather than latest-only; scans | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-08 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: lint and type checks | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-09 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: verdict/unit tests | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-10 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: UI component tests | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
+| PLAT-05 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Compose local development; Kubernetes entire-system deployment | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-06 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | One independent module image, at least six distinct; own real Dockerfile; multi-stage/non-root/pinned | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-07 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Dockerignore; environment/ConfigMap config; SHA tags rather than latest-only; scans | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-08 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: lint and type checks | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-09 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: verdict/unit tests | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-10 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: UI component tests | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | PLAT-11 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: retrieval gate versus measured baseline | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-12 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: Docker build and image vulnerability scan | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-13 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: Kubernetes manifest validation; all checks required | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
+| PLAT-12 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: Docker build and image vulnerability scan | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-13 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub Actions every PR: Kubernetes manifest validation; all checks required | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | PLAT-14 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Jenkins after merge: checkout/build/SHA tag/push registry/deploy test cluster/smoke | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
 | PLAT-15 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Jenkins nightly: full eval Job, compare stored baseline; fail stops promotion | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
 | PLAT-16 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Jenkins Docker/cluster access through credential store; laptop polling/tunnel considered | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
 | PLAT-17 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | GitHub repository has code/Dockerfiles/workflows/Jenkinsfile/k8s/data/training/rubrics/eval and runnable README | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-18 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Kubernetes enforcing CNI and default deny, DNS/internal flows explicitly allowed | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-19 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Only M5 internet egress including hosted model calls; UI gateway-only | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
+| PLAT-18 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Kubernetes enforcing CNI and default deny, DNS/internal flows explicitly allowed | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-19 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Only M5 internet egress including hosted model calls; UI gateway-only | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | PLAT-20 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Actual pod test: non-M5 denied; M5 allowed | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-21 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Deployments and Services per long-running module; scouts/ingestion CronJobs, eval/import Jobs | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-22 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Postgres/vector store PVC/StatefulSet; Redis persistence if selected | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-23 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | ConfigMaps weights/thresholds/budgets/rubrics, Secrets external keys/passwords | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-24 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Every service liveness/readiness; all workloads measured requests/limits via kubectl top | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
+| PLAT-21 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Deployments and Services per long-running module; scouts/ingestion CronJobs, eval/import Jobs | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-22 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Postgres/vector store PVC/StatefulSet; Redis persistence if selected | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-23 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | ConfigMaps weights/thresholds/budgets/rubrics, Secrets external keys/passwords | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
+| PLAT-24 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Every service liveness/readiness; all workloads measured requests/limits via kubectl top | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | PLAT-25 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | API HPA with metrics; whole-system pods running evidence | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
 | PLAT-26 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | RollingUpdate maxUnavailable 0; demonstrate rollout and rollback | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
-| PLAT-27 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | README reproducible complete startup commands when actual workloads exist | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
+| PLAT-27 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | README reproducible complete startup commands when actual workloads exist | IN PROGRESS | P1-M1 handoff/evidence; module-wide/later capabilities remain pending where noted |
 | PLAT-28 | Project Section 1/4/6; Guide Section 4/8/9 | 1+2 | Never commit secrets/private data/large model weights; public marking access | NOT STARTED | Actual PR/CI/Jenkins/image/cluster/config evidence |
 | SUB-01 | Project Section 6; Guide Section 11 | 1+2 | GCR submission includes accessible GitHub repository link | NOT STARTED | Final reviewed PDF, screenshots, log, DDRs, signed contribution table and GCR receipt |
 | SUB-02 | Project Section 6; Guide Section 11 | 1+2 | PDF <=10 pages excluding screenshots, exactly eight required sections | NOT STARTED | Final reviewed PDF, screenshots, log, DDRs, signed contribution table and GCR receipt |
@@ -169,4 +169,17 @@ Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both o
 | P0-B | Traceability, screenshots, report/log/DDR structure and handoff authored | IMPLEMENTED | This tracker and docs/ |
 | P0-C | Genuine foundation checker and PR workflow | VERIFIED | scripts/check_foundation.py; .github/workflows/foundation.yml |
 | P0-D | Local verification and sanitized evidence | VERIFIED | docs/evidence/phase0/member1/ |
-| P0-E | PR, human Member 2 review and coordinator decisions | IN PROGRESS | Task tracker and handoff; no merge authorized |
+| P0-E | PR, human Member 2 review and coordinator decisions | VERIFIED | PRs #2/#3 merged; baseline b08e944, coordinator accepted progression |
+
+## P1-M1 scoped acceptance
+
+| ID | Scope | Status | Evidence / limit |
+|---|---|---|---|
+| P1-SCHEMAS | Canonical Pydantic v2, JSON/TS exports and approved decisions | VERIFIED | 22 schema tests; exported schema check; fa6a2e1 early publication |
+| P1-PROFILE | Auth, versioned profile, owned transactional/idempotent runs, actual PG/Redis persistence | VERIFIED | Real PG/Redis tests and actual Compose browser auth/profile checks; later cache/history/approval requirements remain |
+| P1-GATEWAY | P1 HTTP adapters, auth, validation, rate limits, errors, SSE proxy | IMPLEMENTED | 12 isolated HTTP-contract tests; actual auth/profile through Compose; M3 integration pending |
+| P1-UI | Registration/login/profile/validation/status/verdict renderer | VERIFIED | 8 component/stream tests; real auth/profile desktop/mobile screenshots; real verdict display integration pending |
+| P1-COMPOSE | Real non-root application images and migration/dev subset | VERIFIED | Actual builds and browser checks; missing M3 correctly unready/unavailable |
+| P1-K8S | kind/Calico namespace/storage/policies/workload subset | VERIFIED | 30 valid resources; actual migration, auth/profile/run and policy probes passed; gateway unready until real M3 |
+| P1-CI | Genuine stable implemented-scope jobs, existing foundation retained | VERIFIED | All 10 actual PR checks passed on 68b6075; initial failures/corrections recorded |
+| P1-INTEGRATION | Real M3/M11/M13 wiring and full validation | BLOCKED | Requires both reviewed implementation PRs merged and separate human authorization; not executed |

@@ -1,6 +1,6 @@
 # Master plan
 
-Deadline: 6 December 2026, Asia/Karachi; submission cutoff time must be confirmed with GCR. This is an accelerated dependency-aware proposal, not a claim that the scope is feasible or completed. Only P0-M1 is currently authorized. Stop after each assigned milestone.
+Deadline: 6 December 2026, Asia/Karachi; submission cutoff time must be confirmed with GCR. This is an accelerated dependency-aware proposal, not a claim that the scope is feasible or completed. Phase 0 accepted at b08e944; P1-M1 and P1-M2 are authorized by separate coordinator prompts. Full integration continuation and Phase 2 are not authorized. Stop after each assigned milestone.
 
 | Window | Milestone | Dependencies | Member 1 scope | Member 2 scope | Exit evidence |
 |---|---|---|---|---|---|

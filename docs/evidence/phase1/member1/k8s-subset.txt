@@ -1,0 +1,20 @@
+NAME                                READY   STATUS      RESTARTS   AGE
+pod/gateway-6bd748b8d9-v5q52        0/1     Running     0          5m55s
+pod/gateway-7d469c44f6-nfvn4        0/1     Running     0          9m57s
+pod/postgres-0                      1/1     Running     0          20m
+pod/profile-6c95669bdc-mql69        1/1     Running     0          4m36s
+pod/profile-migrate-68b6075-8vkpr   0/1     Completed   0          5m54s
+pod/profile-migrate-6f9fe41-mr7gw   0/1     Completed   0          9m56s
+pod/profile-migrate-p1-dev-dqdp7    0/1     Error       0          20m
+pod/profile-migrate-p1-dev-hk6c9    0/1     Error       0          19m
+pod/profile-migrate-p1-dev-zstxq    0/1     Error       0          19m
+pod/redis-58b75cfc57-kgtbs          1/1     Running     0          20m
+pod/ui-cc6776dcc-jx6c4              1/1     Running     0          4m36s
+
+NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-postgres-0   Bound    pvc-29750490-dae1-4bcd-a7a3-c09383a67104   2Gi        RWO            standard       <unset>                 20m
+
+NAME                                STATUS     COMPLETIONS   DURATION   AGE
+job.batch/profile-migrate-68b6075   Complete   1/1           16s        5m54s
+job.batch/profile-migrate-6f9fe41   Complete   1/1           11s        9m56s
+job.batch/profile-migrate-p1-dev    Failed     0/1           20m        20m

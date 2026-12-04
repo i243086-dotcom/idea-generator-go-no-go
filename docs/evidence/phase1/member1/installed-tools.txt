@@ -1,0 +1,20 @@
+P1-M1 installed tools - actual command outputs, 4 December 2026 Asia/Karachi
+> py -3.12 --version
+Python 3.12.10
+> project node/npm
+v24.23.0
+11.21.3
+> kind / kubeconform / kubectl
+kind v0.33.0 go1.26.7 windows/amd64
+v0.6.7
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+> Docker and Compose
+Docker version 29.9.2, build a82e528
+Docker Compose version v5.6.1
+Root=/var/lib/docker MemoryBytes=8155463680
+> Git / gh
+git version 2.56.1.windows.1
+gh version 2.105.0 (2026-11-17)
+> current C:/D: free bytes
+[{"DeviceID":"C:","Size":188759404544,"FreeSpace":57980973056},{"DeviceID":"D:","Size":64486371328,"FreeSpace":16971198464}]

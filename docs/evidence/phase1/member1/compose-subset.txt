@@ -1,0 +1,7 @@
+NAME                    IMAGE                          COMMAND                  SERVICE    CREATED          STATUS                     PORTS
+idea-p1-m1-gateway-1    idea-gateway:68b6075           "uvicorn services.ga…"   gateway    7 minutes ago    Up 6 minutes (healthy)     8000/tcp
+idea-p1-m1-migrate-1    idea-profile:68b6075           "python -m alembic -…"   migrate    7 minutes ago    Exited (0) 6 minutes ago
+idea-p1-m1-postgres-1   pgvector/pgvector:0.8.0-pg17   "docker-entrypoint.s…"   postgres   22 minutes ago   Up 22 minutes (healthy)    127.0.0.1:55432->5432/tcp
+idea-p1-m1-profile-1    idea-profile:68b6075           "uvicorn services.pr…"   profile    7 minutes ago    Up 6 minutes (healthy)     8000/tcp
+idea-p1-m1-redis-1      redis:7.4.3-alpine             "docker-entrypoint.s…"   redis      22 minutes ago   Up 22 minutes (healthy)    127.0.0.1:56379->6379/tcp
+idea-p1-m1-ui-1         idea-ui:68b6075                "/docker-entrypoint.…"   ui         7 minutes ago    Up 6 minutes (healthy)     127.0.0.1:8080->8080/tcp

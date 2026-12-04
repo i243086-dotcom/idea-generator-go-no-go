@@ -15,4 +15,12 @@ Read all three local files under docs/requirements/: Project.md, Project_Guide.m
 11. Record tested implementation hash separately from later handoff-only commits; link issue, branch, PR and evidence. Share the consolidated handoff with the central ChatGPT coordinator.
 12. Keep modules independently deployable. All workload internet access, including hosted-model calls, goes through M5. M11 alone decides verdicts using deterministic code.
 
-P0-M1 creates foundation and proposed contracts only. No application modules, fake Dockerfiles, dummy tests or later-phase implementation. Do not interpret future plans as authorization to execute them.
+Phase 0 was accepted at main b08e944 (PRs #2/#3 merged). P1-M1 and P1-M2 are authorized by their explicit prompts and the local PHASE1_COORDINATOR_DECISIONS.md; read it completely before implementation. Approved tracked technical summary: AI_COORDINATION/PHASE1_DECISIONS.md. Original assignment requirements remain required.
+
+## Phase 1 installation and parallel work
+
+Routine free required tool/dependency installations from trusted official sources are authorized: inspect existing PATH/installations/storage first, pin compatible versions, use an isolated project venv, verify outcomes, preserve unrelated files/containers/volumes. Never weaken PowerShell security; use npm.cmd. Ask only for unavoidable UAC/login/restart/GUI/credential or denied-permission interaction. No paid services, destructive changes, model downloads or unrelated software.
+
+Member 1 alone edits schemas, shared docs/contracts/architecture/tracker, gateway/profile/ui, Compose/k8s/CI and integration infrastructure. Member 2 alone edits verdict/orchestrator/agentops, rubrics and engine-specific config/tests. Never duplicate schemas or change another member's files. Member 1 pushes canonical schemas early. For parallel work write separate AI_COORDINATION/handoffs/P1-M1.md and P1-M2.md, docs/report/fragments/P1-M1.md and P1-M2.md and member-specific evidence/AI logs; do not concurrently edit consolidated records.
+
+After both reviewed implementation PRs are merged, a separate human-authorized integration task will wire the actual Member 2 services, run end-to-end tests and consolidate handoffs/report. Do not run that continuation now. No Phase 2 work. Test doubles belong only in tests, never production. Stop after assigned implementation and PR.

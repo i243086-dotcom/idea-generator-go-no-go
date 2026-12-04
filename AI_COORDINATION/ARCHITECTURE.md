@@ -1,6 +1,6 @@
 # Architecture and ownership
 
-Status: proposed stack follows the assigned architecture; detailed contracts and ambiguous domain rules require central ChatGPT review. Nothing in this document claims services are implemented. Source: Project Sections 2-5; Guide Sections 2-10; coordination plan Section 7.
+Status: Phase 1 decisions approved by coordinator; see PHASE1_DECISIONS.md for the controlling technical summary. Implementation evidence is separate. Source: Project Sections 2-5; Guide Sections 2-10; coordination plan Section 7.
 
 ## Module and file ownership
 
@@ -40,7 +40,7 @@ Python 3.12, FastAPI, Pydantic JSON Schema, React/Vite/TypeScript, PostgreSQL wi
 
 Audited Python is 3.11.9; 3.12 is required before application runtime verification. Node/npm and kind are missing from PATH. Docker CLI/Compose exist but engine is stopped. No Kubernetes context. WSL2 is installed with stopped Ubuntu/docker-desktop distributions. Integrated Intel graphics is not evidence of CUDA support; plan free external GPU training, never claim local QLoRA readiness. CPU quantized serving is a proposed option with latency/resource measurements pending. 16 GB RAM and ~21.4 GiB free D: constrain images, datasets and weights. Smaller batches/quantized serving or externally provisioned compute require review; do not replace the mandated fine-tuned 1B-3B model with hosted-only scoring.
 
-Dependencies must be pinned during implementation after Python 3.12/Linux compatibility checks. pgvector avoids an additional vector database; changing to a dedicated vector store is an explicit alternative requiring review. CNI choice (Calico or Cilium) and compatible kind/Kubernetes versions remain pending; default kind networking alone must not be assumed to enforce policy. No unapproved system installation.
+Dependencies must be pinned during implementation after Python 3.12/Linux compatibility checks. pgvector avoids an additional vector database; changing to a dedicated vector store is an explicit alternative requiring review. Calico v3.33.1 on kind v0.33.0 / Kubernetes v1.36.4 is selected for P1; the default CNI is disabled. Actual readiness/enforcement results are in Phase 1 evidence. Routine official free tooling installation is authorized under AGENTS.md; preserve unrelated resources.
 
 ## Data and workflows
 
@@ -69,7 +69,7 @@ flowchart LR
 
 All modules emit telemetry to M13 (diagram shows representative edges). M2 stores users with password hashes, editable versioned profiles, ideas/versions, verdicts, scores, approvals, conversations and trace indexes in PostgreSQL. M6 owns cards, sources, ingestion runs, chunks/embeddings and metadata; M7 owns niches and monthly stats. Separate logical schemas/roles prevent cross-module writes. M2 and M6 expose APIs rather than sharing repositories. pgvector in PostgreSQL is the vector store; keyword indexes and vector retrieval fuse candidates before reranking. Cite chunk ids linked to cards and original URLs. Snapshot permitted public card data for reproducibility.
 
-Redis holds only TTL caches for verdict and retrieval, never authoritative records. Keys must include input/idea version, profile version, rubric version, engine/config/model versions and retrieval/corpus version as relevant; cache hits are visible in traces/UI. Alembic migrations are required; no migrations exist yet. Trace JSONL, permitted snapshots, model artifacts and evaluation results use volumes/artifact storage with retention and redaction; large model weights stay outside Git.
+Redis holds only TTL caches for verdict and retrieval, never authoritative records. Keys must include input/idea version, profile version, rubric version, engine/config/model versions and retrieval/corpus version as relevant; cache hits are visible in traces/UI. M2 has an initial Alembic migration for its application/session/run tables and pgvector extension; later KB migrations remain required. Trace JSONL, permitted snapshots, model artifacts and evaluation results use volumes/artifact storage with retention and redaction; large model weights stay outside Git.
 
 Discover: profile/niche request -> M7/M6 fit and trends -> M8 Ideator -> Gap Analyst -> Skeptic -> M12 supported objection check; loop at most three rounds, dropping defeated ideas -> survivors run Validate -> rank and show reason/verdict cards. Source text has an unclear last-step reference; use the explicit workflow table provisionally and ask coordinator if behavior differs.
 
@@ -77,7 +77,7 @@ Validate: idea/profile intake and result-changing clarifications -> M6 retrieval
 
 ## APIs and records
 
-See [complete proposed contract specification](../schemas/CONTRACTS.md), mapping every Guide Section 2 record and Section 3 capability. Every long-running service exposes /health for process liveness and /ready for dependency/model readiness. Jobs report completion/failure through Job status and telemetry; job probe conventions need review. Gateway authenticates/authorizes access, validates JSON, limits requests and proxies browser requests. Proposed internal authentication and retry/idempotency rules need review before implementation.
+See [shared contract specification](../schemas/CONTRACTS.md), mapping every Guide Section 2 record and Section 3 capability. Every long-running service exposes /health for process liveness and /ready for dependency/model readiness. Jobs report completion/failure through Job status and telemetry; job probe conventions need review. Gateway authenticates/authorizes access, validates JSON, limits requests and proxies browser requests. Approved P1 internal authentication and idempotency behavior are specified in schemas/CONTRACTS.md; future API extensions still require review.
 
 ## Model and external access
 
@@ -97,13 +97,10 @@ PRs: temporary foundation-check now. Later add lint/types, unit/verdict tests, U
 
 M13 records every decision/tool/model step under run_id with parent relationships, tokens, costs, latency, retries, errors, versions, cache and fallback flags. Redact sensitive inputs. M3 and M5 enforce token/page/step/cost caps before work and resume only on authorized approval; replay uses stored tool results. Version prompts/rubrics and evaluate changes. Dashboard shows cost/verdict, per-agent latency, cache hits, fallbacks, approvals and blocked injections. Evaluate verdict agreement/confusion, evidence/tool/budget/injection behavior using recorded model responses; invalid JSON, timeout, empty source and poisoned page cases are mandatory. After ingestion, report freshness, niche coverage and verdict-distribution drift.
 
-## Decisions requiring central ChatGPT review
+## Approved decisions and current phase
 
-1. Four agents/six dimensions: propose Demand -> demand_pain; Competition -> competition+differentiation; Feasibility -> feasibility+learning; Risk -> risk. Each dimension gets its own rubric, evidence and output, despite four parallel tasks. Learning assignment is not explicit in originals; pending approval.
-2. Floor versus threshold: prose says floor breach gives PIVOT and below T_no gives NO-GO; precedence conflicts for low score plus floor breach. Propose gates -> confidence -> score<T_no -> NO-GO -> floor breach -> PIVOT -> thresholds, but do not implement until reviewed.
-3. BORDERLINE: propose stability indicator only, retaining the four verdict enum values; supported by Guide record and worked example, whereas description diagram shows a BORDERLINE node. Coordinator must confirm.
-4. Sensitivity: diagram says weakest score, prose least confident; propose least confident (tie in fixed dimension order), clamp to 0-5, each of six weights +/-20% relative, redistribute proportionally across other weights, plus score +/-1, 14 independent runs, gates unchanged. Confirm joint perturbations, renormalization, tie rules and zero-weight handling.
-5. Budgets/abstention: propose durable awaiting_approval state before exceeding any cap, stated estimated incremental cost and single-use decision scoped to run/action. Decline stops expansion; existing sufficient evidence may proceed only if no additional budget required; missing score/evidence yields INSUFFICIENT_EVIDENCE. Confirm timeout/cancellation and hosted fallback approval behavior.
-6. Hard gates/confidence ordering and unknown gate results: evidence insufficiency first; legal/effort blockers and uncertainty behavior need explicit approval when simultaneous. Proposed abstention record must not invent six numeric scores.
-7. Minimum-change what-if: define search space and distance/cost function, infeasible hard-gate remediation and stable-GO target before implementation.
-8. Infrastructure decisions: CNI/version matrix, model/license/artifact store, source set (at least three permitted sources), M14 image inventory and offline training/import network exception.
+The original Phase 0 questions are resolved by [PHASE1_DECISIONS.md](PHASE1_DECISIONS.md): four-to-six mapping, gate/threshold precedence, unknown facts, BORDERLINE, sensitivity, challenge cap, what-if and approval/abstention semantics. That approved summary supersedes provisional wording above. Calico is selected; exact version and tested readiness are recorded with Phase 1 deployment evidence. P1 uses no RAG/scoring results: absent evidence is explicit abstention. Python tool state above is the historical Phase 0 audit, not current installation status.
+
+M2's PostgreSQL service owns profiles, secure auth/session records, immutable ideas/versions, runs, verdicts/dimension results, approvals, conversations and trace indexes. The gateway communicates with M2 and the real M3 over authenticated internal HTTP. Browser traffic enters UI/gateway only. P1 endpoints and deployment commands are in schemas/CONTRACTS.md and the root README. Only the implemented subset may be claimed deployed.
+
+Main b08e944 incorporates reviewed PRs #2/#3. P1-M1 and P1-M2 proceed separately. No full-system integration claim until both implementation PRs merge and the human authorizes a separate integration branch. Later Jenkins, data, model, full Ops, final egress/ingress/HPA and submission requirements remain mandatory.

@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "change": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Change",
+      "type": "string"
+    },
+    "hypothetical": {
+      "default": true,
+      "title": "Hypothetical",
+      "type": "boolean"
+    },
+    "new_score": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "le": 100,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "New Score"
+    },
+    "new_verdict": {
+      "anyOf": [
+        {
+          "enum": [
+            "GO",
+            "PIVOT",
+            "NO-GO",
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "New Verdict"
+    }
+  },
+  "required": [
+    "change",
+    "new_score",
+    "new_verdict"
+  ],
+  "title": "WhatIfSuggestion",
+  "type": "object"
+}

@@ -1,0 +1,133 @@
+{
+  "config": {
+    "engine_version": "test-v1",
+    "minimum_confidence": 0.5,
+    "profile_weights_version": "test-v1",
+    "rubric_set_version": "test-v1",
+    "thresholds": {
+      "T_go": 70,
+      "T_no": 50,
+      "floor": 1.5
+    },
+    "weights": {
+      "competition": 15,
+      "demand_pain": 15,
+      "differentiation": 15,
+      "feasibility": 25,
+      "learning": 20,
+      "risk": 10
+    }
+  },
+  "gate_facts": {
+    "duplicate_checked": false,
+    "duplicate_product": null,
+    "estimated_hours": null,
+    "evidence": [],
+    "legal_safety_blocker": null,
+    "risk_reason": null
+  },
+  "idea_id": "idea_fixture",
+  "profile": {
+    "compute": "laptop",
+    "goal": "portfolio",
+    "hours_per_week": 10,
+    "interests": [
+      "education"
+    ],
+    "profile_version": 1,
+    "skills": [
+      "python"
+    ],
+    "team_size": 2,
+    "user_id": "u_fixture",
+    "weeks_available": 12
+  },
+  "run_id": "run_fixture",
+  "scores": [
+    {
+      "confidence": null,
+      "dimension": "demand_pain",
+      "evidence_ids": [],
+      "features": {},
+      "missing_evidence": [
+        "TEST FIXTURE ONLY: no knowledge base"
+      ],
+      "model": null,
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": null,
+      "status": "abstained"
+    },
+    {
+      "confidence": null,
+      "dimension": "competition",
+      "evidence_ids": [],
+      "features": {},
+      "missing_evidence": [
+        "TEST FIXTURE ONLY: no knowledge base"
+      ],
+      "model": null,
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": null,
+      "status": "abstained"
+    },
+    {
+      "confidence": null,
+      "dimension": "differentiation",
+      "evidence_ids": [],
+      "features": {},
+      "missing_evidence": [
+        "TEST FIXTURE ONLY: no knowledge base"
+      ],
+      "model": null,
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": null,
+      "status": "abstained"
+    },
+    {
+      "confidence": null,
+      "dimension": "feasibility",
+      "evidence_ids": [],
+      "features": {},
+      "missing_evidence": [
+        "TEST FIXTURE ONLY: no knowledge base"
+      ],
+      "model": null,
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": null,
+      "status": "abstained"
+    },
+    {
+      "confidence": null,
+      "dimension": "risk",
+      "evidence_ids": [],
+      "features": {},
+      "missing_evidence": [
+        "TEST FIXTURE ONLY: no knowledge base"
+      ],
+      "model": null,
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": null,
+      "status": "abstained"
+    },
+    {
+      "confidence": null,
+      "dimension": "learning",
+      "evidence_ids": [],
+      "features": {},
+      "missing_evidence": [
+        "TEST FIXTURE ONLY: no knowledge base"
+      ],
+      "model": null,
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": null,
+      "status": "abstained"
+    }
+  ],
+  "version": 1
+}

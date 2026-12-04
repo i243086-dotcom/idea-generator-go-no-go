@@ -1,7 +1,7 @@
-# M1: gateway
+# M1 API Gateway
 
-Owner: Member 1.
+Member 1 owns this independent FastAPI entry point. Public Phase 1 routes are /auth/register, /auth/login, GET/PUT /profile, POST /validate, GET /runs/{id}, GET /runs/{id}/events and /metrics, plus /health and /ready. Every protected route verifies bearer access through the actual profile service and uses its trusted user ID. Canonical bodies reject browser identity/config overrides.
 
-Web UI and API Gateway; runtime API URL, auth, live progress, verdicts.
+Real HTTP calls use runtime PROFILE_URL / ORCHESTRATOR_URL and X-Internal-Token. Connect timeout 5s, read timeout 30s, no implicit retries/redirects. SSE retains Last-Event-ID and closes upstream streams on cancellation. Structured upstream errors and response schemas are validated; malformed/foreign-owner responses are rejected. 64 KiB request cap includes chunked requests. Per-IP fixed-window limits are bounded in memory (10 auth, 120 other requests/minute by default); replicas have independent counters. Do not claim distributed rate limiting or production workload identities.
 
-Phase 0 boundary placeholder only; no executable module, tests or image exists. Implement only after an explicit coordinator task and contract review. Each module must retain an independent image/deployment; jobs use their own images. Every long-running service requires /health and /ready. M1 UI lives in services/ui; gateway in services/gateway.
+/health is alive. /ready requires both actual profile and orchestrator readiness and correctly fails while M3 is absent. /metrics exposes only aggregate request/error/rate-limit counts, no identities/secrets. Application access logs are disabled; no credential body/header logging is added. Run tests in services/gateway/tests: MockTransport is a test-only double, not an orchestrator implementation. Actual full Validate/SSE integration awaits both reviewed branches and separate authorization.

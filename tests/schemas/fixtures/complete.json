@@ -1,0 +1,170 @@
+{
+  "config": {
+    "engine_version": "test-v1",
+    "minimum_confidence": 0.5,
+    "profile_weights_version": "test-v1",
+    "rubric_set_version": "test-v1",
+    "thresholds": {
+      "T_go": 70,
+      "T_no": 50,
+      "floor": 1.5
+    },
+    "weights": {
+      "competition": 15,
+      "demand_pain": 15,
+      "differentiation": 15,
+      "feasibility": 25,
+      "learning": 20,
+      "risk": 10
+    }
+  },
+  "gate_facts": {
+    "duplicate_checked": true,
+    "duplicate_product": null,
+    "estimated_hours": 100,
+    "evidence": [
+      {
+        "card_id": "card_fixture0",
+        "evidence_id": "card_fixture0#c0",
+        "platform": "fixture_a",
+        "quote": "TEST FIXTURE ONLY: not real source data",
+        "retrieved_at": "2026-12-04T12:00:00Z",
+        "source": "fixture",
+        "source_group_id": "fixture_group0",
+        "url": "https://example.com/test/0"
+      },
+      {
+        "card_id": "card_fixture1",
+        "evidence_id": "card_fixture1#c0",
+        "platform": "fixture_a",
+        "quote": "TEST FIXTURE ONLY: not real source data",
+        "retrieved_at": "2026-12-04T12:00:00Z",
+        "source": "fixture",
+        "source_group_id": "fixture_group1",
+        "url": "https://example.com/test/1"
+      },
+      {
+        "card_id": "card_fixture2",
+        "evidence_id": "card_fixture2#c0",
+        "platform": "fixture_b",
+        "quote": "TEST FIXTURE ONLY: not real source data",
+        "retrieved_at": "2026-12-04T12:00:00Z",
+        "source": "fixture",
+        "source_group_id": "fixture_group2",
+        "url": "https://example.com/test/2"
+      }
+    ],
+    "legal_safety_blocker": false,
+    "risk_reason": null
+  },
+  "idea_id": "idea_fixture",
+  "profile": {
+    "compute": "laptop",
+    "goal": "portfolio",
+    "hours_per_week": 10,
+    "interests": [
+      "education"
+    ],
+    "profile_version": 1,
+    "skills": [
+      "python"
+    ],
+    "team_size": 2,
+    "user_id": "u_fixture",
+    "weeks_available": 12
+  },
+  "run_id": "run_fixture",
+  "scores": [
+    {
+      "confidence": 0.8,
+      "dimension": "demand_pain",
+      "evidence_ids": [
+        "card_fixture0#c0"
+      ],
+      "features": {
+        "test_fixture": true
+      },
+      "model": "test-fixture",
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": 3.5,
+      "status": "scored"
+    },
+    {
+      "confidence": 0.8,
+      "dimension": "competition",
+      "evidence_ids": [
+        "card_fixture0#c0"
+      ],
+      "features": {
+        "test_fixture": true
+      },
+      "model": "test-fixture",
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": 2,
+      "status": "scored"
+    },
+    {
+      "confidence": 0.8,
+      "dimension": "differentiation",
+      "evidence_ids": [
+        "card_fixture0#c0"
+      ],
+      "features": {
+        "test_fixture": true
+      },
+      "model": "test-fixture",
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": 3,
+      "status": "scored"
+    },
+    {
+      "confidence": 0.8,
+      "dimension": "feasibility",
+      "evidence_ids": [
+        "card_fixture0#c0"
+      ],
+      "features": {
+        "test_fixture": true
+      },
+      "model": "test-fixture",
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": 4,
+      "status": "scored"
+    },
+    {
+      "confidence": 0.8,
+      "dimension": "risk",
+      "evidence_ids": [
+        "card_fixture0#c0"
+      ],
+      "features": {
+        "test_fixture": true
+      },
+      "model": "test-fixture",
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": 3.5,
+      "status": "scored"
+    },
+    {
+      "confidence": 0.8,
+      "dimension": "learning",
+      "evidence_ids": [
+        "card_fixture0#c0"
+      ],
+      "features": {
+        "test_fixture": true
+      },
+      "model": "test-fixture",
+      "reason": "TEST FIXTURE ONLY",
+      "rubric_version": "test-v1",
+      "score": 4.5,
+      "status": "scored"
+    }
+  ],
+  "version": 1
+}

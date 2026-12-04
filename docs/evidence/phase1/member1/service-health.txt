@@ -1,0 +1,5 @@
+PASS: gateway /health 200
+PASS: profile /ready 200
+PASS: gateway /metrics 200
+PASS: gateway /ready (M3 absent) 503
+PASS: UI /ready 200

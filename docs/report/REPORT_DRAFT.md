@@ -1,5 +1,7 @@
 # Report draft
 
+Historical Phase 0 draft; current P1-M1 verified subset results are in [its report fragment](fragments/P1-M1.md). Full report consolidation waits for reviewed implementation merges and authorized integration.
+
 CS4032; Syed Ayaan Haider 24i-3086 and Shaheer Shoaib 24i-3064. Draft only, 4 December 2026 (Asia/Karachi). Final PDF must be at most 10 pages excluding screenshots. Exactly the eight required report sections follow; all unmeasured content is pending.
 
 ## 1. summary and changes from the architecture above
