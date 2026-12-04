@@ -4,14 +4,19 @@ import json
 from collections import defaultdict
 from datetime import datetime, timezone
 import httpx
+import hmac
+import os
 from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from schemas.models import DIMENSIONS, DimensionAbstention, EngineConfig, GateFacts, InternalValidateInput, RunCreateRequest, RunPatch, RunRecord, RunStart, VerdictRequest, VerdictResult, TraceRecord
 
-PROFILE_URL="http://profile:8000"; VERDICT_URL="http://verdict:8000"; AGENTOPS_URL="http://agentops:8000"; INTERNAL_TOKEN="development-internal-token"
+PROFILE_URL=os.environ.get("PROFILE_URL", "http://profile:8000")
+VERDICT_URL=os.environ.get("VERDICT_URL", "http://verdict:8000")
+AGENTOPS_URL=os.environ.get("AGENTOPS_URL", "http://agentops:8000")
+INTERNAL_TOKEN=os.environ.get("INTERNAL_SERVICE_TOKEN")
 app=FastAPI(title="M3 Orchestrator"); events:dict[str,list[dict]]=defaultdict(list); tasks:dict[str,asyncio.Task]={}
 def auth(token:str):
-    if token!=INTERNAL_TOKEN: raise HTTPException(401,"invalid internal token")
+    if not INTERNAL_TOKEN or not hmac.compare_digest(token, INTERNAL_TOKEN): raise HTTPException(401,"invalid internal token")
     return {"X-Internal-Token":token}
 def emit(run_id,name,data): events[run_id].append({"id":len(events[run_id]),"event":name,"data":data,"ts":datetime.now(timezone.utc).isoformat()})
 def abstentions(): return [DimensionAbstention(dimension=d,missing_evidence=["knowledge base/scorer not implemented in P1"],reason="knowledge base/scorer not implemented in P1",rubric_version="r1",model=None) for d in DIMENSIONS]

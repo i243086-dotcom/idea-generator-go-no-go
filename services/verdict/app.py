@@ -1,7 +1,9 @@
 from __future__ import annotations
 from enum import Enum
 from typing import Literal
-from fastapi import FastAPI
+import hmac
+import os
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from schemas.models import VerdictRequest as CanonicalVerdictRequest, VerdictResult as CanonicalVerdictResult, Thresholds, Sensitivity, VerdictVersions, WhatIfSuggestion
 
@@ -62,10 +64,14 @@ def decide(req:Request)->Result:
     return Result(idea_id=req.idea_id,version=req.version,run_id=req.run_id,verdict=verdict,stability=None,score=score,confidence=conf,gates=gates,weights=req.config.weights,thresholds={"T_go":req.config.T_go,"T_no":req.config.T_no,"floor":req.config.floor},scores=req.scores,weakest_dimension=weakest,what_would_make_go=[],sensitivity={"runs":0,"flipped":0,"reason":"incomplete sensitivity input"},versions={"engine":req.config.engine_version,"rubrics":req.config.rubric_set_version,"profile_weights":req.config.profile_weights_version},gate_reasons=reasons,missing_evidence=missing,reason="; ".join(reasons))
 
 app=FastAPI(title="M11 Verdict Engine")
+TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN")
+def _auth(value: str | None) -> None:
+    if not TOKEN or not value or not hmac.compare_digest(value, TOKEN):
+        raise HTTPException(status_code=401, detail="invalid internal token")
 @app.get("/health")
 def health(): return {"status":"ok"}
 @app.get("/ready")
-def ready(): return {"status":"ready","engine_version":"m11@v1"}
+def ready(): return {"status":"ready","engine_version":"m11@v1"} if TOKEN else {"status":"not_ready","reason":"INTERNAL_SERVICE_TOKEN is not configured"}
 def decide_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
     local = Request(idea_id=req.idea_id, version=req.version, run_id=req.run_id,
         profile=Profile.model_validate(req.profile.model_dump()),
@@ -77,9 +83,15 @@ def decide_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
     return CanonicalVerdictResult(idea_id=result.idea_id,version=result.version,run_id=result.run_id,verdict=result.verdict,stability=result.stability,score=result.score,confidence=result.confidence,gates=gate_values,weights=dict(zip(DIMS,result.weights)),thresholds=thresholds,scores=req.scores,weakest_dimension=result.weakest_dimension,what_would_make_go=[],sensitivity=Sensitivity(runs=0,flipped=0,reason="sensitivity pending canonical engine completion"),versions=VerdictVersions(engine=local.config.engine_version,rubrics=local.config.rubric_set_version,profile_weights=local.config.profile_weights_version),gate_reasons=reasons,missing_evidence=result.missing_evidence,reason=result.reason or "insufficient evidence")
 
 @app.post("/verdict",response_model=CanonicalVerdictResult)
-def verdict(req:CanonicalVerdictRequest): return decide_canonical(req)
+def verdict(req:CanonicalVerdictRequest, x_internal_token: str | None = Header(default=None)):
+    _auth(x_internal_token)
+    return decide_canonical(req)
 
 @app.post("/legacy-verdict",response_model=Result)
-def legacy_verdict(req:Request): return decide(req)
+def legacy_verdict(req:Request, x_internal_token: str | None = Header(default=None)):
+    _auth(x_internal_token)
+    return decide(req)
 @app.post("/whatif")
-def whatif(req:Request): return {"suggestions":[],"reason":"counterfactual search is available after complete scored input; semantic changes require scorer rerun","hypothetical":True}
+def whatif(req:Request, x_internal_token: str | None = Header(default=None)):
+    _auth(x_internal_token)
+    return {"suggestions":[],"reason":"counterfactual search is available after complete scored input; semantic changes require scorer rerun","hypothetical":True}

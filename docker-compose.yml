@@ -67,6 +67,48 @@ services:
       timeout: 5s
       retries: 10
     mem_limit: 256m
+  verdict:
+    image: idea-verdict:${IMAGE_TAG:-p1-dev}
+    build: {context: ., dockerfile: services/verdict/Dockerfile}
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
+  orchestrator:
+    image: idea-orchestrator:${IMAGE_TAG:-p1-dev}
+    build: {context: ., dockerfile: services/orchestrator/Dockerfile}
+    environment:
+      PROFILE_URL: http://profile:8000
+      VERDICT_URL: http://verdict:8000
+      AGENTOPS_URL: http://agentops:8000
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
+    depends_on:
+      profile: {condition: service_healthy}
+      verdict: {condition: service_healthy}
+      agentops: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
+  agentops:
+    image: idea-agentops:${IMAGE_TAG:-p1-dev}
+    build: {context: ., dockerfile: services/agentops/Dockerfile}
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
+      TRACE_STORE: /var/lib/agentops/traces.jsonl
+    volumes: ["agentops-data:/var/lib/agentops"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
   ui:
     image: idea-ui:${IMAGE_TAG:-p1-dev}
     build: {context: ., dockerfile: services/ui/Dockerfile}
@@ -80,6 +122,7 @@ services:
     mem_limit: 128m
 volumes:
   postgres-data:
+  agentops-data:
 networks:
   default:
     internal: false
