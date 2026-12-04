@@ -1,1 +1,2 @@
-from .app import app as app, decide as decide
+from .app import app as app
+from .app import decide as decide

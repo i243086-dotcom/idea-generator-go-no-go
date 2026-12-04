@@ -267,7 +267,7 @@ def ready():
     )
 
 
-def decide_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
+def _base_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
     local = Request(
         idea_id=req.idea_id,
         version=req.version,
@@ -328,8 +328,19 @@ def decide_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
         ),
         gate_reasons=reasons,
         missing_evidence=result.missing_evidence,
-        reason=result.reason or "insufficient evidence",
+        reason=result.reason
+        or f"{result.verdict}: weighted score {result.score}; all gates evaluated",
     )
+
+
+def decide_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
+    from services.verdict.analysis import sensitivity
+
+    result = _base_canonical(req)
+    result.sensitivity = sensitivity(req, result, _base_canonical)
+    if result.sensitivity.runs:
+        result.stability = "BORDERLINE" if result.sensitivity.flipped else "STABLE"
+    return result
 
 
 @app.post("/verdict", response_model=CanonicalVerdictResult)
@@ -345,10 +356,8 @@ def legacy_verdict(req: Request, x_internal_token: str | None = Header(default=N
 
 
 @app.post("/whatif")
-def whatif(req: Request, x_internal_token: str | None = Header(default=None)):
+def whatif(req: CanonicalVerdictRequest, x_internal_token: str | None = Header(default=None)):
     _auth(x_internal_token)
-    return {
-        "suggestions": [],
-        "reason": "counterfactual search is available after complete scored input; semantic changes require scorer rerun",
-        "hypothetical": True,
-    }
+    from services.verdict.analysis import whatif as search
+
+    return search(req, _base_canonical)
