@@ -1,0 +1,6 @@
+2026-12-04 corrective implementation:
+- services/orchestrator/app.py now performs authenticated HTTP calls to M2 persistence, M11 /verdict, and M13 /trace, with queued/running/completed/failed transitions.
+- M3 emits terminal SSE events with JSON data and Last-Event-ID replay support.
+- services/agentops/app.py persists canonical TraceRecord values to traces.jsonl and requires the internal token on trace, run-trace, and metrics routes.
+- compileall: PASS using available Python 3.14 runtime.
+- pytest/lint/type/schema checks: NOT RUN in this agent runtime because pytest and the repository Python 3.12 interpreter are unavailable here. Collaborator-reported verdict regression result: 3 passed.
