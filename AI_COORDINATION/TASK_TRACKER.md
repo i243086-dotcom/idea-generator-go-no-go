@@ -5,7 +5,7 @@ Statuses: NOT STARTED, IN PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED. IMPLEMENTED 
 | Task ID | Owner | Scope | Dependencies | Status | Branch | Issue | PR |
 |---|---|---|---|---|---|---|---|
 | P0-M1 | Member 1 | Shared foundation, audit, contracts proposal, trackers and genuine CI | All three original documents | VERIFIED | feat/p0-m1-foundation | [#1](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/1) | [#2](https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/2) (human-reviewed and merged as `f6d4537`) |
-| P0-M2 | Member 2 | Environment readiness, assigned-module assessment and foundation/contract review | Merged P0-M1 foundation | VERIFIED | feat/p0-m2-readiness | Not created (`gh` unavailable) | Pending manual creation after push |
+| P0-M2 | Member 2 | Environment readiness, assigned-module assessment and foundation/contract review | Merged P0-M1 foundation | VERIFIED | feat/p0-m2-readiness | Not created (`gh` unavailable) | [Create PR manually](https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/new/feat/p0-m2-readiness) |
 | P0-REVIEW | Member 2 human + coordinator | Review foundation, architecture and unresolved semantics | P0-M1 PR | VERIFIED | PR review | #1 | [#2](https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/2) |
 | P1-CONTRACTS | Member 1 maintainer + Member 2 reviewer | Approve and implement versioned schemas | Coordinator approval; future prompt | NOT STARTED | Not assigned | Not created | Not created |
 | P1-INTEGRATION | Member 1 | Thin data/UI/platform path | Reviewed P0 and future assignment | NOT STARTED | Not assigned | Not created | Not created |
