@@ -1,6 +1,6 @@
-# Proposed shared JSON and API contracts
+# Shared JSON and API contracts
 
-Review state: PROPOSED, not implemented or approved. Source: Guide Sections 2 and 3. Member 1 maintains this specification; Member 2 reviews producer/consumer compatibility. Pydantic definitions and generated JSON Schemas will be implemented once, versioned here, and validated at every boundary after approval. All minimum fields below are retained. No sample is claimed as actual evidence.
+Review state: Phase 1 v1 approved in local coordinator decisions, summarized in AI_COORDINATION/PHASE1_DECISIONS.md. Canonical models and JSON export cover the P1 subset; future Guide capabilities remain required. The P1 section below supersedes historical proposals in the inventory. Source: Guide Sections 2 and 3. Member 1 maintains this specification; Member 2 reviews producer/consumer compatibility. Pydantic definitions and generated JSON Schemas will be implemented once, versioned here, and validated at every boundary after approval. All minimum fields below are retained. No sample is claimed as actual evidence.
 
 ## Common conventions proposed for review
 
@@ -62,3 +62,39 @@ Run-state proposal: queued, running, awaiting_answer, awaiting_approval, complet
 | API-26 | Every long-running service GET /ready | no secrets -> readiness or 503 | dependency/model availability |
 
 Internal M2 CRUD, M3 run/approval control, M7 analysis, M8 debate and M9 validation APIs still need explicit schemas before their tasks. This specification covers the Guide's minimum capabilities and does not claim to complete those extra APIs. All changes require central review before consumers lock semantics.
+
+## Approved Phase 1 v1 wire contract
+
+Canonical Python exports: schemas/__init__.py and schemas/models.py; generated JSON: schemas/json/. Reproduce with `python -m scripts.export_schemas`; verify with `--check`. ProfileUpdate forbids user_id and requires expected_version (0 creates); StudentProfile includes user_id/profile_version. Numeric score and abstention form status-discriminated DimensionResult; exactly six unique results required. Numeric evidence IDs must resolve to provided GateFacts.evidence; actual stored quote/provenance verification is later M6's responsibility. Test fixtures under tests/schemas/fixtures are explicitly synthetic and are not corpus evidence. Unknown values are null, never fabricated zero scores. All unknown fields are rejected; timestamps require timezone and normalize UTC.
+
+EngineConfig uses six named weights summing 100, Thresholds(T_go,T_no,floor), minimum_confidence, engine_version, rubric_set_version and profile_weights_version. VerdictResult preserves Guide minimum fields plus gate_reasons, missing_evidence and reason. Every gate is pass/fail/unknown. Incomplete scores require null aggregates/stability and zero sensitivity runs. Sensitivity scenarios use named structured records as exported; what-if suggestions explicitly identify hypothetical changes. TraceRecord has the Guide fields with optional versions/fallback/approval; unmeasured cost may be null. RunRecord stores immutable profile snapshot, idea/version/run IDs, state/result/error and timestamps. Public ValidateInput accepts only idea_text,title?,profile_version. InternalValidateInput/RunCreateRequest additionally require trusted user_id. RunPatch carries expected_state,state,result?,error?; completed requires result, failed requires error. Errors use ErrorResponse(error={code,message,retryable}, run_id?, request_id?). RunEvent has id,event,data,ts.
+
+All internal routes require X-Internal-Token. M1 checks public bearer access using POST /internal/auth/verify before forwarding a trusted user_id. Internal token comparison is constant-time; never put it in browser configuration or logs. Every service has GET /health and GET /ready. URL environment variables: PROFILE_URL, ORCHESTRATOR_URL, VERDICT_URL, AGENTOPS_URL. UI uses same-origin /api proxy; no localhost in built browser bundle.
+
+| Implementer | Route | Input -> response / semantics |
+|---|---|---|
+| Profile (M1 member) | POST /internal/auth/register | Credentials -> UserResponse {user_id}; 201, duplicate 409 |
+| Profile | POST /internal/auth/login | Credentials -> LoginResponse {access_token,token_type,expires_in}; bad credentials 401 |
+| Profile | POST /internal/auth/verify | VerifyRequest {access_token} -> UserResponse; expired/invalid 401 |
+| Profile | GET /internal/profiles/{user_id} | StudentProfile, or 404 |
+| Profile | PUT /internal/profiles/{user_id} | ProfileUpdate -> StudentProfile, stale expected_version 409 |
+| Profile | POST /internal/runs | RunCreateRequest + Idempotency-Key -> RunRecord; 201 new, 200 replay; same user/key with different payload 409; atomic idea/version/profile snapshot/run |
+| Profile | GET /internal/runs/{run_id}?user_id=... | RunRecord; cross-user requests indistinguishable from missing (404) |
+| Profile | PATCH /internal/runs/{run_id}?user_id=... | RunPatch -> RunRecord; transactional expected-state check and verdict/dimension persistence; terminal results immutable |
+| Orchestrator (Member 2) | POST /internal/validate | InternalValidateInput + Idempotency-Key -> RunStart (202); no duplicate scheduling |
+| Orchestrator | GET /internal/runs/{run_id}?user_id=... | persisted RunRecord |
+| Orchestrator | GET /internal/runs/{run_id}/events?user_id=... | ordered SSE IDs, Last-Event-ID; failed vs completed terminal events |
+| Verdict (Member 2) | POST /verdict, POST /whatif | canonical VerdictRequest -> VerdictResult / hypothetical suggestions; trusted local config |
+| AgentOps (Member 2) | POST /trace | TraceRecord -> {run_id,step_id}; durable deduplicated records |
+| AgentOps | GET /runs/{id}/trace, GET /metrics | {records,next_cursor} / redacted counts and timings |
+| Gateway | POST /auth/register, POST /auth/login | corresponding profile auth, internal prefix removed |
+| Gateway | GET /profile, PUT /profile | bearer verified user; body cannot replace identity |
+| Gateway | POST /validate | ValidateInput + Idempotency-Key -> RunStart (202), real M3 call |
+| Gateway | GET /runs/{id}, GET /runs/{id}/events | authenticated real M3 status/SSE; ownership and Last-Event-ID preserved |
+| Gateway | GET /metrics | own bounded request/error/rate-limit counters; no user or token data |
+
+Known transition graph for M2 persistence: queued -> running/failed/cancelled; running -> awaiting_answer/awaiting_approval/completed/failed/cancelled; awaiting states -> running/failed/cancelled. Terminal records cannot change. Same expected state is not an authorization to write an arbitrary next state. Conflicting run/result identities or owner/profile version return errors. Internal shared-token callers are trusted as classroom services; distinct workload identities remain a production limitation.
+
+P1 authentication uses short-lived bearer sessions; implementation details and expiry are documented with profile service. Password material and internal secrets come from env/Secrets. Retries are not automatic for unsafe mutations without an idempotency key. SSE uses authenticated fetch in the browser, never a token query parameter. Resource bounds and service timeouts are explicit implementation settings.
+
+All Guide capabilities outside this P1 table (Discover, challenge/what-if UI/history/compare, M5/M6/M10 etc.) remain required later. No competing M7/M8/M9 interfaces are introduced. Canonical schema updates are published on feat/p1-m1-application for inspection; integration still requires reviewed main and separate authorization.

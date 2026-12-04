@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "Thresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "T_go": {
+          "ge": 0,
+          "le": 100,
+          "title": "T Go",
+          "type": "number"
+        },
+        "T_no": {
+          "ge": 0,
+          "le": 100,
+          "title": "T No",
+          "type": "number"
+        },
+        "floor": {
+          "ge": 0,
+          "le": 5,
+          "title": "Floor",
+          "type": "number"
+        }
+      },
+      "required": [
+        "T_go",
+        "T_no",
+        "floor"
+      ],
+      "title": "Thresholds",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "engine_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "minimum_confidence": {
+      "ge": 0,
+      "le": 1,
+      "title": "Minimum Confidence",
+      "type": "number"
+    },
+    "profile_weights_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Profile Weights Version",
+      "type": "string"
+    },
+    "rubric_set_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Rubric Set Version",
+      "type": "string"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/Thresholds"
+    },
+    "weights": {
+      "additionalProperties": {
+        "ge": 0,
+        "le": 100,
+        "type": "number"
+      },
+      "propertyNames": {
+        "enum": [
+          "demand_pain",
+          "competition",
+          "differentiation",
+          "feasibility",
+          "risk",
+          "learning"
+        ]
+      },
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "required": [
+    "weights",
+    "thresholds",
+    "minimum_confidence",
+    "engine_version",
+    "rubric_set_version",
+    "profile_weights_version"
+  ],
+  "title": "EngineConfig",
+  "type": "object"
+}

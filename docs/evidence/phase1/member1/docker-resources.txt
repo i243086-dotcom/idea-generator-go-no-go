@@ -1,0 +1,6 @@
+idea-p1-m1-profile-1 CPU=99.48% Memory=78.45MiB / 384MiB
+idea-p1-m1-gateway-1 CPU=102.92% Memory=51.03MiB / 256MiB
+idea-p1-m1-ui-1 CPU=0.00% Memory=7.207MiB / 128MiB
+idea-p1-m1-postgres-1 CPU=33.76% Memory=49.99MiB / 512MiB
+idea-p1-m1-redis-1 CPU=1.58% Memory=17.25MiB / 128MiB
+idea-p1-control-plane CPU=213.68% Memory=1.979GiB / 7.595GiB

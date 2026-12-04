@@ -1,0 +1,19 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "gateway",
+    "namespace": "idea-validator"
+  },
+  "spec": {
+    "selector": {
+      "app": "gateway"
+    },
+    "ports": [
+      {
+        "port": 8000,
+        "targetPort": 8000
+      }
+    ]
+  }
+}

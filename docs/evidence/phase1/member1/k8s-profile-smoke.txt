@@ -1,0 +1,1 @@
+PASS: actual K8s profile readiness, registration/duplicate/login/verify, profile v1/v2/conflict, transactional run/replay/ownership/cancellation through gateway-pod HTTP. No orchestrator or verdict integration claimed; secrets withheld.

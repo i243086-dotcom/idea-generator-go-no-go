@@ -1,5 +1,7 @@
 # Environment audit and required setup
 
+**Current Phase 1 update:** Phase 0 rows/recommendations below are historical. Routine official free tool installation was authorized for P1 and performed; current actual versions are in docs/evidence/phase1/member1/installed-tools.txt and installation outcomes in AI_COORDINATION/handoffs/P1-M1.md. Python 3.12.10, Node 24.23.0/npm 11.21.3, kind 0.33.0, real Docker engine/Compose and kind/Calico subset now work. GitHub PRs #2/#3 are merged, baseline b08e944 accepted. Main still needs required status checks configured by administrator.
+
 Audited 4 December 2026, Asia/Karachi, in `D:\SCD_Project\idea-generator-go-no-go`. Actual sanitized command output: [environment.txt](evidence/phase0/member1/environment.txt). The first sandbox attempts denied Git metadata writes, network sockets and CIM queries; read-only/effect-scoped elevated retries succeeded. The initial sandbox authentication error was environmental, not evidence that the actual keyring login was invalid. No credentials, full environment dumps, machine identifiers or private requirement contents are stored.
 
 | Check | Observed result |
@@ -25,7 +27,7 @@ Audited 4 December 2026, Asia/Karachi, in `D:\SCD_Project\idea-generator-go-no-g
 | GPU | Intel UHD Graphics, reported AdapterRAM 1,073,741,824 bytes; shared-memory report does not imply dedicated CUDA VRAM. nvidia-smi not found |
 | Existing services/files | No application, manifests, dependency manifests, Compose, Jenkinsfile, model or service source on fetched main. Docker unavailable/no Kubernetes context: runtime services cannot be verified |
 
-## Exact human setup actions (not executed)
+## Historical Phase 0 setup recommendations (superseded by P1 authorization/outcomes)
 
 No system-wide installation was performed. Humans must approve and execute installations; restart terminals/VS Code after PATH changes. These actions prepare later phases and do not authorize module implementation.
 

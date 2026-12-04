@@ -1,0 +1,1 @@
+PASS: real UI registration/login, persisted profile v1/v2, desktop/mobile layout, genuine unavailable-orchestrator error, logout. No full validation integration claimed.

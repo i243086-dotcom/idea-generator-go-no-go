@@ -252,3 +252,11 @@ credentials*
 /kubeconfig*
 .DS_Store
 Thumbs.db
+
+# Local project tooling and runtime state
+.tools/
+.runtime/
+*.tsbuildinfo
+
+# Canonical input schema has field descriptions only, never credential values
+!/schemas/json/Credentials.json

@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "engine": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Engine",
+      "type": "string"
+    },
+    "profile_weights": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Profile Weights",
+      "type": "string"
+    },
+    "rubrics": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Rubrics",
+      "type": "string"
+    }
+  },
+  "required": [
+    "engine",
+    "rubrics",
+    "profile_weights"
+  ],
+  "title": "VerdictVersions",
+  "type": "object"
+}
