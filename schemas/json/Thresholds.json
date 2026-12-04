@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "T_go": {
+      "ge": 0,
+      "le": 100,
+      "title": "T Go",
+      "type": "number"
+    },
+    "T_no": {
+      "ge": 0,
+      "le": 100,
+      "title": "T No",
+      "type": "number"
+    },
+    "floor": {
+      "ge": 0,
+      "le": 5,
+      "title": "Floor",
+      "type": "number"
+    }
+  },
+  "required": [
+    "T_go",
+    "T_no",
+    "floor"
+  ],
+  "title": "Thresholds",
+  "type": "object"
+}

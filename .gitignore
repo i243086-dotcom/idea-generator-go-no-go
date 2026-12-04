@@ -252,3 +252,8 @@ credentials*
 /kubeconfig*
 .DS_Store
 Thumbs.db
+
+# Local project tooling and runtime state
+.tools/
+.runtime/
+*.tsbuildinfo

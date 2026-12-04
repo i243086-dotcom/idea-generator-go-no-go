@@ -1,6 +1,6 @@
 # Architecture and ownership
 
-Status: proposed stack follows the assigned architecture; detailed contracts and ambiguous domain rules require central ChatGPT review. Nothing in this document claims services are implemented. Source: Project Sections 2-5; Guide Sections 2-10; coordination plan Section 7.
+Status: Phase 1 decisions approved by coordinator; see PHASE1_DECISIONS.md for the controlling technical summary. Implementation evidence is separate. Source: Project Sections 2-5; Guide Sections 2-10; coordination plan Section 7.
 
 ## Module and file ownership
 
@@ -97,13 +97,10 @@ PRs: temporary foundation-check now. Later add lint/types, unit/verdict tests, U
 
 M13 records every decision/tool/model step under run_id with parent relationships, tokens, costs, latency, retries, errors, versions, cache and fallback flags. Redact sensitive inputs. M3 and M5 enforce token/page/step/cost caps before work and resume only on authorized approval; replay uses stored tool results. Version prompts/rubrics and evaluate changes. Dashboard shows cost/verdict, per-agent latency, cache hits, fallbacks, approvals and blocked injections. Evaluate verdict agreement/confusion, evidence/tool/budget/injection behavior using recorded model responses; invalid JSON, timeout, empty source and poisoned page cases are mandatory. After ingestion, report freshness, niche coverage and verdict-distribution drift.
 
-## Decisions requiring central ChatGPT review
+## Approved decisions and current phase
 
-1. Four agents/six dimensions: propose Demand -> demand_pain; Competition -> competition+differentiation; Feasibility -> feasibility+learning; Risk -> risk. Each dimension gets its own rubric, evidence and output, despite four parallel tasks. Learning assignment is not explicit in originals; pending approval.
-2. Floor versus threshold: prose says floor breach gives PIVOT and below T_no gives NO-GO; precedence conflicts for low score plus floor breach. Propose gates -> confidence -> score<T_no -> NO-GO -> floor breach -> PIVOT -> thresholds, but do not implement until reviewed.
-3. BORDERLINE: propose stability indicator only, retaining the four verdict enum values; supported by Guide record and worked example, whereas description diagram shows a BORDERLINE node. Coordinator must confirm.
-4. Sensitivity: diagram says weakest score, prose least confident; propose least confident (tie in fixed dimension order), clamp to 0-5, each of six weights +/-20% relative, redistribute proportionally across other weights, plus score +/-1, 14 independent runs, gates unchanged. Confirm joint perturbations, renormalization, tie rules and zero-weight handling.
-5. Budgets/abstention: propose durable awaiting_approval state before exceeding any cap, stated estimated incremental cost and single-use decision scoped to run/action. Decline stops expansion; existing sufficient evidence may proceed only if no additional budget required; missing score/evidence yields INSUFFICIENT_EVIDENCE. Confirm timeout/cancellation and hosted fallback approval behavior.
-6. Hard gates/confidence ordering and unknown gate results: evidence insufficiency first; legal/effort blockers and uncertainty behavior need explicit approval when simultaneous. Proposed abstention record must not invent six numeric scores.
-7. Minimum-change what-if: define search space and distance/cost function, infeasible hard-gate remediation and stable-GO target before implementation.
-8. Infrastructure decisions: CNI/version matrix, model/license/artifact store, source set (at least three permitted sources), M14 image inventory and offline training/import network exception.
+The original Phase 0 questions are resolved by [PHASE1_DECISIONS.md](PHASE1_DECISIONS.md): four-to-six mapping, gate/threshold precedence, unknown facts, BORDERLINE, sensitivity, challenge cap, what-if and approval/abstention semantics. That approved summary supersedes provisional wording above. Calico is selected; exact version and tested readiness are recorded with Phase 1 deployment evidence. P1 uses no RAG/scoring results: absent evidence is explicit abstention. Python tool state above is the historical Phase 0 audit, not current installation status.
+
+M2's PostgreSQL service owns profiles, secure auth/session records, immutable ideas/versions, runs, verdicts/dimension results, approvals, conversations and trace indexes. The gateway communicates with M2 and the real M3 over authenticated internal HTTP. Browser traffic enters UI/gateway only. P1 endpoints and deployment commands are in schemas/CONTRACTS.md and the root README. Only the implemented subset may be claimed deployed.
+
+Main b08e944 incorporates reviewed PRs #2/#3. P1-M1 and P1-M2 proceed separately. No full-system integration claim until both implementation PRs merge and the human authorizes a separate integration branch. Later Jenkins, data, model, full Ops, final egress/ingress/HPA and submission requirements remain mandatory.

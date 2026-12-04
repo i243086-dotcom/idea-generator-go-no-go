@@ -1,0 +1,567 @@
+{
+  "$defs": {
+    "DimensionAbstention": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": null,
+          "title": "Confidence",
+          "type": "null"
+        },
+        "dimension": {
+          "enum": [
+            "demand_pain",
+            "competition",
+            "differentiation",
+            "feasibility",
+            "risk",
+            "learning"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "missing_evidence": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Missing Evidence",
+          "type": "array"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "reason": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "score": {
+          "default": null,
+          "title": "Score",
+          "type": "null"
+        },
+        "status": {
+          "const": "abstained",
+          "default": "abstained",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "missing_evidence",
+        "reason",
+        "rubric_version"
+      ],
+      "title": "DimensionAbstention",
+      "type": "object"
+    },
+    "DimensionScore": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "dimension": {
+          "enum": [
+            "demand_pain",
+            "competition",
+            "differentiation",
+            "feasibility",
+            "risk",
+            "learning"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "model": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rubric_version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "score": {
+          "ge": 0,
+          "le": 5,
+          "title": "Score",
+          "type": "number"
+        },
+        "status": {
+          "const": "scored",
+          "default": "scored",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "score",
+        "confidence",
+        "evidence_ids",
+        "reason",
+        "rubric_version",
+        "model"
+      ],
+      "title": "DimensionScore",
+      "type": "object"
+    },
+    "EngineConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "engine_version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "minimum_confidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Minimum Confidence",
+          "type": "number"
+        },
+        "profile_weights_version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Profile Weights Version",
+          "type": "string"
+        },
+        "rubric_set_version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Rubric Set Version",
+          "type": "string"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/Thresholds"
+        },
+        "weights": {
+          "additionalProperties": {
+            "ge": 0,
+            "le": 100,
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "demand_pain",
+              "competition",
+              "differentiation",
+              "feasibility",
+              "risk",
+              "learning"
+            ]
+          },
+          "title": "Weights",
+          "type": "object"
+        }
+      },
+      "required": [
+        "weights",
+        "thresholds",
+        "minimum_confidence",
+        "engine_version",
+        "rubric_set_version",
+        "profile_weights_version"
+      ],
+      "title": "EngineConfig",
+      "type": "object"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Card Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "platform": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Platform",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "source_group_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Source Group Id",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 2048,
+          "minLength": 8,
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "card_id",
+        "quote",
+        "source",
+        "url",
+        "retrieved_at",
+        "source_group_id",
+        "platform"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "GateFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "duplicate_checked": {
+          "title": "Duplicate Checked",
+          "type": "boolean"
+        },
+        "duplicate_product": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duplicate Product"
+        },
+        "estimated_hours": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Estimated Hours"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "maxItems": 1000,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "legal_safety_blocker": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Legal Safety Blocker"
+        },
+        "risk_reason": {
+          "anyOf": [
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Reason"
+        }
+      },
+      "required": [
+        "evidence",
+        "estimated_hours",
+        "legal_safety_blocker",
+        "risk_reason",
+        "duplicate_checked",
+        "duplicate_product"
+      ],
+      "title": "GateFacts",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "StudentProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "compute": {
+          "enum": [
+            "laptop",
+            "free_gpu",
+            "paid"
+          ],
+          "title": "Compute",
+          "type": "string"
+        },
+        "goal": {
+          "enum": [
+            "startup",
+            "portfolio",
+            "course_project"
+          ],
+          "title": "Goal",
+          "type": "string"
+        },
+        "hours_per_week": {
+          "maximum": 168,
+          "minimum": 0,
+          "title": "Hours Per Week",
+          "type": "number"
+        },
+        "interests": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Interests",
+          "type": "array"
+        },
+        "profile_version": {
+          "minimum": 1,
+          "title": "Profile Version",
+          "type": "integer"
+        },
+        "skills": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Skills",
+          "type": "array"
+        },
+        "team_size": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Team Size",
+          "type": "integer"
+        },
+        "user_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "User Id",
+          "type": "string"
+        },
+        "weeks_available": {
+          "maximum": 520,
+          "minimum": 1,
+          "title": "Weeks Available",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "skills",
+        "hours_per_week",
+        "weeks_available",
+        "team_size",
+        "compute",
+        "goal",
+        "interests",
+        "user_id",
+        "profile_version"
+      ],
+      "title": "StudentProfile",
+      "type": "object"
+    },
+    "Thresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "T_go": {
+          "ge": 0,
+          "le": 100,
+          "title": "T Go",
+          "type": "number"
+        },
+        "T_no": {
+          "ge": 0,
+          "le": 100,
+          "title": "T No",
+          "type": "number"
+        },
+        "floor": {
+          "ge": 0,
+          "le": 5,
+          "title": "Floor",
+          "type": "number"
+        }
+      },
+      "required": [
+        "T_go",
+        "T_no",
+        "floor"
+      ],
+      "title": "Thresholds",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "config": {
+      "$ref": "#/$defs/EngineConfig"
+    },
+    "gate_facts": {
+      "$ref": "#/$defs/GateFacts"
+    },
+    "idea_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "profile": {
+      "$ref": "#/$defs/StudentProfile"
+    },
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scores": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "abstained": "#/$defs/DimensionAbstention",
+            "scored": "#/$defs/DimensionScore"
+          },
+          "propertyName": "status"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/DimensionScore"
+          },
+          {
+            "$ref": "#/$defs/DimensionAbstention"
+          }
+        ]
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Scores",
+      "type": "array"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "idea_id",
+    "version",
+    "run_id",
+    "profile",
+    "scores",
+    "gate_facts",
+    "config"
+  ],
+  "title": "VerdictRequest",
+  "type": "object"
+}
