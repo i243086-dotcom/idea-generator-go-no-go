@@ -167,6 +167,6 @@ Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both o
 |---|---|---|---|
 | P0-A | Audit, ownership, proposed architecture/contracts and roadmap authored | IMPLEMENTED | docs/ENVIRONMENT_AUDIT.md; ARCHITECTURE.md; schemas/CONTRACTS.md |
 | P0-B | Traceability, screenshots, report/log/DDR structure and handoff authored | IMPLEMENTED | This tracker and docs/ |
-| P0-C | Genuine foundation checker and PR workflow | IMPLEMENTED | scripts/check_foundation.py; .github/workflows/foundation.yml |
+| P0-C | Genuine foundation checker and PR workflow | VERIFIED | scripts/check_foundation.py; .github/workflows/foundation.yml |
 | P0-D | Local verification and sanitized evidence | VERIFIED | docs/evidence/phase0/member1/ |
-| P0-E | PR, human Member 2 review and coordinator decisions | NOT STARTED | Task tracker and handoff; no merge authorized |
+| P0-E | PR, human Member 2 review and coordinator decisions | IN PROGRESS | Task tracker and handoff; no merge authorized |

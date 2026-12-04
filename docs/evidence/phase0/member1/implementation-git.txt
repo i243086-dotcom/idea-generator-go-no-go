@@ -1,0 +1,13 @@
+﻿> git fetch origin
+
+exit=0
+> git rev-parse HEAD
+bad4c59bb540b6803384aa62162042a0ef29713d
+> git status --short --branch
+## feat/p0-m1-foundation...origin/feat/p0-m1-foundation
+?? docs/evidence/phase0/member1/github-ci.json
+?? docs/evidence/phase0/member1/github-pr.json
+> git diff --check HEAD^ HEAD
+exit=0
+> git ls-files docs/requirements
+docs/requirements/README.md

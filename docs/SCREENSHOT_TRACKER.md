@@ -5,7 +5,7 @@ Source: every bullet of Project.md Section 6. All screenshots are PENDING; no sc
 | ID | Owner member | Status | Filename (destination above) | Screen / exact instruction | One-line caption |
 |---|---|---|---|---|---|
 | SS-01 | 1 | PENDING | 01-protected-main.png | GitHub Settings > Branches > main rule; show review, no bypass and required check | Protected main requires review and checks. |
-| SS-02 | 1 | PENDING | 02-required-checks-pr.png | P0-M1 GitHub PR Checks after actual workflow finishes | Reviewed foundation PR check result. |
+| SS-02 | 1 | PENDING | 02-required-checks-pr.png | P0-M1 GitHub PR Checks after actual workflow finishes | Foundation PR with required check result. |
 | SS-03 | 1+2 | PENDING | 03-merge-conflict-pr.png | Future deliberate conflict PR, resolved diff and conversation | A deliberate merge conflict resolved in a PR. |
 | SS-04 | 1 | PENDING | 04-actions-green.png | Actions > actual successful run > jobs | Successful GitHub Actions run. |
 | SS-05 | 1 | PENDING | 05-actions-failing.png | Actions > actual failed run > failing step | Real failing GitHub Actions check. |
