@@ -1,0 +1,8 @@
+dimension: learning
+version: 1
+scale: 0-5
+anchors: {0: none, 1: weak alignment, 2: limited, 3: useful skills, 4: strong portfolio, 5: exceptional alignment}
+features: [skill_alignment, portfolio_value, novelty]
+required_evidence: profile and learning rationale
+output_schema: DimensionResult
+examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]

@@ -1,0 +1,8 @@
+dimension: feasibility
+version: 1
+scale: 0-5
+anchors: {0: impossible, 1: major gap, 2: substantial gap, 3: little margin, 4: comfortable fit, 5: large margin}
+features: [estimated_hours, available_person_hours, skill_fit, compute_fit]
+required_evidence: effort estimate and profile
+output_schema: DimensionResult
+examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]

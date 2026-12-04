@@ -1,0 +1,8 @@
+dimension: risk
+version: 1
+scale: 0-5
+anchors: {0: blocker, 1: severe unresolved, 2: material, 3: manageable, 4: low, 5: no material concern}
+features: [legal_blocker, safety_blocker, privacy_risk, platform_dependency]
+required_evidence: legal safety dependency checks
+output_schema: DimensionResult
+examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]

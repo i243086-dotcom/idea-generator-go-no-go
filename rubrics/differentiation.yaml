@@ -1,0 +1,8 @@
+dimension: differentiation
+version: 1
+scale: 0-5
+anchors: {0: identical core, 1: cosmetic, 2: small distinction, 3: clear gap, 4: strong gap, 5: unique unmet need}
+features: [gap_strength, duplicate_core_features]
+required_evidence: gap and competitor evidence
+output_schema: DimensionResult
+examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]

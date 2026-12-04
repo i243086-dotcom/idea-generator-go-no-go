@@ -1,0 +1,8 @@
+dimension: competition
+version: 1
+scale: 0-5
+anchors: {0: dominant competitors, 1: many strong competitors, 2: crowded, 3: moderate, 4: few weak competitors, 5: none meaningful}
+features: [direct_competitor_count, competitor_strength]
+required_evidence: verified competition evidence
+output_schema: DimensionResult
+examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]

@@ -1,0 +1,8 @@
+dimension: demand_pain
+version: 1
+scale: 0-5
+anchors: {0: no evidence, 1: weak mention, 2: limited repeated pain, 3: multiple sources, 4: strong recurring pain, 5: broad independent recent evidence}
+features: [source_groups, platforms, complaint_count, trend_growth]
+required_evidence: independent source groups
+output_schema: DimensionResult
+examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]
