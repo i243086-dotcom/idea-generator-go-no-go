@@ -257,3 +257,6 @@ Thumbs.db
 .tools/
 .runtime/
 *.tsbuildinfo
+
+# Canonical input schema has field descriptions only, never credential values
+!/schemas/json/Credentials.json

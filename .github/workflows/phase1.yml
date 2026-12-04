@@ -239,7 +239,7 @@
         },
         {
           "name": "Validate Kubernetes API schemas",
-          "run": "curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz -o /tmp/kubeconform.tar.gz\ncurl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/CHECKSUMS -o /tmp/kubeconform-checksums\n(cd /tmp && grep ' kubeconform-linux-amd64.tar.gz$' kubeconform-checksums | sha256sum --check)\ntar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform\nkubectl kustomize k8s/base | /tmp/kubeconform -strict -summary -kubernetes-version 1.36.0"
+          "run": "curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz -o /tmp/kubeconform-linux-amd64.tar.gz\ncurl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/CHECKSUMS -o /tmp/kubeconform-checksums\n(cd /tmp && grep ' kubeconform-linux-amd64.tar.gz$' kubeconform-checksums | sha256sum --check)\ntar -xzf /tmp/kubeconform-linux-amd64.tar.gz -C /tmp kubeconform\nkubectl kustomize k8s/base | /tmp/kubeconform -strict -summary -kubernetes-version 1.36.0"
         }
       ],
       "name": "manifest-check",

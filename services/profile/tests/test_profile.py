@@ -188,6 +188,7 @@ def test_migration_config_does_not_require_cache_or_auth(monkeypatch):
 
 def test_startup_validation_hides_secret_inputs():
     from pydantic import ValidationError
+
     from services.profile.config import Settings
     secret = "test-only-sensitive-input-value-32chars"
     with pytest.raises(ValidationError) as failure:
