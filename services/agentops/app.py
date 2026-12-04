@@ -2,12 +2,13 @@ from pathlib import Path
 import json, threading, time
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+from schemas.models import TraceRecord as CanonicalTraceRecord
 ROOT=Path(__file__).parent; STORE=ROOT/'traces.jsonl'; LOCK=threading.Lock()
 class Trace(BaseModel):
     run_id:str; step_id:int=Field(ge=0); parent_step:int|None=None; agent:str; kind:str; tool:str|None=None; input:dict|str={}; output:dict|str={}; tokens_in:int=0; tokens_out:int=0; cost_usd:float|None=0; latency_ms:int=0; retries:int=0; model:str|None=None; cache_hit:bool=False; error:dict|str|None=None; ts:str|None=None
 app=FastAPI(title='M13 AgenticOps')
 @app.post('/trace')
-def trace(item:Trace):
+def trace(item:CanonicalTraceRecord):
     with LOCK:
         rows=[]
         if STORE.exists(): rows=[json.loads(x) for x in STORE.read_text().splitlines() if x]

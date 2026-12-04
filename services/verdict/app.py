@@ -3,6 +3,7 @@ from enum import Enum
 from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from schemas.models import VerdictRequest as CanonicalVerdictRequest, VerdictResult as CanonicalVerdictResult, Thresholds, Sensitivity, VerdictVersions, WhatIfSuggestion
 
 DIMS = ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning")
 WEIGHTS = {"startup": (25,20,20,15,15,5), "portfolio": (15,15,15,25,10,20), "course_project": (10,10,15,35,10,20)}
@@ -65,7 +66,20 @@ app=FastAPI(title="M11 Verdict Engine")
 def health(): return {"status":"ok"}
 @app.get("/ready")
 def ready(): return {"status":"ready","engine_version":"m11@v1"}
-@app.post("/verdict",response_model=Result)
-def verdict(req:Request): return decide(req)
+def decide_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
+    local = Request(idea_id=req.idea_id, version=req.version, run_id=req.run_id,
+        profile=Profile.model_validate(req.profile.model_dump()),
+        scores=[Scored.model_validate(x.model_dump()) if x.status == "scored" else Abstained.model_validate(x.model_dump()) for x in req.scores],
+        gate_facts=GateFacts(evidence=[Evidence.model_validate(x.model_dump()) for x in req.gate_facts.evidence], estimated_hours=req.gate_facts.estimated_hours, legal_safety_blocker=req.gate_facts.legal_safety_blocker, risk_reason=req.gate_facts.risk_reason, duplicate_checked=req.gate_facts.duplicate_checked, duplicate_product=req.gate_facts.duplicate_product),
+        config=Config(weights=[req.config.weights[d] for d in DIMS], T_go=req.config.thresholds.T_go, T_no=req.config.thresholds.T_no, floor=req.config.thresholds.floor, minimum_confidence=req.config.minimum_confidence, engine_version=req.config.engine_version, rubric_set_version=req.config.rubric_set_version, profile_weights_version=req.config.profile_weights_version))
+    result=decide(local); gate_values=result.gates.model_dump(); reasons={k:(result.reason or "gate evaluated") for k in gate_values}
+    thresholds=Thresholds(T_go=local.config.T_go,T_no=local.config.T_no,floor=local.config.floor)
+    return CanonicalVerdictResult(idea_id=result.idea_id,version=result.version,run_id=result.run_id,verdict=result.verdict,stability=result.stability,score=result.score,confidence=result.confidence,gates=gate_values,weights=dict(zip(DIMS,result.weights)),thresholds=thresholds,scores=req.scores,weakest_dimension=result.weakest_dimension,what_would_make_go=[],sensitivity=Sensitivity(runs=0,flipped=0,reason="sensitivity pending canonical engine completion"),versions=VerdictVersions(engine=local.config.engine_version,rubrics=local.config.rubric_set_version,profile_weights=local.config.profile_weights_version),gate_reasons=reasons,missing_evidence=result.missing_evidence,reason=result.reason or "insufficient evidence")
+
+@app.post("/verdict",response_model=CanonicalVerdictResult)
+def verdict(req:CanonicalVerdictRequest): return decide_canonical(req)
+
+@app.post("/legacy-verdict",response_model=Result)
+def legacy_verdict(req:Request): return decide(req)
 @app.post("/whatif")
 def whatif(req:Request): return {"suggestions":[],"reason":"counterfactual search is available after complete scored input; semantic changes require scorer rerun","hypothetical":True}
