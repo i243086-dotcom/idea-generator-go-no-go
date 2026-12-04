@@ -1,0 +1,68 @@
+[
+  {
+    "service": "profile",
+    "image": "ci-coverage-main-profile:review",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "10001",
+    "ready_status": 503,
+    "result": "passed startup; readiness dependency integration not asserted",
+    "source_scope": "main"
+  },
+  {
+    "service": "gateway",
+    "image": "ci-coverage-main-gateway:review",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "10001",
+    "ready_status": 503,
+    "result": "passed startup; readiness dependency integration not asserted",
+    "source_scope": "main"
+  },
+  {
+    "service": "ui",
+    "image": "ci-coverage-main-ui:review",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "101",
+    "ready_status": 200,
+    "result": "passed startup; readiness dependency integration not asserted",
+    "source_scope": "main"
+  },
+  {
+    "service": "orchestrator",
+    "image": "ci-coverage-reviewed-orchestrator:review",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "result": "failed",
+    "error": "Container exited before health succeeded",
+    "source_scope": "reviewed"
+  },
+  {
+    "service": "verdict",
+    "image": "ci-coverage-reviewed-verdict:review",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "result": "failed",
+    "error": "Container exited before health succeeded",
+    "source_scope": "reviewed"
+  },
+  {
+    "service": "agentops",
+    "image": "ci-coverage-reviewed-agentops:review",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "result": "failed",
+    "error": "Container exited before health succeeded",
+    "source_scope": "reviewed"
+  }
+]

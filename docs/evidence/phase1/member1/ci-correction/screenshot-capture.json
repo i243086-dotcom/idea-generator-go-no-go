@@ -1,0 +1,14 @@
+[
+  {
+    "run": "47390738334",
+    "filename": "ci-correction-green-actions.png",
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334",
+    "result": "success"
+  },
+  {
+    "run": "47364240617",
+    "filename": "historical-m1-failing-actions.png",
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47364240617",
+    "result": "failure"
+  }
+]

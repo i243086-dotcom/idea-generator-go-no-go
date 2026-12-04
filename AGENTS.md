@@ -24,3 +24,25 @@ Routine free required tool/dependency installations from trusted official source
 Member 1 alone edits schemas, shared docs/contracts/architecture/tracker, gateway/profile/ui, Compose/k8s/CI and integration infrastructure. Member 2 alone edits verdict/orchestrator/agentops, rubrics and engine-specific config/tests. Never duplicate schemas or change another member's files. Member 1 pushes canonical schemas early. For parallel work write separate AI_COORDINATION/handoffs/P1-M1.md and P1-M2.md, docs/report/fragments/P1-M1.md and P1-M2.md and member-specific evidence/AI logs; do not concurrently edit consolidated records.
 
 After both reviewed implementation PRs are merged, a separate human-authorized integration task will wire the actual Member 2 services, run end-to-end tests and consolidate handoffs/report. Do not run that continuation now. No Phase 2 work. Test doubles belong only in tests, never production. Stop after assigned implementation and PR.
+
+## Shared task specifications and independent review
+
+Before implementation, read the assigned specification and acceptance criteria under
+AI_COORDINATION/tasks/, plus approved corrective instructions and current review criteria.
+The central ChatGPT coordinator supplies/approves tasks; each human must save the available
+technical specification in that directory before parallel work begins. Label an exact original,
+a consolidated summary, a later correction and a review checklist separately; never describe
+a reconstruction as the original prompt. Keep university documents and private chat/review
+logs excluded from Git. If the original is unavailable, record that fact and use coordinator-
+supplied acceptance criteria, requesting only missing decisions that block assigned work.
+
+Keep separate member branches, ownership and handoffs. Shared CI belongs to Member 1;
+implementation corrections in M3/M11/M13/rubrics belong to Member 2. Do not change another
+member's code to make a review pass. Preserve immutable review commit identity and original
+evidence/assertions. Approved harness adaptations belong in a separately labeled copy with
+reasons and original hashes; green CI alone does not establish module acceptance.
+
+Run repository-wide pytest discovery and the shared ci_scope inventory/lint/types commands.
+New runtime code must enter the Docker matrix automatically and include a real Dockerfile.
+Do not add module-specific exclusions, weaken strictness or skip startup checks to obtain green
+CI. Isolated health checks do not verify dependency readiness or the integrated workflow.

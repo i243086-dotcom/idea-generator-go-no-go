@@ -27,7 +27,7 @@
           "run": "python -m pip install -r requirements-dev.txt"
         },
         {
-          "run": "python -m ruff check schemas services/common services/profile services/gateway scripts/export_schemas.py scripts/check_manifests.py scripts/deploy_p1.py"
+          "run": "python -m scripts.ci_scope lint"
         }
       ],
       "name": "python-lint",
@@ -53,7 +53,7 @@
           "run": "python -m pip install -r requirements-dev.txt"
         },
         {
-          "run": "python -m mypy schemas services/common services/profile services/gateway"
+          "run": "python -m scripts.ci_scope types"
         }
       ],
       "name": "python-types",
@@ -133,7 +133,16 @@
           "run": "python -m pip install -r requirements-dev.txt"
         },
         {
-          "run": "python -m pytest tests/schemas services/profile/tests services/gateway/tests -q"
+          "run": "python -m pytest --collect-only -q\npython -m pytest -q --junitxml=.runtime/ci/python-tests.xml"
+        },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "if": "${{ always() }}",
+          "with": {
+            "name": "python-test-results",
+            "path": ".runtime/ci/python-tests.xml",
+            "include-hidden-files": true
+          }
         }
       ],
       "name": "python-tests",
@@ -188,11 +197,7 @@
       "strategy": {
         "fail-fast": false,
         "matrix": {
-          "service": [
-            "profile",
-            "gateway",
-            "ui"
-          ]
+          "service": "${{ fromJSON(needs.service-inventory.outputs.services) }}"
         }
       },
       "steps": [
@@ -203,11 +208,33 @@
           }
         },
         {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
           "run": "docker build -f services/${{ matrix.service }}/Dockerfile -t idea-${{ matrix.service }}:${{ github.sha }} ."
+        },
+        {
+          "name": "Start image and check non-root health",
+          "run": "python -m scripts.ci_docker_smoke \"${{ matrix.service }}\" \"idea-${{ matrix.service }}:${{ github.sha }}\" --output \".runtime/ci/startup-${{ matrix.service }}.json\""
+        },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "if": "${{ always() }}",
+          "with": {
+            "name": "startup-${{ matrix.service }}",
+            "path": ".runtime/ci/startup-${{ matrix.service }}.json",
+            "include-hidden-files": true
+          }
         }
       ],
       "name": "docker-build (${{ matrix.service }})",
-      "timeout-minutes": 15
+      "timeout-minutes": 15,
+      "needs": [
+        "service-inventory"
+      ]
     },
     "manifest-check": {
       "runs-on": "ubuntu-latest",
@@ -244,6 +271,49 @@
       ],
       "name": "manifest-check",
       "timeout-minutes": 15
+    },
+    "service-inventory": {
+      "name": "service-inventory",
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 5,
+      "outputs": {
+        "services": "${{ steps.inventory.outputs.services }}"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4"
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "id": "inventory",
+          "run": "python -m scripts.ci_scope inventory --github-output \"$GITHUB_OUTPUT\""
+        }
+      ]
+    },
+    "docker-verify": {
+      "name": "docker-verify",
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 5,
+      "needs": [
+        "service-inventory",
+        "docker-build"
+      ],
+      "if": "${{ always() }}",
+      "env": {
+        "INVENTORY_RESULT": "${{ needs.service-inventory.result }}",
+        "DOCKER_RESULT": "${{ needs.docker-build.result }}"
+      },
+      "steps": [
+        {
+          "name": "Require inventory and every image/startup job to succeed",
+          "run": "test \"$INVENTORY_RESULT\" = success\ntest \"$DOCKER_RESULT\" = success"
+        }
+      ]
     }
   }
 }
