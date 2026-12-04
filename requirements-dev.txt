@@ -4,5 +4,6 @@ pytest-asyncio==0.26.0
 ruff==0.11.9
 mypy==1.15.0
 types-redis==4.6.0.20241004
+types-PyYAML==6.0.12.20250516
 PyYAML==6.0.2
 jsonschema==4.23.0

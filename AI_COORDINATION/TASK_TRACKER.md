@@ -23,5 +23,11 @@ P0-M1 tested implementation: `bad4c59bb540b6803384aa62162042a0ef29713d`; local f
 | P1-M1 | Member 1 | Accepted b08e944; approved coordinator decisions | IMPLEMENTED | feat/p1-m1-application | [#4](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/4) | [#5](https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/5) |
 | P1-M2 | Member 2 | Canonical schemas available at fa6a2e1; independent approved prompt | IN PROGRESS | feat/p1-m2-decision | Not verified by this session | Not verified by this session |
 | P1-INTEGRATION-CONTINUATION | Member 1, only after human authorization | Both implementation PRs reviewed/merged | BLOCKED | Separate branch not created | Not created | Not created |
+| P1-CI-CORRECTION | Member 1 | PR #5 merged; independent a3e88e7 review | IMPLEMENTED (human review pending) | fix/p1-ci-coverage | [#7](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/7) | See handoffs/P1-CI-CORRECTION.md |
+
+Shared CI correction facts (4 December 2026): PR #5 merged as 3da7686; PR #6 OPEN at reviewed
+a3e88e7 with independent CHANGES REQUIRED. Member 2 owns its corrections. Ten old green checks
+omitted those services; expanded checks are locally verified against main and the immutable
+reviewed head. Available task specifications/provenance are in tasks/. No full integration authorized.
 
 Verified repository facts: PR #2 merged as f6d4537 and PR #3 merged as b08e944; Phase 0 accepted for progression. Earlier Phase 0 rows/handoffs are historical snapshots, superseded by this note. Member 2 GitHub CLI installation is human-confirmed; its actual laptop version is not verifiable from this machine. Member 2 independent P1 report must remain untouched. No full integrated behavior is verified yet.

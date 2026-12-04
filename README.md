@@ -1,5 +1,8 @@
 # Idea Generator with Go / No-Go
 
+Shared CI commands, coverage limits and exact required-check settings: [CI guide](docs/CI.md).
+Available parallel task specifications: [task register](AI_COORDINATION/tasks/README.md).
+
 CS4032, FAST NUCES. Syed Ayaan Haider (24i-3086), Member 1; Shaheer Shoaib (24i-3064), Member 2. Deadline: 6 December 2026, Asia/Karachi; confirm GCR cutoff.
 
 Phase 0 is accepted at `b08e944` (PRs #2/#3 merged). This branch implements P1-M1: canonical contracts, profile/auth/run persistence, gateway, initial React UI and platform subset. The real orchestrator, verdict and AgenticOps services belong to Member 2 and are deliberately absent. A validation request currently reports service unavailability; no complete Validate or Discover workflow is claimed.

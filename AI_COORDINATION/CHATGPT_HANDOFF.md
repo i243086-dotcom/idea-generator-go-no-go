@@ -10,6 +10,14 @@ Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b0
 
 ## MEMBER 1 - CODEX 1
 
+Current Member 1 continuation: shared CI correction only, branch fix/p1-ci-coverage, issue #7.
+Detailed separate report: [P1-CI-CORRECTION](handoffs/P1-CI-CORRECTION.md). PR #5 is merged;
+reviewed PR #6 a3e88e7 received CHANGES REQUIRED. Expanded local checks expose its genuine
+lint/type/startup failures; no Member 2 source change or integrated behavior claimed. The private
+portable review ZIP is ready for human delivery. Task specifications are registered under tasks/.
+Publication/check details are maintained in the separate report. The Phase 0 section below is a
+historical snapshot; Member 2's independent section remains unchanged.
+
 ### Task Information
 - Task ID: P0-M1.
 - Assigned task: Shared Project Foundation only.
