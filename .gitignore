@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Public repository: local assignment originals are not licensed for redistribution
+/docs/requirements/*
+!/docs/requirements/README.md
+.env.*
+!.env.example
+node_modules/
+.vscode/
+.idea/
+.aws/
+.codex/
+.agents/
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+/data/private/
+/data/raw/
+/models/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.sqlite*
+/kubeconfig*
+.DS_Store
+Thumbs.db

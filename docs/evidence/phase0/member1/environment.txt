@@ -1,0 +1,135 @@
+P0-M1 sanitized audit, 2026-12-04 Asia/Karachi; no full environment dump or kubeconfig.
+> Get-Location
+D:\SCD_Project\idea-generator-go-no-go
+Native exit code (where applicable): 0
+> git status --short --branch
+## feat/p0-m1-foundation...origin/main
+ M .gitignore
+ M README.md
+?? .dockerignore
+?? .env.example
+?? .github/
+?? AGENTS.md
+?? AI_COORDINATION/
+?? config/
+?? docs/
+?? eval/
+?? jobs/
+?? k8s/
+?? rubrics/
+?? schemas/
+?? scripts/
+?? services/
+?? tests/
+Native exit code (where applicable): 0
+> git remote -v
+origin	https://github.com/i243086-dotcom/idea-generator-go-no-go.git (fetch)
+origin	https://github.com/i243086-dotcom/idea-generator-go-no-go.git (push)
+Native exit code (where applicable): 0
+> git log -5 --oneline
+798f671 Initial commit
+Native exit code (where applicable): 0
+> git ls-tree -r --name-only origin/main
+.gitignore
+README.md
+Native exit code (where applicable): 0
+> git identity configured (values withheld)
+user.name configured: True
+user.email configured: True
+Native exit code (where applicable): 0
+> git --version
+git version 2.56.1.windows.1
+Native exit code (where applicable): 0
+> gh --version
+gh version 2.105.0 (2026-11-17)
+https://github.com/cli/cli/releases/tag/v2.105.0
+Native exit code (where applicable): 0
+> gh auth status (token line removed)
+github.com
+  ✓ Logged in to github.com account i243086-dotcom (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+Native exit code (where applicable): 0
+> gh repo view --json nameWithOwner,visibility,viewerPermission,defaultBranchRef
+{"defaultBranchRef":{"name":"main"},"nameWithOwner":"i243086-dotcom/idea-generator-go-no-go","viewerPermission":"ADMIN","visibility":"PUBLIC"}
+Native exit code (where applicable): 0
+> gh api collaborators (login and permissions only)
+{"login":"i243086-dotcom","permissions":{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}}
+{"login":"m-shaheer-shoaib","permissions":{"admin":false,"maintain":false,"pull":true,"push":true,"triage":true}}
+Native exit code (where applicable): 0
+> gh api main protection (policy only)
+{"enforce_admins":{"enabled":true,"url":"https://api.github.com/repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection/enforce_admins"},"required_pull_request_reviews":{"dismiss_stale_reviews":true,"require_code_owner_reviews":false,"require_last_push_approval":false,"required_approving_review_count":1,"url":"https://api.github.com/repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection/required_pull_request_reviews"},"required_status_checks":null}
+Native exit code (where applicable): 0
+> python --version
+Python 3.11.9
+Native exit code (where applicable): 0
+> py -0p (paths redacted if installed)
+ -V:3.15 *        <local interpreter path>
+ -V:3.11          <local interpreter path>
+Native exit code (where applicable): 0
+> node --version
+The term 'node' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+> npm --version
+The term 'npm' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+> docker --version
+Docker version 29.9.2, build a82e528
+Native exit code (where applicable): 0
+> docker compose version
+Docker Compose version v5.6.1
+Native exit code (where applicable): 0
+> docker info --format server version
+
+docker : failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is
+correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file
+specified.
+At D:\SCD_Project\idea-generator-go-no-go\scripts\audit_environment.ps1:33 char:61
++ ... -format server version' { docker info --format '{{.ServerVersion}}' }
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (failed to conne...file specified.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+Native exit code (where applicable): 1
+> wsl --status
+Default Distribution: Ubuntu-24.04
+
+Default Version: 2
+
+WSL1 is not supported with your current machine configuration.
+
+Please enable the "Windows Subsystem for Linux" optional component to use WSL1.
+Native exit code (where applicable): 0
+> wsl --list --verbose
+  NAME              STATE           VERSION
+
+* Ubuntu-24.04      Stopped         2
+
+  docker-desktop    Stopped         2
+Native exit code (where applicable): 0
+> kubectl version --client
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+Native exit code (where applicable): 0
+> kubectl config current-context
+kubectl : error: current-context is not set
+At D:\SCD_Project\idea-generator-go-no-go\scripts\audit_environment.ps1:37 char:56
++ ... d 'kubectl config current-context' { kubectl config current-context }
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: current-context is not set:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+Native exit code (where applicable): 1
+> kind version
+The term 'kind' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+> RAM and OS (no hostname)
+{"Caption":"Microsoft Windows 11 Pro","TotalVisibleMemorySize":16436192,"FreePhysicalMemory":6699712}
+Native exit code (where applicable): 0
+> CPU only
+{"Name":"Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz","NumberOfCores":4,"NumberOfLogicalProcessors":8}
+Native exit code (where applicable): 0
+> D drive capacity only
+{"DeviceID":"D:","Size":64486371328,"FreeSpace":22963748864}
+Native exit code (where applicable): 0
+> GPU name and reported adapter RAM
+{"Name":"Intel(R) UHD Graphics","AdapterRAM":1073741824}
+Native exit code (where applicable): 0
+> nvidia-smi GPU name and memory only
+The term 'nvidia-smi' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
