@@ -1,0 +1,38 @@
+{
+  "name": "Phase 0 foundation",
+  "on": {
+    "pull_request": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "foundation-check": {
+      "name": "foundation-check",
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 5,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4",
+          "with": {
+            "fetch-depth": 2
+          }
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "name": "Check actual foundation artifacts",
+          "run": "python scripts/check_foundation.py"
+        },
+        {
+          "name": "Check whitespace",
+          "run": "git diff --check HEAD^ HEAD"
+        }
+      ]
+    }
+  }
+}

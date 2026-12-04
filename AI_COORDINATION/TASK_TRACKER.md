@@ -1,0 +1,15 @@
+# Task tracker
+
+Statuses: NOT STARTED, IN PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED. IMPLEMENTED means authored; VERIFIED requires actual acceptance evidence. Review and merge are separate from local verification.
+
+| Task ID | Owner | Scope | Dependencies | Status | Branch | Issue | PR |
+|---|---|---|---|---|---|---|---|
+| P0-M1 | Member 1 | Shared foundation, audit, contracts proposal, trackers and genuine CI | All three original documents | IN PROGRESS | feat/p0-m1-foundation | [#1](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/1) | Pending creation |
+| P0-M2 | Member 2 | Scope not supplied to this agent; coordinator assigns | P0-M1 contracts available for review | NOT STARTED | Not supplied | Not supplied | Not supplied |
+| P0-REVIEW | Member 2 human + coordinator | Review foundation, architecture and unresolved semantics | P0-M1 PR | NOT STARTED | PR review | #1 | Pending |
+| P1-CONTRACTS | Member 1 maintainer + Member 2 reviewer | Approve and implement versioned schemas | Coordinator approval; future prompt | NOT STARTED | Not assigned | Not created | Not created |
+| P1-INTEGRATION | Member 1 | Thin data/UI/platform path | Reviewed P0 and future assignment | NOT STARTED | Not assigned | Not created | Not created |
+| P1-ENGINE | Member 2 | Orchestrator and deterministic engine thin path | Resolved domain rules and future assignment | NOT STARTED | Not assigned | Not created | Not created |
+| FINAL-SUBMISSION | Member 1 consolidation; both humans | Report, screenshots, contribution signatures and GCR | All module evidence and reviewed integration | NOT STARTED | Not assigned | Not created | Not created |
+
+Future rows are roadmap entries, not authorization to start. Full module acceptance is tracked individually in REQUIREMENTS_TRACKER.md. P0 status remains pending human review even when local checks pass.
