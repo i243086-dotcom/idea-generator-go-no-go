@@ -1,0 +1,127 @@
+{
+  "implementation_commit": "bc1cae5a68f4de1572ca6d057e528997fc4595a7",
+  "pr": "https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/8",
+  "phase1_run": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334",
+  "foundation_run": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738369",
+  "python_tests": 49,
+  "ui_tests": 8,
+  "check_runs": [
+    {
+      "name": "foundation-check",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738369/job/145243081721"
+    },
+    {
+      "name": "python-lint",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243081889"
+    },
+    {
+      "name": "python-types",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243081752"
+    },
+    {
+      "name": "schema-check",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243082476"
+    },
+    {
+      "name": "python-tests",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243082439"
+    },
+    {
+      "name": "ui-check",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243082107"
+    },
+    {
+      "name": "manifest-check",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243082479"
+    },
+    {
+      "name": "service-inventory",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243082008"
+    },
+    {
+      "name": "docker-build (gateway)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243146093"
+    },
+    {
+      "name": "docker-build (profile)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243146112"
+    },
+    {
+      "name": "docker-build (ui)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243145952"
+    },
+    {
+      "name": "docker-verify",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334/job/145243472126"
+    }
+  ],
+  "actual_online_startup": [
+    {
+      "service": "gateway",
+      "image": "idea-gateway:2a3aef41b92c34d113ab2c72afed903478d5eaeb",
+      "scope": "isolated startup",
+      "readiness_scope": "dependencies deliberately unavailable",
+      "probe_transport": "real HTTP on container loopback",
+      "health_status": 200,
+      "uid": "10001",
+      "ready_status": 503,
+      "result": "passed startup; readiness dependency integration not asserted"
+    },
+    {
+      "service": "profile",
+      "image": "idea-profile:2a3aef41b92c34d113ab2c72afed903478d5eaeb",
+      "scope": "isolated startup",
+      "readiness_scope": "dependencies deliberately unavailable",
+      "probe_transport": "real HTTP on container loopback",
+      "health_status": 200,
+      "uid": "10001",
+      "ready_status": 503,
+      "result": "passed startup; readiness dependency integration not asserted"
+    },
+    {
+      "service": "ui",
+      "image": "idea-ui:2a3aef41b92c34d113ab2c72afed903478d5eaeb",
+      "scope": "isolated startup",
+      "readiness_scope": "dependencies deliberately unavailable",
+      "probe_transport": "real HTTP on container loopback",
+      "health_status": 200,
+      "uid": "101",
+      "ready_status": 200,
+      "result": "passed startup; readiness dependency integration not asserted"
+    }
+  ],
+  "reviewed_comparison_commit": "a3e88e7010a9dc14c4d83d548eeef3886474358f",
+  "comparison_results_are_local_not_GitHub_Actions": true,
+  "comparison_python_tests": 52,
+  "comparison_ruff_findings": 172,
+  "comparison_mypy_errors": 45,
+  "independent_historical_suite": {
+    "passed": 27,
+    "failed": 29,
+    "harness_limitations_documented": true
+  }
+}

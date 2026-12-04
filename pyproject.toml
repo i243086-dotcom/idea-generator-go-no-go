@@ -1,6 +1,8 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["tests/schemas", "services/profile/tests", "services/gateway/tests"]
+addopts = "--import-mode=importlib"
+testpaths = ["."]
+norecursedirs = [".*", "node_modules", "venv", "env", "build", "dist", "__pycache__"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 
@@ -15,7 +17,6 @@ select = ["E4", "E7", "E9", "F", "I"]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
-exclude = ["tests", "alembic"]
 
 [[tool.mypy.overrides]]
 module = ["redis.*", "pwdlib.*"]

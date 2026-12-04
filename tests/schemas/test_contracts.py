@@ -6,8 +6,17 @@ import pytest
 from pydantic import TypeAdapter, ValidationError
 
 from schemas import (
-    DIMENSIONS, DimensionAbstention, DimensionResult, DimensionScore, EngineConfig,
-    ProfileUpdate, RunPatch, StudentProfile, TraceRecord, VerdictRequest, VerdictResult,
+    DIMENSIONS,
+    DimensionAbstention,
+    DimensionResult,
+    DimensionScore,
+    EngineConfig,
+    ProfileUpdate,
+    RunPatch,
+    StudentProfile,
+    TraceRecord,
+    VerdictRequest,
+    VerdictResult,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures"
