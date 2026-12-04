@@ -1,0 +1,128 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "verdict",
+    "namespace": "idea-validator"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "verdict"
+      }
+    },
+    "strategy": {
+      "type": "RollingUpdate",
+      "rollingUpdate": {
+        "maxUnavailable": 0,
+        "maxSurge": 1
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "verdict"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          },
+          "fsGroup": 10001,
+          "fsGroupChangePolicy": "OnRootMismatch"
+        },
+        "containers": [
+          {
+            "name": "verdict",
+            "image": "idea-verdict:p1-dev",
+            "imagePullPolicy": "Never",
+            "ports": [
+              {
+                "containerPort": 8000
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "96Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 8000
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 6
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 8000
+              },
+              "initialDelaySeconds": 10,
+              "periodSeconds": 15,
+              "timeoutSeconds": 3
+            },
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "app-config"
+                }
+              }
+            ],
+            "env": [
+              {
+                "name": "INTERNAL_SERVICE_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "app-secrets",
+                    "key": "INTERNAL_SERVICE_TOKEN"
+                  }
+                }
+              },
+              {
+                "name": "ENGINE_CONFIG_PATH",
+                "value": "/etc/idea/engine-v1.json"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "engine-config",
+                "mountPath": "/etc/idea",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "engine-config",
+            "configMap": {
+              "name": "engine-config-v1"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

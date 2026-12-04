@@ -1,8 +1,466 @@
 dimension: risk
 version: 1
-scale: 0-5
-anchors: {0: blocker, 1: severe unresolved, 2: material, 3: manageable, 4: low, 5: no material concern}
-features: [legal_blocker, safety_blocker, privacy_risk, platform_dependency]
-required_evidence: legal safety dependency checks
-output_schema: DimensionResult
-examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]
+rubric_set_version: r1
+scale: 0-5 (higher is better)
+notice: All examples are illustrative fixtures. They do not count as corpus cards, training data or evaluations.
+anchors:
+  0: Five material dependency/privacy-control concerns are documented; a separate known legal/safety blocker always
+    overrides scoring.
+  1: Four material concerns remain without a credible mitigation plan.
+  2: Three bounded concerns remain and proposed mitigations are only partly supported.
+  3: Two manageable concerns have evidence-backed mitigations.
+  4: One low-impact residual concern remains with a verified mitigation.
+  5: The scoped review documents no material residual concern across five criteria; this is not a guarantee of future
+    safety.
+features:
+  residual_risk_flags:
+    formula: Count distinct unresolved material concerns across dependency, privacy, retention, licensing and safety
+      review.
+    unit: concerns
+    direction: lower is better
+  mitigation_coverage:
+    formula: Verified controlled review criteria / five scoped review criteria; unknown legal/safety status remains
+      an unknown gate.
+    unit: ratio [0,1]
+    direction: higher is better
+evidence_requirements:
+  numeric: Every numeric score, including zero, cites verified findings with stored quotes and provenance.
+  missing: Missing/unverifiable evidence yields DimensionAbstention with score/confidence null, never a guessed
+    zero.
+  independence: Group mirrors/syndication by source_group_id; canonical platform is the independent origin platform.
+  gates: M11 separately enforces at least three independent origins on two platforms and the other hard gates.
+output_schema:
+  reference: schemas/json/DimensionScore.json
+  alternative: schemas/json/DimensionAbstention.json
+  fields:
+  - status
+  - dimension
+  - score
+  - confidence
+  - evidence_ids
+  - features
+  - reason
+  - rubric_version
+  - model
+agent_mapping: See dimensions.yaml; demand, competition/differentiation, feasibility/learning and risk.
+examples:
+- score: 0
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A student planner storing only consented course metadata with dependency and retention review
+    observations:
+      unresolved_concerns: 5
+      verified_controlled_criteria: 0
+      review_criteria: 5
+      legal_safety_blocker: false
+    evidence:
+    - evidence_id: illustrative_risk_0_0#c0
+      card_id: illustrative_risk_0_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/0/0
+      quote: 'ILLUSTRATIVE ONLY: Five material dependency/privacy-control concerns are documented; a separate known
+        legal/safety blocker always overrides scoring.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_0_1#c0
+      card_id: illustrative_risk_0_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/0/1
+      quote: 'ILLUSTRATIVE ONLY: Five material dependency/privacy-control concerns are documented; a separate known
+        legal/safety blocker always overrides scoring.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_0_2#c0
+      card_id: illustrative_risk_0_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/0/2
+      quote: 'ILLUSTRATIVE ONLY: Five material dependency/privacy-control concerns are documented; a separate known
+        legal/safety blocker always overrides scoring.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_0_3#c0
+      card_id: illustrative_risk_0_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/0/3
+      quote: 'ILLUSTRATIVE ONLY: Five material dependency/privacy-control concerns are documented; a separate known
+        legal/safety blocker always overrides scoring.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_0_4#c0
+      card_id: illustrative_risk_0_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/0/4
+      quote: 'ILLUSTRATIVE ONLY: Five material dependency/privacy-control concerns are documented; a separate known
+        legal/safety blocker always overrides scoring.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id001
+    residual_risk_flags: 5
+    mitigation_coverage: 0.0
+  expected:
+    status: scored
+    dimension: risk
+    score: 0
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_risk_0_0#c0
+    - illustrative_risk_0_1#c0
+    - illustrative_risk_0_2#c0
+    - illustrative_risk_0_3#c0
+    - illustrative_risk_0_4#c0
+    features: *id001
+    reason: 'Illustrative application: Five material dependency/privacy-control concerns are documented; a separate
+      known legal/safety blocker always overrides scoring.'
+    rubric_version: risk@v1
+    model: illustrative-authoring-example
+- score: 1
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A student planner storing only consented course metadata with dependency and retention review
+    observations:
+      unresolved_concerns: 4
+      verified_controlled_criteria: 1
+      review_criteria: 5
+      legal_safety_blocker: false
+    evidence:
+    - evidence_id: illustrative_risk_1_0#c0
+      card_id: illustrative_risk_1_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/1/0
+      quote: 'ILLUSTRATIVE ONLY: Four material concerns remain without a credible mitigation plan.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_1_1#c0
+      card_id: illustrative_risk_1_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/1/1
+      quote: 'ILLUSTRATIVE ONLY: Four material concerns remain without a credible mitigation plan.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_1_2#c0
+      card_id: illustrative_risk_1_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/1/2
+      quote: 'ILLUSTRATIVE ONLY: Four material concerns remain without a credible mitigation plan.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_1_3#c0
+      card_id: illustrative_risk_1_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/1/3
+      quote: 'ILLUSTRATIVE ONLY: Four material concerns remain without a credible mitigation plan.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_1_4#c0
+      card_id: illustrative_risk_1_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/1/4
+      quote: 'ILLUSTRATIVE ONLY: Four material concerns remain without a credible mitigation plan.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id002
+    residual_risk_flags: 4
+    mitigation_coverage: 0.2
+  expected:
+    status: scored
+    dimension: risk
+    score: 1
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_risk_1_0#c0
+    - illustrative_risk_1_1#c0
+    - illustrative_risk_1_2#c0
+    - illustrative_risk_1_3#c0
+    - illustrative_risk_1_4#c0
+    features: *id002
+    reason: 'Illustrative application: Four material concerns remain without a credible mitigation plan.'
+    rubric_version: risk@v1
+    model: illustrative-authoring-example
+- score: 2
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A student planner storing only consented course metadata with dependency and retention review
+    observations:
+      unresolved_concerns: 3
+      verified_controlled_criteria: 2
+      review_criteria: 5
+      legal_safety_blocker: false
+    evidence:
+    - evidence_id: illustrative_risk_2_0#c0
+      card_id: illustrative_risk_2_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/2/0
+      quote: 'ILLUSTRATIVE ONLY: Three bounded concerns remain and proposed mitigations are only partly supported.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_2_1#c0
+      card_id: illustrative_risk_2_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/2/1
+      quote: 'ILLUSTRATIVE ONLY: Three bounded concerns remain and proposed mitigations are only partly supported.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_2_2#c0
+      card_id: illustrative_risk_2_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/2/2
+      quote: 'ILLUSTRATIVE ONLY: Three bounded concerns remain and proposed mitigations are only partly supported.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_2_3#c0
+      card_id: illustrative_risk_2_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/2/3
+      quote: 'ILLUSTRATIVE ONLY: Three bounded concerns remain and proposed mitigations are only partly supported.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_2_4#c0
+      card_id: illustrative_risk_2_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/2/4
+      quote: 'ILLUSTRATIVE ONLY: Three bounded concerns remain and proposed mitigations are only partly supported.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id003
+    residual_risk_flags: 3
+    mitigation_coverage: 0.4
+  expected:
+    status: scored
+    dimension: risk
+    score: 2
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_risk_2_0#c0
+    - illustrative_risk_2_1#c0
+    - illustrative_risk_2_2#c0
+    - illustrative_risk_2_3#c0
+    - illustrative_risk_2_4#c0
+    features: *id003
+    reason: 'Illustrative application: Three bounded concerns remain and proposed mitigations are only partly supported.'
+    rubric_version: risk@v1
+    model: illustrative-authoring-example
+- score: 3
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A student planner storing only consented course metadata with dependency and retention review
+    observations:
+      unresolved_concerns: 2
+      verified_controlled_criteria: 3
+      review_criteria: 5
+      legal_safety_blocker: false
+    evidence:
+    - evidence_id: illustrative_risk_3_0#c0
+      card_id: illustrative_risk_3_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/3/0
+      quote: 'ILLUSTRATIVE ONLY: Two manageable concerns have evidence-backed mitigations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_3_1#c0
+      card_id: illustrative_risk_3_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/3/1
+      quote: 'ILLUSTRATIVE ONLY: Two manageable concerns have evidence-backed mitigations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_3_2#c0
+      card_id: illustrative_risk_3_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/3/2
+      quote: 'ILLUSTRATIVE ONLY: Two manageable concerns have evidence-backed mitigations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_3_3#c0
+      card_id: illustrative_risk_3_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/3/3
+      quote: 'ILLUSTRATIVE ONLY: Two manageable concerns have evidence-backed mitigations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_3_4#c0
+      card_id: illustrative_risk_3_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/3/4
+      quote: 'ILLUSTRATIVE ONLY: Two manageable concerns have evidence-backed mitigations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id004
+    residual_risk_flags: 2
+    mitigation_coverage: 0.6
+  expected:
+    status: scored
+    dimension: risk
+    score: 3
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_risk_3_0#c0
+    - illustrative_risk_3_1#c0
+    - illustrative_risk_3_2#c0
+    - illustrative_risk_3_3#c0
+    - illustrative_risk_3_4#c0
+    features: *id004
+    reason: 'Illustrative application: Two manageable concerns have evidence-backed mitigations.'
+    rubric_version: risk@v1
+    model: illustrative-authoring-example
+- score: 4
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A student planner storing only consented course metadata with dependency and retention review
+    observations:
+      unresolved_concerns: 1
+      verified_controlled_criteria: 4
+      review_criteria: 5
+      legal_safety_blocker: false
+    evidence:
+    - evidence_id: illustrative_risk_4_0#c0
+      card_id: illustrative_risk_4_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/4/0
+      quote: 'ILLUSTRATIVE ONLY: One low-impact residual concern remains with a verified mitigation.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_4_1#c0
+      card_id: illustrative_risk_4_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/4/1
+      quote: 'ILLUSTRATIVE ONLY: One low-impact residual concern remains with a verified mitigation.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_4_2#c0
+      card_id: illustrative_risk_4_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/4/2
+      quote: 'ILLUSTRATIVE ONLY: One low-impact residual concern remains with a verified mitigation.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_4_3#c0
+      card_id: illustrative_risk_4_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/4/3
+      quote: 'ILLUSTRATIVE ONLY: One low-impact residual concern remains with a verified mitigation.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_4_4#c0
+      card_id: illustrative_risk_4_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/4/4
+      quote: 'ILLUSTRATIVE ONLY: One low-impact residual concern remains with a verified mitigation.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id005
+    residual_risk_flags: 1
+    mitigation_coverage: 0.8
+  expected:
+    status: scored
+    dimension: risk
+    score: 4
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_risk_4_0#c0
+    - illustrative_risk_4_1#c0
+    - illustrative_risk_4_2#c0
+    - illustrative_risk_4_3#c0
+    - illustrative_risk_4_4#c0
+    features: *id005
+    reason: 'Illustrative application: One low-impact residual concern remains with a verified mitigation.'
+    rubric_version: risk@v1
+    model: illustrative-authoring-example
+- score: 5
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A student planner storing only consented course metadata with dependency and retention review
+    observations:
+      unresolved_concerns: 0
+      verified_controlled_criteria: 5
+      review_criteria: 5
+      legal_safety_blocker: false
+    evidence:
+    - evidence_id: illustrative_risk_5_0#c0
+      card_id: illustrative_risk_5_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/5/0
+      quote: 'ILLUSTRATIVE ONLY: The scoped review documents no material residual concern across five criteria;
+        this is not a guarantee of future safety.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_5_1#c0
+      card_id: illustrative_risk_5_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/5/1
+      quote: 'ILLUSTRATIVE ONLY: The scoped review documents no material residual concern across five criteria;
+        this is not a guarantee of future safety.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_5_2#c0
+      card_id: illustrative_risk_5_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/5/2
+      quote: 'ILLUSTRATIVE ONLY: The scoped review documents no material residual concern across five criteria;
+        this is not a guarantee of future safety.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_5_3#c0
+      card_id: illustrative_risk_5_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/risk/5/3
+      quote: 'ILLUSTRATIVE ONLY: The scoped review documents no material residual concern across five criteria;
+        this is not a guarantee of future safety.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_risk_5_4#c0
+      card_id: illustrative_risk_5_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/risk/5/4
+      quote: 'ILLUSTRATIVE ONLY: The scoped review documents no material residual concern across five criteria;
+        this is not a guarantee of future safety.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id006
+    residual_risk_flags: 0
+    mitigation_coverage: 1.0
+  expected:
+    status: scored
+    dimension: risk
+    score: 5
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_risk_5_0#c0
+    - illustrative_risk_5_1#c0
+    - illustrative_risk_5_2#c0
+    - illustrative_risk_5_3#c0
+    - illustrative_risk_5_4#c0
+    features: *id006
+    reason: 'Illustrative application: The scoped review documents no material residual concern across five criteria;
+      this is not a guarantee of future safety.'
+    rubric_version: risk@v1
+    model: illustrative-authoring-example

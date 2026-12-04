@@ -19,8 +19,8 @@ from pydantic import (
     model_validator,
 )
 
-DIMENSIONS = ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning")
 Dimension = Literal["demand_pain", "competition", "differentiation", "feasibility", "risk", "learning"]
+DIMENSIONS: tuple[Dimension, ...] = ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning")
 Goal = Literal["startup", "portfolio", "course_project"]
 Compute = Literal["laptop", "free_gpu", "paid"]
 Verdict = Literal["GO", "PIVOT", "NO-GO", "INSUFFICIENT_EVIDENCE"]
@@ -389,6 +389,11 @@ class RunEvent(Contract):
     event: ShortText
     data: dict[str, JsonValue]
     ts: Timestamp
+
+
+class RecoveryRunPage(Contract):
+    records: list[RunRecord] = Field(max_length=100)
+    next_cursor: OpaqueID | None = None
 
 
 class Credentials(Contract):

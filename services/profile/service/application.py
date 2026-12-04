@@ -173,6 +173,16 @@ class Application:
                 raise ServiceError(404, "run_missing", "Run not found")
             return RunRecord.model_validate(row.data)
 
+    def recovery_runs(self, cursor: str | None, limit: int) -> tuple[list[RunRecord], str | None]:
+        from sqlalchemy import select
+        with self.sessions() as session:
+            query = select(Run).where(Run.state.in_(["queued", "running"]))
+            if cursor:
+                query = query.where(Run.id > cursor)
+            rows = list(session.scalars(query.order_by(Run.id).limit(limit + 1)))
+            records = [RunRecord.model_validate(row.data) for row in rows[:limit]]
+            return records, records[-1].run_id if len(rows) > limit else None
+
     def patch_run(self, run_id: str, user_id: str, patch: RunPatch) -> RunRecord:
         with self.sessions.begin() as session:
             row = Repository(session).owned_run(run_id, user_id, lock=True)

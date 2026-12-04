@@ -6,6 +6,7 @@ from schemas import (
     Credentials,
     LoginResponse,
     ProfileUpdate,
+    RecoveryRunPage,
     RunCreateRequest,
     RunPatch,
     RunRecord,
@@ -46,6 +47,11 @@ def router(service: Application) -> APIRouter:
         run, created = service.create_run(body, idempotency_key)
         response.status_code = 201 if created else 200
         return run
+
+    @routes.get("/recovery/runs", response_model=RecoveryRunPage)
+    def recovery_runs(cursor: str | None = Query(default=None, max_length=128), limit: int = Query(default=100, ge=1, le=100)) -> RecoveryRunPage:
+        records, next_cursor = service.recovery_runs(cursor, limit)
+        return RecoveryRunPage(records=records, next_cursor=next_cursor)
 
     @routes.get("/runs/{run_id}", response_model=RunRecord)
     def get_run(run_id: str, user_id: Annotated[str, Query(min_length=1, max_length=128)]) -> RunRecord:

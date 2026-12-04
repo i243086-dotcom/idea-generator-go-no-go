@@ -21,6 +21,7 @@ from .models import (
     InternalValidateInput,
     LoginResponse,
     ProfileUpdate,
+    RecoveryRunPage,
     RunCreateRequest,
     RunEvent,
     RunPatch,
@@ -42,4 +43,4 @@ from .models import (
     WhatIfSuggestion,
 )
 
-__all__ = ['DIMENSIONS', 'GATES', 'Compute', 'Contract', 'Credentials', 'Dimension', 'DimensionAbstention', 'DimensionResult', 'DimensionScore', 'EngineConfig', 'ErrorDetail', 'ErrorResponse', 'EvidenceItem', 'GateFacts', 'GateName', 'GateStatus', 'Goal', 'IdeaCard', 'InternalValidateInput', 'LoginResponse', 'ProfileUpdate', 'RunCreateRequest', 'RunEvent', 'RunPatch', 'RunRecord', 'RunStart', 'RunState', 'Sensitivity', 'SensitivityScenario', 'StudentProfile', 'Thresholds', 'TraceRecord', 'UserResponse', 'ValidateInput', 'Verdict', 'VerdictRequest', 'VerdictResult', 'VerdictVersions', 'VerifyRequest', 'WhatIfSuggestion']
+__all__ = ['DIMENSIONS', 'GATES', 'Compute', 'Contract', 'Credentials', 'Dimension', 'DimensionAbstention', 'DimensionResult', 'DimensionScore', 'EngineConfig', 'ErrorDetail', 'ErrorResponse', 'EvidenceItem', 'GateFacts', 'GateName', 'GateStatus', 'Goal', 'IdeaCard', 'InternalValidateInput', 'LoginResponse', 'ProfileUpdate', 'RecoveryRunPage', 'RunCreateRequest', 'RunEvent', 'RunPatch', 'RunRecord', 'RunStart', 'RunState', 'Sensitivity', 'SensitivityScenario', 'StudentProfile', 'Thresholds', 'TraceRecord', 'UserResponse', 'ValidateInput', 'Verdict', 'VerdictRequest', 'VerdictResult', 'VerdictVersions', 'VerifyRequest', 'WhatIfSuggestion']

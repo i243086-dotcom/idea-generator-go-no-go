@@ -2,17 +2,28 @@ from __future__ import annotations
 
 import hmac
 import os
+from decimal import Decimal
 from enum import Enum
-from typing import Literal
+from typing import Literal, Self
 
-from fastapi import FastAPI, Header, HTTPException
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from fastapi import FastAPI, Header
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, model_validator
 
-from schemas.models import Sensitivity, Thresholds, VerdictVersions
+from schemas.models import (
+    Dimension,
+    GateName,
+    GateStatus,
+    Sensitivity,
+    Thresholds,
+    Verdict,
+    VerdictVersions,
+)
 from schemas.models import VerdictRequest as CanonicalVerdictRequest
 from schemas.models import VerdictResult as CanonicalVerdictResult
+from services.common.engine_config import ORDER, load
+from services.common.http import ServiceError, install_errors
 
-DIMS = ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning")
+DIMS = ORDER
 WEIGHTS = {
     "startup": (25, 20, 20, 15, 15, 5),
     "portfolio": (15, 15, 15, 25, 10, 20),
@@ -50,11 +61,11 @@ class Evidence(BaseModel):
 class Scored(BaseModel):
     model_config = ConfigDict(extra="forbid")
     status: Literal["scored"] = "scored"
-    dimension: str
+    dimension: Dimension
     score: float = Field(ge=0, le=5)
     confidence: float = Field(ge=0, le=1)
     evidence_ids: list[str]
-    features: dict = {}
+    features: dict[str, JsonValue] = {}
     reason: str
     rubric_version: str
     model: str
@@ -63,7 +74,7 @@ class Scored(BaseModel):
 class Abstained(BaseModel):
     model_config = ConfigDict(extra="forbid")
     status: Literal["abstained"] = "abstained"
-    dimension: str
+    dimension: Dimension
     score: None = None
     confidence: None = None
     evidence_ids: list[str] = []
@@ -71,14 +82,14 @@ class Abstained(BaseModel):
     reason: str
     rubric_version: str
     model: str | None = None
-    features: dict = {}
+    features: dict[str, JsonValue] = {}
 
 
 class Gates(BaseModel):
-    evidence: str
-    feasibility: str
-    risk: str
-    duplicate: str
+    evidence: GateStatus
+    feasibility: GateStatus
+    risk: GateStatus
+    duplicate: GateStatus
 
 
 class GateFacts(BaseModel):
@@ -101,8 +112,8 @@ class Config(BaseModel):
     profile_weights_version: str = "w1"
 
     @model_validator(mode="after")
-    def valid(self):
-        if len(self.weights) != 6 or abs(sum(self.weights) - 100) > 1e-6 or self.T_no > self.T_go:
+    def valid(self) -> Self:
+        if len(self.weights) != 6 or min(self.weights) < 0 or abs(sum(self.weights) - 100) > 1e-6 or self.T_no > self.T_go:
             raise ValueError("invalid engine configuration")
         return self
 
@@ -121,24 +132,24 @@ class Result(BaseModel):
     idea_id: str
     version: int
     run_id: str
-    verdict: str
+    verdict: Verdict
     stability: str | None
     score: float | None
     confidence: float | None
     gates: Gates
     weights: list[float]
-    thresholds: dict
+    thresholds: dict[str, float]
     scores: list[Scored | Abstained]
-    weakest_dimension: str | None
-    what_would_make_go: list[dict]
-    sensitivity: dict
-    versions: dict
+    weakest_dimension: Dimension | None
+    what_would_make_go: list[dict[str, JsonValue]]
+    sensitivity: dict[str, JsonValue]
+    versions: dict[str, str]
     gate_reasons: list[str] = []
     missing_evidence: list[str] = []
     reason: str = ""
 
 
-def _gate(req: Request):
+def _gate(req: Request) -> tuple[Gates, float]:
     groups = {e.source_group_id for e in req.gate_facts.evidence}
     plats = {e.platform for e in req.gate_facts.evidence}
     evidence = (
@@ -158,7 +169,7 @@ def _gate(req: Request):
         if req.gate_facts.legal_safety_blocker is True
         else ("pass" if req.gate_facts.legal_safety_blocker is False else "unknown")
     )
-    duplicate = (
+    duplicate: GateStatus = (
         "fail"
         if req.gate_facts.duplicate_checked and req.gate_facts.duplicate_product
         else ("pass" if req.gate_facts.duplicate_checked else "unknown")
@@ -188,25 +199,25 @@ def decide(req: Request) -> Result:
         reasons.append(req.gate_facts.risk_reason or "known legal or safety blocker")
     if gates.duplicate == "fail":
         reasons.append(f"duplicate product: {req.gate_facts.duplicate_product}")
-    conf = score = None
-    weakest = None
-    verdict = "INSUFFICIENT_EVIDENCE"
+    conf: float | None = None
+    score: float | None = None
+    weakest: Dimension | None = None
+    verdict: Verdict = "INSUFFICIENT_EVIDENCE"
     if gates.evidence == "pass" and all(d in scored for d in DIMS):
-        conf = 0.7 * sum(scored[d].confidence for d in DIMS) / 6 + 0.3 * min(
-            1, len({e.source_group_id for e in req.gate_facts.evidence}) / 5
-        )
-        score = sum(w * scored[d].score for w, d in zip(req.config.weights, DIMS)) / 5
-        weakest = min(DIMS, key=lambda d: (scored[d].score, DIMS.index(d)))
+        conf = float(Decimal("0.7") * sum(Decimal(str(scored[d].confidence)) for d in DIMS) / 6
+                     + Decimal("0.3") * min(Decimal(1), Decimal(len({e.source_group_id for e in req.gate_facts.evidence})) / 5))
+        score = min(100.0, max(0.0, float(sum(Decimal(str(w)) * Decimal(str(scored[d].score)) for w, d in zip(req.config.weights, DIMS)) / 5)))
+        weakest = sorted(DIMS, key=lambda d: (scored[d].score, DIMS.index(d)))[0]
         gate_values = gates.model_dump().values()
         if any(x == "fail" for x in gate_values):
             verdict = "NO-GO"
-        elif any(x == "unknown" for x in gate_values) or conf < req.config.minimum_confidence:
+        elif any(x == "unknown" for x in gate_values) or conf + 1e-10 < req.config.minimum_confidence:
             verdict = "INSUFFICIENT_EVIDENCE"
-        elif score < req.config.T_no:
+        elif score + 1e-10 < req.config.T_no:
             verdict = "NO-GO"
         elif any(scored[d].score < req.config.floor for d in DIMS[:5]):
             verdict = "PIVOT"
-        elif score >= req.config.T_go:
+        elif score + 1e-10 >= req.config.T_go:
             verdict = "GO"
         else:
             verdict = "PIVOT"
@@ -245,26 +256,53 @@ def decide(req: Request) -> Result:
 
 
 app = FastAPI(title="M11 Verdict Engine")
+install_errors(app)
 TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN")
 
 
 def _auth(value: str | None) -> None:
-    if not TOKEN or not value or not hmac.compare_digest(value, TOKEN):
-        raise HTTPException(status_code=401, detail="invalid internal token")
+    if not TOKEN or len(TOKEN) < 32 or not value or not hmac.compare_digest(value.encode(), TOKEN.encode()):
+        raise ServiceError(401, "internal_auth_required", "Internal authentication required")
 
 
 @app.get("/health")
-def health():
+def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
 @app.get("/ready")
-def ready():
-    return (
-        {"status": "ready", "engine_version": "m11@v1"}
-        if TOKEN
-        else {"status": "not_ready", "reason": "INTERNAL_SERVICE_TOKEN is not configured"}
-    )
+def ready() -> dict[str, str]:
+    try:
+        if not TOKEN or len(TOKEN) < 32:
+            raise ValueError("Internal authentication unavailable")
+        config = load("course_project")
+    except (OSError, ValueError, KeyError):
+        raise ServiceError(503, "engine_not_ready", "Trusted engine configuration or authentication unavailable", True) from None
+    return {"status": "ready", "engine_version": config.engine_version}
+
+
+def gate_reasons(req: CanonicalVerdictRequest) -> dict[GateName, str]:
+    facts = req.gate_facts
+    groups = len({e.source_group_id for e in facts.evidence})
+    platforms = len({e.platform for e in facts.evidence})
+    available = req.profile.hours_per_week * req.profile.weeks_available * req.profile.team_size
+    estimate = facts.estimated_hours
+    differentiation = next(s for s in req.scores if s.dimension == "differentiation")
+    duplicate = "Competition check not performed"
+    if facts.duplicate_checked:
+        duplicate = "Competition check found no same-user/core-feature duplicate"
+        if facts.duplicate_product:
+            duplicate = f"Duplicate {facts.duplicate_product}; differentiation " + (
+                f"{differentiation.score:g} (exception requires >=3)" if differentiation.status == "scored"
+                else "abstained; duplicate gate unknown")
+    return {
+        "evidence": f"{groups} independent source groups on {platforms} platforms; requires >=3 and >=2",
+        "feasibility": f"Available {available:g} total person-hours (per-member hours x weeks x team); " + (
+            "effort unknown" if estimate is None else f"estimated {estimate:g}; shortfall {max(0, estimate-available):g} hours"),
+        "risk": facts.risk_reason or ("Known legal/safety blocker" if facts.legal_safety_blocker is True
+                  else "No legal/safety blocker found" if facts.legal_safety_blocker is False else "Legal/safety facts unknown"),
+        "duplicate": duplicate,
+    }
 
 
 def _base_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
@@ -299,8 +337,8 @@ def _base_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
         ),
     )
     result = decide(local)
-    gate_values = result.gates.model_dump()
-    reasons = {k: (result.reason or "gate evaluated") for k in gate_values}
+    gate_values: dict[GateName, GateStatus] = {"evidence": result.gates.evidence, "feasibility": result.gates.feasibility, "risk": result.gates.risk, "duplicate": result.gates.duplicate}
+    reasons = gate_reasons(req)
     thresholds = Thresholds(
         T_go=local.config.T_go, T_no=local.config.T_no, floor=local.config.floor
     )
@@ -328,8 +366,10 @@ def _base_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
         ),
         gate_reasons=reasons,
         missing_evidence=result.missing_evidence,
-        reason=result.reason
-        or f"{result.verdict}: weighted score {result.score}; all gates evaluated",
+        reason=result.reason or f"{result.verdict}: weighted score {result.score}; " + (
+            "floor breach: " + ", ".join(s.dimension for s in req.scores if s.status == "scored" and s.dimension != "learning" and s.score < req.config.thresholds.floor)
+            if any(s.status == "scored" and s.dimension != "learning" and s.score < req.config.thresholds.floor for s in req.scores)
+            else "all gates evaluated; thresholds and confidence applied"),
     )
 
 
@@ -344,20 +384,22 @@ def decide_canonical(req: CanonicalVerdictRequest) -> CanonicalVerdictResult:
 
 
 @app.post("/verdict", response_model=CanonicalVerdictResult)
-def verdict(req: CanonicalVerdictRequest, x_internal_token: str | None = Header(default=None)):
+def verdict(req: CanonicalVerdictRequest, x_internal_token: str | None = Header(default=None)) -> CanonicalVerdictResult:
     _auth(x_internal_token)
+    trusted(req)
     return decide_canonical(req)
 
 
-@app.post("/legacy-verdict", response_model=Result)
-def legacy_verdict(req: Request, x_internal_token: str | None = Header(default=None)):
-    _auth(x_internal_token)
-    return decide(req)
+def trusted(req: CanonicalVerdictRequest) -> None:
+    ready()
+    if req.config != load(req.profile.goal):
+        raise ServiceError(409, "engine_config_conflict", "Engine configuration differs from the trusted version; reload configuration")
 
 
 @app.post("/whatif")
-def whatif(req: CanonicalVerdictRequest, x_internal_token: str | None = Header(default=None)):
+def whatif(req: CanonicalVerdictRequest, x_internal_token: str | None = Header(default=None)) -> dict[str, object]:
     _auth(x_internal_token)
+    trusted(req)
     from services.verdict.analysis import whatif as search
 
     return search(req, _base_canonical)

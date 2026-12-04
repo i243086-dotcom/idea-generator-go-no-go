@@ -1,4 +1,5 @@
 """Synthetic fixtures verify deterministic arithmetic, never collected evidence."""
+
 import json
 from pathlib import Path
 
@@ -9,7 +10,9 @@ from services.verdict.config import load
 
 
 def fixture():
-    return VerdictRequest.model_validate(json.loads(Path("tests/schemas/fixtures/complete.json").read_text()))
+    return VerdictRequest.model_validate(
+        json.loads(Path("tests/schemas/fixtures/complete.json").read_text())
+    )
 
 
 def test_official_sensitivity():
@@ -24,8 +27,21 @@ def test_challenge_deductions_are_capped_and_deduplicated():
     req = fixture()
     dimension = req.scores[0].dimension
     evidence = req.scores[0].evidence_ids
-    objection = {"objection_id":"one", "accepted":True, "dimension":dimension, "evidence_ids":evidence}
-    result = challenge(req, [objection, objection, objection | {"objection_id":"two"}, objection | {"objection_id":"three"}])
+    objection = {
+        "objection_id": "one",
+        "accepted": True,
+        "dimension": dimension,
+        "evidence_ids": evidence,
+    }
+    result = challenge(
+        req,
+        [
+            objection,
+            objection,
+            objection | {"objection_id": "two"},
+            objection | {"objection_id": "three"},
+        ],
+    )
     assert result.scores[0].score == max(0, req.scores[0].score - 1)
     assert abs(result.scores[0].confidence - max(0, req.scores[0].confidence - 0.2)) < 1e-9
     assert req.scores[0].score != result.scores[0].score

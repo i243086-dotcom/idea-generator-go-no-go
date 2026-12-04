@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import heapq
 from collections.abc import Callable
+from decimal import Decimal
 from typing import Any
 
 from schemas.models import (
@@ -88,8 +88,19 @@ def sensitivity(
 def challenge(req: VerdictRequest, objections: list[dict[str, Any]]) -> VerdictRequest:
     """Apply unique accepted evidence-backed objections, capped per dimension."""
     result = req.model_copy(deep=True)
+    # Carry engine bookkeeping with the returned immutable input snapshot, allowing another
+    # accepted-objection batch in the same run/version without repeated deductions. The
+    # namespaced field is engine-owned; public/scorer inputs do not supply acceptance grants.
     seen: set[str] = set()
     counts: dict[str, int] = {}
+    identity = f"{req.run_id}:{req.idea_id}:{req.version}"
+    for score in result.scores:
+        prior = score.features.get("engine_challenge_ledger")
+        if isinstance(prior, dict) and prior.get("identity") == identity:
+            ids = prior.get("objection_ids")
+            if isinstance(ids, list) and all(isinstance(value, str) for value in ids):
+                seen.update(str(value) for value in ids)
+                counts[score.dimension] = min(2, len(ids))
     evidence = {e.evidence_id for e in req.gate_facts.evidence}
     for objection in objections:
         key = str(objection.get("objection_id", ""))
@@ -97,8 +108,9 @@ def challenge(req: VerdictRequest, objections: list[dict[str, Any]]) -> VerdictR
         if (
             not key
             or key in seen
-            or not objection.get("accepted")
-            or not ids
+            or objection.get("accepted") is not True
+            or not isinstance(ids, list)
+            or not ids or not all(isinstance(value, str) for value in ids)
             or not set(ids) <= evidence
         ):
             continue
@@ -111,6 +123,12 @@ def challenge(req: VerdictRequest, objections: list[dict[str, Any]]) -> VerdictR
                 item.score = max(0, item.score - 0.5)
                 item.confidence = max(0, item.confidence - 0.1)
                 counts[dimension] = counts.get(dimension, 0) + 1
+                prior = item.features.get("engine_challenge_ledger")
+                prior_ids = prior.get("objection_ids", []) if isinstance(prior, dict) else []
+                item.features["engine_challenge_ledger"] = {
+                    "identity": identity,
+                    "objection_ids": [*prior_ids, key] if isinstance(prior_ids, list) else [key],
+                }
     return result
 
 
@@ -136,48 +154,54 @@ def whatif(
             "prerequisites": baseline.gate_reasons,
         }
     scores = {s.dimension: s for s in req.scores if isinstance(s, DimensionScore)}
-    levels = [
-        [min(5, scores[d].score + 0.5 * i) for i in range(12) if scores[d].score + 0.5 * i < 5]
-        + [5.0]
-        for d in DIMENSIONS
-    ]
-    initial = (0,) * 6
-    queue: list[tuple[float, int, tuple[int, ...]]] = [(0, 0, initial)]
-    seen: set[tuple[int, ...]] = {initial}
-    while queue:
-        _, _, state = heapq.heappop(queue)
-        candidate = req.model_copy(deep=True)
-        for item in candidate.scores:
-            assert isinstance(item, DimensionScore)
-            item.score = levels[DIMENSIONS.index(item.dimension)][
-                state[DIMENSIONS.index(item.dimension)]
-            ]
-        result = evaluate(candidate)
-        if result.verdict == "GO":
-            changes = [
-                f"{d}: {scores[d].score:g} -> {levels[i][state[i]]:g}"
-                for i, d in enumerate(DIMENSIONS)
-                if state[i]
-            ]
-            return {
-                "suggestions": [
-                    {
-                        "change": "Hypothetical: " + "; ".join(changes),
-                        "new_score": result.score,
-                        "new_verdict": "GO",
-                        "hypothetical": True,
-                    }
-                ],
-                "hypothetical": True,
-                "reason": "Minimum total score increase; requires new evidence and rescoring",
-            }
-        for i in range(6):
-            next_state = list(state)
-            next_state[i] += 1
-            neighbor = tuple(next_state)
-            if next_state[i] >= len(levels[i]) or neighbor in seen:
-                continue
-            seen.add(neighbor)
-            cost = sum(levels[j][neighbor[j]] - scores[d].score for j, d in enumerate(DIMENSIONS))
-            heapq.heappush(queue, (cost, sum(v > 0 for v in neighbor), neighbor))
-    return {"suggestions": [], "hypothetical": True, "reason": "No score-only GO exists"}
+    # Exact suffix dynamic programming avoids exponential heap traversal. For each total
+    # increase/count, keep maximum reachable weighted gain; reconstruct earliest dimensions
+    # first only after the minimum feasible cost and changed-dimension count are known.
+    origins = [Decimal(str(scores[d].score)) for d in DIMENSIONS]
+    weights = [Decimal(str(req.config.weights[d])) for d in DIMENSIONS]
+    levels: list[list[Decimal]] = []
+    for i, origin in enumerate(origins):
+        candidates = {min(Decimal(5), origin + Decimal("0.5") * n) for n in range(12)}
+        levels.append(sorted(v for v in candidates if i == 5 or v >= Decimal(str(req.config.thresholds.floor))))
+    suffix: list[dict[tuple[Decimal, int], Decimal]] = [{} for _ in range(7)]
+    suffix[6][(Decimal(0), 0)] = Decimal(0)
+    for i in range(5, -1, -1):
+        for value in levels[i]:
+            increase = value - origins[i]
+            for (cost, count), gain in suffix[i + 1].items():
+                key = (cost + increase, count + int(increase > 0))
+                suffix[i][key] = max(suffix[i].get(key, Decimal(-1)), gain + increase * weights[i])
+    target = max(Decimal(0), Decimal(str(req.config.thresholds.T_go)) * 5 - sum(
+        weight * origin for weight, origin in zip(weights, origins)))
+    feasible = sorted(key for key, gain in suffix[0].items() if gain + Decimal("1e-9") >= target)
+    if not feasible:
+        return {"suggestions": [], "hypothetical": True, "reason": "No score-only GO exists"}
+    cost, count = feasible[0]
+    remaining_cost, remaining_count, remaining_gain = cost, count, target
+    selected: list[Decimal] = []
+    for i in range(6):
+        for value in reversed(levels[i]):
+            increase = value - origins[i]
+            key = (remaining_cost - increase, remaining_count - int(increase > 0))
+            if key in suffix[i + 1] and suffix[i + 1][key] + increase * weights[i] + Decimal("1e-9") >= remaining_gain:
+                selected.append(value)
+                remaining_cost, remaining_count = key
+                remaining_gain -= increase * weights[i]
+                break
+    assert remaining_cost == 0 and remaining_count == 0 and remaining_gain <= Decimal("1e-9")
+    candidate = req.model_copy(deep=True)
+    for item in candidate.scores:
+        assert isinstance(item, DimensionScore)
+        item.score = float(selected[DIMENSIONS.index(item.dimension)])
+    result = evaluate(candidate)
+    assert result.verdict == "GO", "Counterfactual must satisfy the actual engine"
+    stability = sensitivity(candidate, result, evaluate)
+    changes = {d: float(selected[i] - origins[i]) for i, d in enumerate(DIMENSIONS) if selected[i] != origins[i]}
+    return {
+        "suggestions": [{"change": "Hypothetical: " + "; ".join(
+            f"{d}: {scores[d].score:g} -> {selected[i]:g}" for i, d in enumerate(DIMENSIONS) if d in changes),
+            "new_score": result.score, "new_verdict": result.verdict, "hypothetical": True}],
+        "hypothetical": True, "total_increase": float(cost), "changes": changes,
+        "stability": "BORDERLINE" if stability.flipped else "STABLE",
+        "reason": "Minimum total increase, then fewest dimensions, then fixed dimension order; requires evidence and rescoring",
+    }

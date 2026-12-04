@@ -2,12 +2,19 @@
   "apiVersion": "kustomize.config.k8s.io/v1beta1",
   "kind": "Kustomization",
   "resources": [
+    "agentops-pvc.yaml",
+    "agentops-service.yaml",
+    "agentops.yaml",
     "configmap.yaml",
+    "engine-config.yaml",
     "gateway-service.yaml",
     "gateway.yaml",
     "migrate.yaml",
     "namespace.yaml",
     "networkpolicies.yaml",
+    "orchestrator-pvc.yaml",
+    "orchestrator-service.yaml",
+    "orchestrator.yaml",
     "postgres-service.yaml",
     "postgres.yaml",
     "profile-service.yaml",
@@ -15,6 +22,8 @@
     "redis-service.yaml",
     "redis.yaml",
     "ui-service.yaml",
-    "ui.yaml"
+    "ui.yaml",
+    "verdict-service.yaml",
+    "verdict.yaml"
   ]
 }

@@ -1,8 +1,452 @@
 dimension: differentiation
 version: 1
-scale: 0-5
-anchors: {0: identical core, 1: cosmetic, 2: small distinction, 3: clear gap, 4: strong gap, 5: unique unmet need}
-features: [gap_strength, duplicate_core_features]
-required_evidence: gap and competitor evidence
-output_schema: DimensionResult
-examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]
+rubric_set_version: r1
+scale: 0-5 (higher is better)
+notice: All examples are illustrative fixtures. They do not count as corpus cards, training data or evaluations.
+anchors:
+  0: The comparison checklist finds no user-visible advantage over the named alternative.
+  1: One small convenience gap is verified, with little effect on the core workflow.
+  2: Two incremental gaps help a narrow workflow but leave substantial same-core overlap.
+  3: Three documented gaps yield a clear user-visible distinction; duplicate exception boundary is exactly 3.
+  4: Four material gaps differentiate most of the targeted workflow.
+  5: Five independently corroborated gaps support a distinctive, coherent workflow and customer benefit.
+features:
+  documented_gap_count:
+    formula: Count distinct target-user/core-workflow gaps supported by retrieved comparison evidence; deduplicate
+      synonymous claims.
+    unit: gaps
+    direction: higher supports differentiation
+  gap_coverage:
+    formula: Distinct supported workflow gaps / five explicit comparison criteria.
+    unit: ratio [0,1]
+    direction: higher supports differentiation
+evidence_requirements:
+  numeric: Every numeric score, including zero, cites verified findings with stored quotes and provenance.
+  missing: Missing/unverifiable evidence yields DimensionAbstention with score/confidence null, never a guessed
+    zero.
+  independence: Group mirrors/syndication by source_group_id; canonical platform is the independent origin platform.
+  gates: M11 separately enforces at least three independent origins on two platforms and the other hard gates.
+output_schema:
+  reference: schemas/json/DimensionScore.json
+  alternative: schemas/json/DimensionAbstention.json
+  fields:
+  - status
+  - dimension
+  - score
+  - confidence
+  - evidence_ids
+  - features
+  - reason
+  - rubric_version
+  - model
+agent_mapping: See dimensions.yaml; demand, competition/differentiation, feasibility/learning and risk.
+examples:
+- score: 0
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A local, conflict-aware planning workflow compared with a named generic task manager
+    observations:
+      supported_distinct_gaps: 0
+      comparison_criteria: 5
+    evidence:
+    - evidence_id: illustrative_differentiation_0_0#c0
+      card_id: illustrative_differentiation_0_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/0/0
+      quote: 'ILLUSTRATIVE ONLY: The comparison checklist finds no user-visible advantage over the named alternative.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_0_1#c0
+      card_id: illustrative_differentiation_0_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/0/1
+      quote: 'ILLUSTRATIVE ONLY: The comparison checklist finds no user-visible advantage over the named alternative.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_0_2#c0
+      card_id: illustrative_differentiation_0_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/0/2
+      quote: 'ILLUSTRATIVE ONLY: The comparison checklist finds no user-visible advantage over the named alternative.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_0_3#c0
+      card_id: illustrative_differentiation_0_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/0/3
+      quote: 'ILLUSTRATIVE ONLY: The comparison checklist finds no user-visible advantage over the named alternative.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_0_4#c0
+      card_id: illustrative_differentiation_0_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/0/4
+      quote: 'ILLUSTRATIVE ONLY: The comparison checklist finds no user-visible advantage over the named alternative.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id001
+    documented_gap_count: 0
+    gap_coverage: 0.0
+  expected:
+    status: scored
+    dimension: differentiation
+    score: 0
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_differentiation_0_0#c0
+    - illustrative_differentiation_0_1#c0
+    - illustrative_differentiation_0_2#c0
+    - illustrative_differentiation_0_3#c0
+    - illustrative_differentiation_0_4#c0
+    features: *id001
+    reason: 'Illustrative application: The comparison checklist finds no user-visible advantage over the named alternative.'
+    rubric_version: differentiation@v1
+    model: illustrative-authoring-example
+- score: 1
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A local, conflict-aware planning workflow compared with a named generic task manager
+    observations:
+      supported_distinct_gaps: 1
+      comparison_criteria: 5
+    evidence:
+    - evidence_id: illustrative_differentiation_1_0#c0
+      card_id: illustrative_differentiation_1_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/1/0
+      quote: 'ILLUSTRATIVE ONLY: One small convenience gap is verified, with little effect on the core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_1_1#c0
+      card_id: illustrative_differentiation_1_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/1/1
+      quote: 'ILLUSTRATIVE ONLY: One small convenience gap is verified, with little effect on the core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_1_2#c0
+      card_id: illustrative_differentiation_1_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/1/2
+      quote: 'ILLUSTRATIVE ONLY: One small convenience gap is verified, with little effect on the core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_1_3#c0
+      card_id: illustrative_differentiation_1_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/1/3
+      quote: 'ILLUSTRATIVE ONLY: One small convenience gap is verified, with little effect on the core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_1_4#c0
+      card_id: illustrative_differentiation_1_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/1/4
+      quote: 'ILLUSTRATIVE ONLY: One small convenience gap is verified, with little effect on the core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id002
+    documented_gap_count: 1
+    gap_coverage: 0.2
+  expected:
+    status: scored
+    dimension: differentiation
+    score: 1
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_differentiation_1_0#c0
+    - illustrative_differentiation_1_1#c0
+    - illustrative_differentiation_1_2#c0
+    - illustrative_differentiation_1_3#c0
+    - illustrative_differentiation_1_4#c0
+    features: *id002
+    reason: 'Illustrative application: One small convenience gap is verified, with little effect on the core workflow.'
+    rubric_version: differentiation@v1
+    model: illustrative-authoring-example
+- score: 2
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A local, conflict-aware planning workflow compared with a named generic task manager
+    observations:
+      supported_distinct_gaps: 2
+      comparison_criteria: 5
+    evidence:
+    - evidence_id: illustrative_differentiation_2_0#c0
+      card_id: illustrative_differentiation_2_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/2/0
+      quote: 'ILLUSTRATIVE ONLY: Two incremental gaps help a narrow workflow but leave substantial same-core overlap.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_2_1#c0
+      card_id: illustrative_differentiation_2_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/2/1
+      quote: 'ILLUSTRATIVE ONLY: Two incremental gaps help a narrow workflow but leave substantial same-core overlap.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_2_2#c0
+      card_id: illustrative_differentiation_2_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/2/2
+      quote: 'ILLUSTRATIVE ONLY: Two incremental gaps help a narrow workflow but leave substantial same-core overlap.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_2_3#c0
+      card_id: illustrative_differentiation_2_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/2/3
+      quote: 'ILLUSTRATIVE ONLY: Two incremental gaps help a narrow workflow but leave substantial same-core overlap.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_2_4#c0
+      card_id: illustrative_differentiation_2_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/2/4
+      quote: 'ILLUSTRATIVE ONLY: Two incremental gaps help a narrow workflow but leave substantial same-core overlap.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id003
+    documented_gap_count: 2
+    gap_coverage: 0.4
+  expected:
+    status: scored
+    dimension: differentiation
+    score: 2
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_differentiation_2_0#c0
+    - illustrative_differentiation_2_1#c0
+    - illustrative_differentiation_2_2#c0
+    - illustrative_differentiation_2_3#c0
+    - illustrative_differentiation_2_4#c0
+    features: *id003
+    reason: 'Illustrative application: Two incremental gaps help a narrow workflow but leave substantial same-core
+      overlap.'
+    rubric_version: differentiation@v1
+    model: illustrative-authoring-example
+- score: 3
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A local, conflict-aware planning workflow compared with a named generic task manager
+    observations:
+      supported_distinct_gaps: 3
+      comparison_criteria: 5
+    evidence:
+    - evidence_id: illustrative_differentiation_3_0#c0
+      card_id: illustrative_differentiation_3_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/3/0
+      quote: 'ILLUSTRATIVE ONLY: Three documented gaps yield a clear user-visible distinction; duplicate exception
+        boundary is exactly 3.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_3_1#c0
+      card_id: illustrative_differentiation_3_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/3/1
+      quote: 'ILLUSTRATIVE ONLY: Three documented gaps yield a clear user-visible distinction; duplicate exception
+        boundary is exactly 3.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_3_2#c0
+      card_id: illustrative_differentiation_3_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/3/2
+      quote: 'ILLUSTRATIVE ONLY: Three documented gaps yield a clear user-visible distinction; duplicate exception
+        boundary is exactly 3.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_3_3#c0
+      card_id: illustrative_differentiation_3_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/3/3
+      quote: 'ILLUSTRATIVE ONLY: Three documented gaps yield a clear user-visible distinction; duplicate exception
+        boundary is exactly 3.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_3_4#c0
+      card_id: illustrative_differentiation_3_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/3/4
+      quote: 'ILLUSTRATIVE ONLY: Three documented gaps yield a clear user-visible distinction; duplicate exception
+        boundary is exactly 3.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id004
+    documented_gap_count: 3
+    gap_coverage: 0.6
+  expected:
+    status: scored
+    dimension: differentiation
+    score: 3
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_differentiation_3_0#c0
+    - illustrative_differentiation_3_1#c0
+    - illustrative_differentiation_3_2#c0
+    - illustrative_differentiation_3_3#c0
+    - illustrative_differentiation_3_4#c0
+    features: *id004
+    reason: 'Illustrative application: Three documented gaps yield a clear user-visible distinction; duplicate exception
+      boundary is exactly 3.'
+    rubric_version: differentiation@v1
+    model: illustrative-authoring-example
+- score: 4
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A local, conflict-aware planning workflow compared with a named generic task manager
+    observations:
+      supported_distinct_gaps: 4
+      comparison_criteria: 5
+    evidence:
+    - evidence_id: illustrative_differentiation_4_0#c0
+      card_id: illustrative_differentiation_4_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/4/0
+      quote: 'ILLUSTRATIVE ONLY: Four material gaps differentiate most of the targeted workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_4_1#c0
+      card_id: illustrative_differentiation_4_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/4/1
+      quote: 'ILLUSTRATIVE ONLY: Four material gaps differentiate most of the targeted workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_4_2#c0
+      card_id: illustrative_differentiation_4_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/4/2
+      quote: 'ILLUSTRATIVE ONLY: Four material gaps differentiate most of the targeted workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_4_3#c0
+      card_id: illustrative_differentiation_4_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/4/3
+      quote: 'ILLUSTRATIVE ONLY: Four material gaps differentiate most of the targeted workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_4_4#c0
+      card_id: illustrative_differentiation_4_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/4/4
+      quote: 'ILLUSTRATIVE ONLY: Four material gaps differentiate most of the targeted workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id005
+    documented_gap_count: 4
+    gap_coverage: 0.8
+  expected:
+    status: scored
+    dimension: differentiation
+    score: 4
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_differentiation_4_0#c0
+    - illustrative_differentiation_4_1#c0
+    - illustrative_differentiation_4_2#c0
+    - illustrative_differentiation_4_3#c0
+    - illustrative_differentiation_4_4#c0
+    features: *id005
+    reason: 'Illustrative application: Four material gaps differentiate most of the targeted workflow.'
+    rubric_version: differentiation@v1
+    model: illustrative-authoring-example
+- score: 5
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: A local, conflict-aware planning workflow compared with a named generic task manager
+    observations:
+      supported_distinct_gaps: 5
+      comparison_criteria: 5
+    evidence:
+    - evidence_id: illustrative_differentiation_5_0#c0
+      card_id: illustrative_differentiation_5_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/5/0
+      quote: 'ILLUSTRATIVE ONLY: Five independently corroborated gaps support a distinctive, coherent workflow and
+        customer benefit.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_5_1#c0
+      card_id: illustrative_differentiation_5_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/5/1
+      quote: 'ILLUSTRATIVE ONLY: Five independently corroborated gaps support a distinctive, coherent workflow and
+        customer benefit.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_5_2#c0
+      card_id: illustrative_differentiation_5_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/5/2
+      quote: 'ILLUSTRATIVE ONLY: Five independently corroborated gaps support a distinctive, coherent workflow and
+        customer benefit.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_5_3#c0
+      card_id: illustrative_differentiation_5_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/5/3
+      quote: 'ILLUSTRATIVE ONLY: Five independently corroborated gaps support a distinctive, coherent workflow and
+        customer benefit.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_differentiation_5_4#c0
+      card_id: illustrative_differentiation_5_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/differentiation/5/4
+      quote: 'ILLUSTRATIVE ONLY: Five independently corroborated gaps support a distinctive, coherent workflow and
+        customer benefit.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id006
+    documented_gap_count: 5
+    gap_coverage: 1.0
+  expected:
+    status: scored
+    dimension: differentiation
+    score: 5
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_differentiation_5_0#c0
+    - illustrative_differentiation_5_1#c0
+    - illustrative_differentiation_5_2#c0
+    - illustrative_differentiation_5_3#c0
+    - illustrative_differentiation_5_4#c0
+    features: *id006
+    reason: 'Illustrative application: Five independently corroborated gaps support a distinctive, coherent workflow
+      and customer benefit.'
+    rubric_version: differentiation@v1
+    model: illustrative-authoring-example

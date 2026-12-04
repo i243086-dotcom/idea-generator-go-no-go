@@ -1,8 +1,453 @@
 dimension: demand_pain
 version: 1
-scale: 0-5
-anchors: {0: no evidence, 1: weak mention, 2: limited repeated pain, 3: multiple sources, 4: strong recurring pain, 5: broad independent recent evidence}
-features: [source_groups, platforms, complaint_count, trend_growth]
-required_evidence: independent source groups
-output_schema: DimensionResult
-examples: [{score: 0}, {score: 1}, {score: 2}, {score: 3}, {score: 4}, {score: 5}]
+rubric_set_version: r1
+scale: 0-5 (higher is better)
+notice: All examples are illustrative fixtures. They do not count as corpus cards, training data or evaluations.
+anchors:
+  0: Five researched origins explicitly report no recurring pain in the defined workflow.
+  1: One origin describes mild, infrequent inconvenience; others report no recurring pain.
+  2: Two origins independently report a bounded inconvenience with occasional workaround cost.
+  3: Three origins independently describe recurring pain and a costly workaround.
+  4: Four origins corroborate frequent pain and clear time or money lost.
+  5: All five origins corroborate severe recurring pain with documented costly workarounds.
+features:
+  recurring_pain_groups:
+    formula: Count distinct source_group_id with a corroborated recurring-pain observation; exclude mirrors and
+      repeated chunks.
+    unit: independent origins
+    direction: higher supports demand
+  pain_origin_ratio:
+    formula: recurring_pain_groups / researched_origin_groups; undefined when denominator is zero, requiring abstention.
+    unit: ratio [0,1]
+    direction: higher supports demand
+evidence_requirements:
+  numeric: Every numeric score, including zero, cites verified findings with stored quotes and provenance.
+  missing: Missing/unverifiable evidence yields DimensionAbstention with score/confidence null, never a guessed
+    zero.
+  independence: Group mirrors/syndication by source_group_id; canonical platform is the independent origin platform.
+  gates: M11 separately enforces at least three independent origins on two platforms and the other hard gates.
+output_schema:
+  reference: schemas/json/DimensionScore.json
+  alternative: schemas/json/DimensionAbstention.json
+  fields:
+  - status
+  - dimension
+  - score
+  - confidence
+  - evidence_ids
+  - features
+  - reason
+  - rubric_version
+  - model
+agent_mapping: See dimensions.yaml; demand, competition/differentiation, feasibility/learning and risk.
+examples:
+- score: 0
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Student teams reconciling assignment deadlines across separate course systems
+    observations:
+      recurring_pain_groups: 0
+      researched_origin_groups: 5
+    evidence:
+    - evidence_id: illustrative_demand_pain_0_0#c0
+      card_id: illustrative_demand_pain_0_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/0/0
+      quote: 'ILLUSTRATIVE ONLY: Five researched origins explicitly report no recurring pain in the defined workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_0_1#c0
+      card_id: illustrative_demand_pain_0_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/0/1
+      quote: 'ILLUSTRATIVE ONLY: Five researched origins explicitly report no recurring pain in the defined workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_0_2#c0
+      card_id: illustrative_demand_pain_0_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/0/2
+      quote: 'ILLUSTRATIVE ONLY: Five researched origins explicitly report no recurring pain in the defined workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_0_3#c0
+      card_id: illustrative_demand_pain_0_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/0/3
+      quote: 'ILLUSTRATIVE ONLY: Five researched origins explicitly report no recurring pain in the defined workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_0_4#c0
+      card_id: illustrative_demand_pain_0_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/0/4
+      quote: 'ILLUSTRATIVE ONLY: Five researched origins explicitly report no recurring pain in the defined workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id001
+    recurring_pain_groups: 0
+    pain_origin_ratio: 0.0
+  expected:
+    status: scored
+    dimension: demand_pain
+    score: 0
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_demand_pain_0_0#c0
+    - illustrative_demand_pain_0_1#c0
+    - illustrative_demand_pain_0_2#c0
+    - illustrative_demand_pain_0_3#c0
+    - illustrative_demand_pain_0_4#c0
+    features: *id001
+    reason: 'Illustrative application: Five researched origins explicitly report no recurring pain in the defined
+      workflow.'
+    rubric_version: demand_pain@v1
+    model: illustrative-authoring-example
+- score: 1
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Student teams reconciling assignment deadlines across separate course systems
+    observations:
+      recurring_pain_groups: 1
+      researched_origin_groups: 5
+    evidence:
+    - evidence_id: illustrative_demand_pain_1_0#c0
+      card_id: illustrative_demand_pain_1_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/1/0
+      quote: 'ILLUSTRATIVE ONLY: One origin describes mild, infrequent inconvenience; others report no recurring
+        pain.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_1_1#c0
+      card_id: illustrative_demand_pain_1_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/1/1
+      quote: 'ILLUSTRATIVE ONLY: One origin describes mild, infrequent inconvenience; others report no recurring
+        pain.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_1_2#c0
+      card_id: illustrative_demand_pain_1_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/1/2
+      quote: 'ILLUSTRATIVE ONLY: One origin describes mild, infrequent inconvenience; others report no recurring
+        pain.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_1_3#c0
+      card_id: illustrative_demand_pain_1_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/1/3
+      quote: 'ILLUSTRATIVE ONLY: One origin describes mild, infrequent inconvenience; others report no recurring
+        pain.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_1_4#c0
+      card_id: illustrative_demand_pain_1_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/1/4
+      quote: 'ILLUSTRATIVE ONLY: One origin describes mild, infrequent inconvenience; others report no recurring
+        pain.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id002
+    recurring_pain_groups: 1
+    pain_origin_ratio: 0.2
+  expected:
+    status: scored
+    dimension: demand_pain
+    score: 1
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_demand_pain_1_0#c0
+    - illustrative_demand_pain_1_1#c0
+    - illustrative_demand_pain_1_2#c0
+    - illustrative_demand_pain_1_3#c0
+    - illustrative_demand_pain_1_4#c0
+    features: *id002
+    reason: 'Illustrative application: One origin describes mild, infrequent inconvenience; others report no recurring
+      pain.'
+    rubric_version: demand_pain@v1
+    model: illustrative-authoring-example
+- score: 2
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Student teams reconciling assignment deadlines across separate course systems
+    observations:
+      recurring_pain_groups: 2
+      researched_origin_groups: 5
+    evidence:
+    - evidence_id: illustrative_demand_pain_2_0#c0
+      card_id: illustrative_demand_pain_2_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/2/0
+      quote: 'ILLUSTRATIVE ONLY: Two origins independently report a bounded inconvenience with occasional workaround
+        cost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_2_1#c0
+      card_id: illustrative_demand_pain_2_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/2/1
+      quote: 'ILLUSTRATIVE ONLY: Two origins independently report a bounded inconvenience with occasional workaround
+        cost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_2_2#c0
+      card_id: illustrative_demand_pain_2_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/2/2
+      quote: 'ILLUSTRATIVE ONLY: Two origins independently report a bounded inconvenience with occasional workaround
+        cost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_2_3#c0
+      card_id: illustrative_demand_pain_2_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/2/3
+      quote: 'ILLUSTRATIVE ONLY: Two origins independently report a bounded inconvenience with occasional workaround
+        cost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_2_4#c0
+      card_id: illustrative_demand_pain_2_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/2/4
+      quote: 'ILLUSTRATIVE ONLY: Two origins independently report a bounded inconvenience with occasional workaround
+        cost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id003
+    recurring_pain_groups: 2
+    pain_origin_ratio: 0.4
+  expected:
+    status: scored
+    dimension: demand_pain
+    score: 2
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_demand_pain_2_0#c0
+    - illustrative_demand_pain_2_1#c0
+    - illustrative_demand_pain_2_2#c0
+    - illustrative_demand_pain_2_3#c0
+    - illustrative_demand_pain_2_4#c0
+    features: *id003
+    reason: 'Illustrative application: Two origins independently report a bounded inconvenience with occasional
+      workaround cost.'
+    rubric_version: demand_pain@v1
+    model: illustrative-authoring-example
+- score: 3
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Student teams reconciling assignment deadlines across separate course systems
+    observations:
+      recurring_pain_groups: 3
+      researched_origin_groups: 5
+    evidence:
+    - evidence_id: illustrative_demand_pain_3_0#c0
+      card_id: illustrative_demand_pain_3_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/3/0
+      quote: 'ILLUSTRATIVE ONLY: Three origins independently describe recurring pain and a costly workaround.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_3_1#c0
+      card_id: illustrative_demand_pain_3_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/3/1
+      quote: 'ILLUSTRATIVE ONLY: Three origins independently describe recurring pain and a costly workaround.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_3_2#c0
+      card_id: illustrative_demand_pain_3_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/3/2
+      quote: 'ILLUSTRATIVE ONLY: Three origins independently describe recurring pain and a costly workaround.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_3_3#c0
+      card_id: illustrative_demand_pain_3_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/3/3
+      quote: 'ILLUSTRATIVE ONLY: Three origins independently describe recurring pain and a costly workaround.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_3_4#c0
+      card_id: illustrative_demand_pain_3_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/3/4
+      quote: 'ILLUSTRATIVE ONLY: Three origins independently describe recurring pain and a costly workaround.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id004
+    recurring_pain_groups: 3
+    pain_origin_ratio: 0.6
+  expected:
+    status: scored
+    dimension: demand_pain
+    score: 3
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_demand_pain_3_0#c0
+    - illustrative_demand_pain_3_1#c0
+    - illustrative_demand_pain_3_2#c0
+    - illustrative_demand_pain_3_3#c0
+    - illustrative_demand_pain_3_4#c0
+    features: *id004
+    reason: 'Illustrative application: Three origins independently describe recurring pain and a costly workaround.'
+    rubric_version: demand_pain@v1
+    model: illustrative-authoring-example
+- score: 4
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Student teams reconciling assignment deadlines across separate course systems
+    observations:
+      recurring_pain_groups: 4
+      researched_origin_groups: 5
+    evidence:
+    - evidence_id: illustrative_demand_pain_4_0#c0
+      card_id: illustrative_demand_pain_4_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/4/0
+      quote: 'ILLUSTRATIVE ONLY: Four origins corroborate frequent pain and clear time or money lost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_4_1#c0
+      card_id: illustrative_demand_pain_4_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/4/1
+      quote: 'ILLUSTRATIVE ONLY: Four origins corroborate frequent pain and clear time or money lost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_4_2#c0
+      card_id: illustrative_demand_pain_4_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/4/2
+      quote: 'ILLUSTRATIVE ONLY: Four origins corroborate frequent pain and clear time or money lost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_4_3#c0
+      card_id: illustrative_demand_pain_4_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/4/3
+      quote: 'ILLUSTRATIVE ONLY: Four origins corroborate frequent pain and clear time or money lost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_4_4#c0
+      card_id: illustrative_demand_pain_4_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/4/4
+      quote: 'ILLUSTRATIVE ONLY: Four origins corroborate frequent pain and clear time or money lost.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id005
+    recurring_pain_groups: 4
+    pain_origin_ratio: 0.8
+  expected:
+    status: scored
+    dimension: demand_pain
+    score: 4
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_demand_pain_4_0#c0
+    - illustrative_demand_pain_4_1#c0
+    - illustrative_demand_pain_4_2#c0
+    - illustrative_demand_pain_4_3#c0
+    - illustrative_demand_pain_4_4#c0
+    features: *id005
+    reason: 'Illustrative application: Four origins corroborate frequent pain and clear time or money lost.'
+    rubric_version: demand_pain@v1
+    model: illustrative-authoring-example
+- score: 5
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Student teams reconciling assignment deadlines across separate course systems
+    observations:
+      recurring_pain_groups: 5
+      researched_origin_groups: 5
+    evidence:
+    - evidence_id: illustrative_demand_pain_5_0#c0
+      card_id: illustrative_demand_pain_5_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/5/0
+      quote: 'ILLUSTRATIVE ONLY: All five origins corroborate severe recurring pain with documented costly workarounds.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_5_1#c0
+      card_id: illustrative_demand_pain_5_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/5/1
+      quote: 'ILLUSTRATIVE ONLY: All five origins corroborate severe recurring pain with documented costly workarounds.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_5_2#c0
+      card_id: illustrative_demand_pain_5_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/5/2
+      quote: 'ILLUSTRATIVE ONLY: All five origins corroborate severe recurring pain with documented costly workarounds.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_5_3#c0
+      card_id: illustrative_demand_pain_5_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/5/3
+      quote: 'ILLUSTRATIVE ONLY: All five origins corroborate severe recurring pain with documented costly workarounds.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_demand_pain_5_4#c0
+      card_id: illustrative_demand_pain_5_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/demand_pain/5/4
+      quote: 'ILLUSTRATIVE ONLY: All five origins corroborate severe recurring pain with documented costly workarounds.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id006
+    recurring_pain_groups: 5
+    pain_origin_ratio: 1.0
+  expected:
+    status: scored
+    dimension: demand_pain
+    score: 5
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_demand_pain_5_0#c0
+    - illustrative_demand_pain_5_1#c0
+    - illustrative_demand_pain_5_2#c0
+    - illustrative_demand_pain_5_3#c0
+    - illustrative_demand_pain_5_4#c0
+    features: *id006
+    reason: 'Illustrative application: All five origins corroborate severe recurring pain with documented costly
+      workarounds.'
+    rubric_version: demand_pain@v1
+    model: illustrative-authoring-example

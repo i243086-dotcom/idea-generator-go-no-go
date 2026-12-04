@@ -6,123 +6,211 @@ services:
       POSTGRES_USER: app
       POSTGRES_DB: idea_generator
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate .env first}
-    ports: ["127.0.0.1:55432:5432"]
-    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    ports:
+    - 127.0.0.1:55432:5432
+    volumes:
+    - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U app -d idea_generator"]
+      test:
+      - CMD-SHELL
+      - pg_isready -U app -d idea_generator
       interval: 5s
       timeout: 3s
       retries: 20
     mem_limit: 512m
   redis:
     image: redis:7.4.3-alpine
-    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
-    ports: ["127.0.0.1:56379:6379"]
+    command:
+    - redis-server
+    - --save
+    - ''
+    - --appendonly
+    - 'no'
+    - --maxmemory
+    - 64mb
+    - --maxmemory-policy
+    - allkeys-lru
+    ports:
+    - 127.0.0.1:56379:6379
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test:
+      - CMD
+      - redis-cli
+      - ping
       interval: 5s
       timeout: 3s
       retries: 10
     mem_limit: 128m
   migrate:
     image: idea-profile:${IMAGE_TAG:-p1-dev}
-    build: {context: ., dockerfile: services/profile/Dockerfile}
+    build:
+      context: .
+      dockerfile: services/profile/Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://app:${POSTGRES_PASSWORD}@postgres:5432/idea_generator
       REDIS_URL: redis://redis:6379/0
-    command: ["python", "-m", "alembic", "-c", "services/profile/alembic.ini", "upgrade", "head"]
+    command:
+    - python
+    - -m
+    - alembic
+    - -c
+    - services/profile/alembic.ini
+    - upgrade
+    - head
     depends_on:
-      postgres: {condition: service_healthy}
-    restart: "no"
+      postgres:
+        condition: service_healthy
+    restart: 'no'
     mem_limit: 256m
   profile:
     image: idea-profile:${IMAGE_TAG:-p1-dev}
-    build: {context: ., dockerfile: services/profile/Dockerfile}
+    build:
+      context: .
+      dockerfile: services/profile/Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://app:${POSTGRES_PASSWORD}@postgres:5432/idea_generator
       REDIS_URL: redis://redis:6379/0
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
       JWT_SECRET: ${JWT_SECRET:?generate .env first}
     depends_on:
-      migrate: {condition: service_completed_successfully}
-      redis: {condition: service_healthy}
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
     mem_limit: 384m
   gateway:
     image: idea-gateway:${IMAGE_TAG:-p1-dev}
-    build: {context: ., dockerfile: services/gateway/Dockerfile}
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
     environment:
       PROFILE_URL: http://profile:8000
       ORCHESTRATOR_URL: http://orchestrator:8000
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
     depends_on:
-      profile: {condition: service_healthy}
+      profile:
+        condition: service_healthy
+      orchestrator:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
     mem_limit: 256m
   verdict:
     image: idea-verdict:${IMAGE_TAG:-p1-dev}
-    build: {context: ., dockerfile: services/verdict/Dockerfile}
+    build:
+      context: .
+      dockerfile: services/verdict/Dockerfile
     environment:
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
+      ENGINE_CONFIG_PATH: /etc/idea/engine-v1.json
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
     mem_limit: 256m
+    volumes:
+    - ./config/engine-v1.json:/etc/idea/engine-v1.json:ro
+    restart: unless-stopped
   orchestrator:
     image: idea-orchestrator:${IMAGE_TAG:-p1-dev}
-    build: {context: ., dockerfile: services/orchestrator/Dockerfile}
+    build:
+      context: .
+      dockerfile: services/orchestrator/Dockerfile
     environment:
       PROFILE_URL: http://profile:8000
       VERDICT_URL: http://verdict:8000
       AGENTOPS_URL: http://agentops:8000
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
+      ORCHESTRATOR_STORE: /var/lib/orchestrator/state.sqlite3
+      ENGINE_CONFIG_PATH: /etc/idea/engine-v1.json
     depends_on:
-      profile: {condition: service_healthy}
-      verdict: {condition: service_healthy}
-      agentops: {condition: service_healthy}
+      profile:
+        condition: service_healthy
+      verdict:
+        condition: service_healthy
+      agentops:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
     mem_limit: 256m
+    volumes:
+    - orchestrator-data:/var/lib/orchestrator
+    - ./config/engine-v1.json:/etc/idea/engine-v1.json:ro
+    restart: unless-stopped
   agentops:
     image: idea-agentops:${IMAGE_TAG:-p1-dev}
-    build: {context: ., dockerfile: services/agentops/Dockerfile}
+    build:
+      context: .
+      dockerfile: services/agentops/Dockerfile
     environment:
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
       TRACE_STORE: /var/lib/agentops/traces.jsonl
-    volumes: ["agentops-data:/var/lib/agentops"]
+    volumes:
+    - agentops-data:/var/lib/agentops
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
     mem_limit: 256m
+    restart: unless-stopped
   ui:
     image: idea-ui:${IMAGE_TAG:-p1-dev}
-    build: {context: ., dockerfile: services/ui/Dockerfile}
-    ports: ["127.0.0.1:8080:8080"]
-    depends_on: [gateway]
+    build:
+      context: .
+      dockerfile: services/ui/Dockerfile
+    ports:
+    - 127.0.0.1:8080:8080
+    depends_on:
+      gateway:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/ready"]
+      test:
+      - CMD
+      - wget
+      - -q
+      - --spider
+      - http://127.0.0.1:8080/ready
       interval: 10s
       timeout: 5s
       retries: 10
     mem_limit: 128m
 volumes:
-  postgres-data:
-  agentops-data:
+  postgres-data: null
+  agentops-data: null
+  orchestrator-data: null
 networks:
   default:
     internal: false

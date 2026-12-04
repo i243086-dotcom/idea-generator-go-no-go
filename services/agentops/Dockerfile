@@ -1,9 +1,23 @@
-FROM python:3.12-slim
-RUN useradd --create-home app
+FROM python:3.12.10-slim-bookworm AS build
+WORKDIR /build
+COPY requirements.txt .
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+
+FROM python:3.12.10-slim-bookworm AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-COPY services/agentops ./services/agentops
-COPY schemas ./schemas
-RUN pip install --no-cache-dir fastapi==0.115.6 uvicorn==0.34.0 pydantic==2.10.4
-USER app
+RUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 --no-create-home app \
+    && mkdir -p /var/lib/agentops /var/lib/orchestrator \
+    && chown -R 10001:10001 /var/lib/agentops /var/lib/orchestrator
+COPY --from=build /wheels /wheels
+COPY requirements.txt .
+RUN pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt && rm -r /wheels
+COPY schemas /app/schemas
+COPY config/engine-v1.json /app/config/engine-v1.json
+COPY services/__init__.py /app/services/__init__.py
+COPY services/common /app/services/common
+COPY services/agentops /app/services/agentops
+ENV TRACE_STORE=/var/lib/agentops/traces.jsonl ORCHESTRATOR_STORE=/var/lib/orchestrator/state.sqlite3
+USER 10001:10001
 EXPOSE 8000
-CMD ["uvicorn","services.agentops.app:app","--host","0.0.0.0","--port","8000"]
+CMD ["uvicorn", "services.agentops.app:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
