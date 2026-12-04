@@ -15,6 +15,7 @@ Detailed separate report: [P1-CI-CORRECTION](handoffs/P1-CI-CORRECTION.md). PR #
 reviewed PR #6 a3e88e7 received CHANGES REQUIRED. Expanded local checks expose its genuine
 lint/type/startup failures; no Member 2 source change or integrated behavior claimed. The private
 portable review ZIP is ready for human delivery. Task specifications are registered under tasks/.
+PR #8 is open with Member 2's review requested; all 12 checks at implementation bc1cae5 pass.
 Publication/check details are maintained in the separate report. The Phase 0 section below is a
 historical snapshot; Member 2's independent section remains unchanged.
 

@@ -2,7 +2,7 @@
 
 4 December 2026, Asia/Karachi. Owner: Syed Ayaan Haider (24i-3086), Codex 1.
 Issue: https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/7 . Branch fix/p1-ci-coverage.
-Status: locally implemented/verified; online PR/check results recorded in a subsequent update.
+Status: READY FOR HUMAN REVIEW; implementation and local/online checks verified at the commit below.
 No integrated Phase 1 completion is claimed. Member 2 application/rubric files remain untouched.
 
 ## Implementation
@@ -57,12 +57,25 @@ shellcheck/pyflakes executables are not installed. No system security change or 
   and one approving review; retain human-review protection and require stable docker-verify.
 - After human review/merge, Member 2 synchronizes main into PR #6 and corrects its own implementation.
   Re-review actual new head/acceptance/images before approval; a3e88e7 remains CHANGES REQUIRED.
-- Capture genuine checks/protection screenshots per evidence instructions. No failing online run or
-  screenshot is claimed here until it exists; old green PR #6 checks used incomplete scopes.
+- Capture remaining PR/protection screenshots per evidence instructions. Successful corrected CI and
+  a genuine historical M1 failure are captured; no failing expanded PR #6 run is claimed.
 - Full Phase 1 integration requires both implementation PRs reviewed/merged and separate explicit
   human authorization. No Kubernetes mutation, application takeover, merge or Phase 2 in this task.
 
 ## Publication and online CI
 
-Pending at this implementation snapshot. A separate handoff update records tested implementation
-commit, PR and actual online conclusions. Never place a commit's own hash inside that same commit.
+Tested implementation commit: `bc1cae5a68f4de1572ca6d057e528997fc4595a7`.
+PR: https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/8 (OPEN, not approved/merged).
+Personal review requested from `m-shaheer-shoaib`. Issue #7 is linked for closure upon human merge.
+
+All 12 actual checks at bc1cae5 succeeded: foundation-check, python-lint, python-types, schema-check,
+python-tests, ui-check, manifest-check, service-inventory, three docker-build matrix jobs, docker-verify.
+Phase 1 run: https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738334 .
+Foundation run: https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47390738369 .
+Run metadata/test/startup artifacts are retained locally. Screenshots in the public evidence folder
+show this genuine successful run and verified historical failed M1 run47364240617 at6f9fe416.
+The latter is explicitly not an expanded PR #6 failure. Actual failing expanded PR #6 CI remains
+unavailable until Member 2 syncs this reviewed/merged configuration and runs it.
+
+This later handoff/evidence-only update records the tested implementation hash without attempting
+to embed its own hash. Final tip/checks can be queried from PR #8. Full integration still unexecuted.

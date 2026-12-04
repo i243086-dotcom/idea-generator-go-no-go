@@ -43,6 +43,8 @@ from its official release into ignored .tools and verified against release SHA-2
 security setting changed. actionlint validates both workflows; standalone shellcheck/pyflakes are
 disabled because those optional executables were not installed, not because workflow checks fail.
 
-No full Kubernetes deployment/integration or Member 2 correction was performed. No failing GitHub
-Actions screenshot was fabricated. Actual online results and human screenshot instructions are
-recorded with the final handoff after publication.
+No full Kubernetes deployment/integration or Member 2 correction was performed. All 12 GitHub checks
+at tested implementation bc1cae5 pass in PR #8 (Phase 1 run47390738334, foundation47390738369).
+Real screenshots show this successful run and historical failed M1 run47364240617 at6f9fe416, clearly
+separate from the reviewed PR #6. No expanded failing PR #6 Actions run is claimed. Exact metadata
+and outstanding protection/PR screenshot instructions are recorded in SCREENSHOTS.md and handoff.
