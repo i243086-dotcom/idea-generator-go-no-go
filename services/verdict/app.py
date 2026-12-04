@@ -50,8 +50,9 @@ def decide(req:Request)->Result:
     if gates.evidence=="pass" and all(d in scored for d in DIMS):
         conf=.7*sum(scored[d].confidence for d in DIMS)/6 + .3*min(1,len({e.source_group_id for e in req.gate_facts.evidence})/5)
         score=sum(w*scored[d].score for w,d in zip(req.config.weights,DIMS))/5; weakest=min(DIMS,key=lambda d:(scored[d].score,DIMS.index(d)))
-        if any(x=="fail" for x in gates): verdict="NO-GO"
-        elif any(x=="unknown" for x in gates) or conf<req.config.minimum_confidence: verdict="INSUFFICIENT_EVIDENCE"
+        gate_values = gates.model_dump().values()
+        if any(x=="fail" for x in gate_values): verdict="NO-GO"
+        elif any(x=="unknown" for x in gate_values) or conf<req.config.minimum_confidence: verdict="INSUFFICIENT_EVIDENCE"
         elif score<req.config.T_no: verdict="NO-GO"
         elif any(scored[d].score<req.config.floor for d in DIMS[:5]): verdict="PIVOT"
         elif score>=req.config.T_go: verdict="GO"
