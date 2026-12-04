@@ -1,6 +1,6 @@
 # Screenshot tracker
 
-Source: every bullet of Project.md Section 6. All screenshots are PENDING; no screenshot tool is available in this local toolset. A human must open the screen below, use Windows Snipping Tool (Win+Shift+S), crop credentials/private details, save the exact filename under `docs/evidence/screenshots/`, and add the listed one-line caption. Capture only actual behavior; failing runs must be real. P0 may capture only current GitHub foundation artifacts; other screens await later authorized work.
+Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Phase 1 uses actual headless installed Edge where supported; CAPTURED rows give their exact path, overriding the default destination. Remaining PENDING rows require real capture. A human must open the screen below, use Windows Snipping Tool (Win+Shift+S), crop credentials/private details, save the exact filename under `docs/evidence/screenshots/`, and add the listed one-line caption. Capture only actual behavior; failing runs must be real. P0 may capture only current GitHub foundation artifacts; other screens await later authorized work.
 
 | ID | Owner member | Status | Filename (destination above) | Screen / exact instruction | One-line caption |
 |---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Source: every bullet of Project.md Section 6. All screenshots are PENDING; no sc
 | SS-09 | 1 | PENDING | 09-rollout.png | Terminal: kubectl rollout status deploy/gateway -n idea-validator | A real image rollout completes. |
 | SS-10 | 1 | PENDING | 10-rollback.png | Terminal: kubectl rollout undo then status for gateway | A real deployment rollback completes. |
 | SS-11 | 1 | PENDING | 11-networkpolicy.png | Terminal: same external request denied in non-M5 pod and allowed in M5 | NetworkPolicy restricts internet egress to M5. |
-| SS-12 | 1 | PENDING | 12-ui-profile.png | Running UI authenticated editable profile | Student profile persisted and editable. |
+| SS-12 | 1 | CAPTURED | docs/evidence/phase1/member1/screenshots/02-saved-profile-desktop.png | Actual Edge capture of Compose UI after real registration and profile update to v2; mobile companion in phase1 screenshot directory | Student profile persisted and editable through real gateway/profile/PostgreSQL. |
 | SS-13 | 1 | PENDING | 13-ui-discover.png | Running UI actual Discover result list | Discover returns ranked evidence-backed ideas. |
 | SS-14 | 1+2 | PENDING | 14-ui-verdict.png | Running UI actual verdict card with six scores/gates/evidence | Verdict card exposes evidence and deterministic scoring. |
 | SS-15 | 1+2 | PENDING | 15-ui-challenge.png | Running UI actual claim challenge result | Critic rechecks a challenged claim. |
@@ -26,3 +26,9 @@ Source: every bullet of Project.md Section 6. All screenshots are PENDING; no sc
 | SS-20 | 2 | PENDING | 20-drift-report.png | Actual post-ingestion drift report | Drift report measures freshness, coverage and verdict shift. |
 | SS-21 | 1 | PENDING | 21-retrieval-result.png | Actual retrieval evaluation output on >=20 labelled queries | Measured hybrid retrieval evaluation. |
 | SS-22 | 2 | PENDING | 22-finetuning-comparison.png | Actual held-out base/fine-tuned/hosted comparison output | Measured scoring model comparison. |
+
+## Genuine Phase 0 GitHub backlog now available
+
+PR #2 (merged): https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/2 . PR #3 (merged): https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/3 . Green foundation run: https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47320599208 . These are existing evidence to capture, not claims that screenshots are already saved. Human: open each page and use Win+Shift+S; save SS-02 as docs/evidence/screenshots/02-required-checks-pr.png only after required checks are configured, and SS-04 as 04-actions-green.png with captions from the table. For SS-01, administrator opens Settings > Branches > main and captures actual review/check/no-bypass settings after adding required checks. No failing run or deliberate conflict is invented.
+
+Additional actual P1 images: phase1/member1/screenshots/01-registration-login.png, 03-saved-profile-mobile.png and 04-unavailable-orchestrator.png, relative to docs/evidence/. Captions: initial real registration/login screen; saved profile v2 at mobile viewport; actual missing-orchestrator infrastructure error, without a fabricated verdict. These do not satisfy Discover, complete verdict/IE/challenge/what-if or all-pods screenshots.

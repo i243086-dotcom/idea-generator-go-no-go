@@ -1,4 +1,4 @@
-"""Validate real Phase 0 artifacts; does not test unimplemented applications."""
+"""Validate retained foundation artifacts; application checks run separately."""
 from pathlib import Path
 import argparse
 import json
@@ -72,11 +72,12 @@ def main():
         expected += [f"{prefix}-{i:02}" for i in range(1, count + 1)]
     check(all(f"| {rid} |" in tracker for rid in expected), "complete individually keyed requirement inventory")
     requirement_rows = [line for line in tracker.splitlines() if re.match(r"\| (U\d+|M\d+(?:i|t)?|[A-Z]+-\d+) \|", line)]
-    check(all("| NOT STARTED |" in line for line in requirement_rows), "no planned application requirement claimed implemented/verified")
+    statuses = {"NOT STARTED", "IN PROGRESS", "IMPLEMENTED", "VERIFIED", "BLOCKED"}
+    check(all(line.split("|")[-3].strip() in statuses for line in requirement_rows), "requirements use allowed traceability statuses")
     shots = content("docs/SCREENSHOT_TRACKER.md")
     check(all(f"| SS-{i:02} |" in shots for i in range(1, 23)), "22 separately tracked required screenshot frames")
     shot_rows = [x for x in shots.splitlines() if x.startswith("| SS-")]
-    check(len(shot_rows) == 22 and all("| PENDING |" in x and ".png |" in x for x in shot_rows), "screenshots have owners, pending status, filenames, instructions and captions")
+    check(len(shot_rows) == 22 and all(x.split("|")[3].strip() in {"PENDING", "CAPTURED"} and ".png |" in x for x in shot_rows), "screenshots have owners, honest status, filenames, instructions and captions")
     headings = re.findall(r"^## \d+\. (.+)$", content("docs/report/REPORT_DRAFT.md"), re.M)
     check(headings == REPORT, "exact eight source report sections")
     check("10 pages" in content("docs/report/REPORT_DRAFT.md"), "report PDF page limit recorded")
@@ -127,7 +128,7 @@ def main():
         check(not large, "no large artifacts: " + repr(large))
         check(not disallowed, "no disallowed tracked/candidate files: " + repr(disallowed))
         check(not suspicious, "no recognizable credential patterns (heuristic, not exhaustive): " + repr(suspicious))
-        originals = ["Project.md", "Project_Guide.md", "Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md"]
+        originals = ["Project.md", "Project_Guide.md", "Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md", "PHASE1_COORDINATOR_DECISIONS.md"]
         for name in originals:
             path = "docs/requirements/" + name
             result = subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT)
@@ -138,7 +139,7 @@ def main():
         check(subprocess.run(["git", "diff", "--cached", "--check"], cwd=ROOT).returncode == 0, "git diff --cached --check")
     except subprocess.CalledProcessError as error:
         check(False, f"git inventory failed: {error}")
-    print(f"Foundation result: {len(FAILURES)} failure(s). Application tests/deployment/evaluations: NOT RUN (unimplemented).")
+    print(f"Foundation result: {len(FAILURES)} failure(s). Application verification is recorded separately by milestone.")
     return bool(FAILURES)
 
 if __name__ == "__main__":

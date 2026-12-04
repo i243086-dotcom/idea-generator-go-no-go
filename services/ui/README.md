@@ -1,3 +1,5 @@
 # M1 UI
 
-Member 1 owns the React/Vite/TypeScript browser UI. Planned runtime API configuration, component tests and browser-to-gateway-only traffic. Not implemented.
+Member 1 owns this React/Vite/TypeScript workspace: registration/login, editable profile, validation input, actual run state/SSE and verdict rendering. It has no fake Discover recommendations, scores, agents or costs. Missing aggregates display unavailable; abstentions show missing evidence. Tokens stay in memory and expire on auth errors/reload/logout. Schema-generated TypeScript types are derived from canonical JSON exports; `npm run generate:types` reproduces them.
+
+Nginx runs as uid 101 on 8080, serving built static files and same-origin /api -> gateway:8000 proxy. No backend localhost URL is embedded in the bundle. Vite's server-only GATEWAY_PROXY_URL supports local development. Loading/errors/auth expiry and mobile layout are covered by tests. Unit fixtures are explicitly synthetic. Optional smoke:browser uses the installed Edge browser, real Compose auth/profile and unavailable-M3 behavior; it does not mock requests or claim complete validation integration. See root README.

@@ -1,0 +1,15 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "app-config",
+    "namespace": "idea-validator"
+  },
+  "data": {
+    "PROFILE_URL": "http://profile:8000",
+    "ORCHESTRATOR_URL": "http://orchestrator:8000",
+    "VERDICT_URL": "http://verdict:8000",
+    "AGENTOPS_URL": "http://agentops:8000",
+    "REDIS_URL": "redis://redis:6379/0"
+  }
+}

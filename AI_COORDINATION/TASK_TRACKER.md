@@ -15,3 +15,13 @@ Statuses: NOT STARTED, IN PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED. IMPLEMENTED 
 Future rows are roadmap entries, not authorization to start. Full module acceptance is tracked individually in REQUIREMENTS_TRACKER.md. P0-M2 remains pending Member 1 human PR review even when local checks pass.
 
 P0-M1 tested implementation: `bad4c59bb540b6803384aa62162042a0ef29713d`; local foundation checks and actual GitHub foundation-check passed. Human Member 2 confirmed personal review/approval and Member 1 merged PR #2 to `main`; fetched merge commit is `f6d453762b64878e1131cf6af203cedd17f241bd`.
+
+## Phase 1 parallel tasks
+
+| Task ID | Owner | Dependencies | Status | Branch | Issue | PR |
+|---|---|---|---|---|---|---|
+| P1-M1 | Member 1 | Accepted b08e944; approved coordinator decisions | IN PROGRESS | feat/p1-m1-application | [#4](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/4) | Pending publication |
+| P1-M2 | Member 2 | Canonical schemas available at fa6a2e1; independent approved prompt | IN PROGRESS | feat/p1-m2-decision | Not verified by this session | Not verified by this session |
+| P1-INTEGRATION-CONTINUATION | Member 1, only after human authorization | Both implementation PRs reviewed/merged | BLOCKED | Separate branch not created | Not created | Not created |
+
+Verified repository facts: PR #2 merged as f6d4537 and PR #3 merged as b08e944; Phase 0 accepted for progression. Earlier Phase 0 rows/handoffs are historical snapshots, superseded by this note. Member 2 GitHub CLI installation is human-confirmed; its actual laptop version is not verifiable from this machine. Member 2 independent P1 report must remain untouched. No full integrated behavior is verified yet.

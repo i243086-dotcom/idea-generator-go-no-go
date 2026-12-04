@@ -40,7 +40,7 @@ Python 3.12, FastAPI, Pydantic JSON Schema, React/Vite/TypeScript, PostgreSQL wi
 
 Audited Python is 3.11.9; 3.12 is required before application runtime verification. Node/npm and kind are missing from PATH. Docker CLI/Compose exist but engine is stopped. No Kubernetes context. WSL2 is installed with stopped Ubuntu/docker-desktop distributions. Integrated Intel graphics is not evidence of CUDA support; plan free external GPU training, never claim local QLoRA readiness. CPU quantized serving is a proposed option with latency/resource measurements pending. 16 GB RAM and ~21.4 GiB free D: constrain images, datasets and weights. Smaller batches/quantized serving or externally provisioned compute require review; do not replace the mandated fine-tuned 1B-3B model with hosted-only scoring.
 
-Dependencies must be pinned during implementation after Python 3.12/Linux compatibility checks. pgvector avoids an additional vector database; changing to a dedicated vector store is an explicit alternative requiring review. CNI choice (Calico or Cilium) and compatible kind/Kubernetes versions remain pending; default kind networking alone must not be assumed to enforce policy. No unapproved system installation.
+Dependencies must be pinned during implementation after Python 3.12/Linux compatibility checks. pgvector avoids an additional vector database; changing to a dedicated vector store is an explicit alternative requiring review. Calico v3.33.1 on kind v0.33.0 / Kubernetes v1.36.4 is selected for P1; the default CNI is disabled. Actual readiness/enforcement results are in Phase 1 evidence. Routine official free tooling installation is authorized under AGENTS.md; preserve unrelated resources.
 
 ## Data and workflows
 
@@ -69,7 +69,7 @@ flowchart LR
 
 All modules emit telemetry to M13 (diagram shows representative edges). M2 stores users with password hashes, editable versioned profiles, ideas/versions, verdicts, scores, approvals, conversations and trace indexes in PostgreSQL. M6 owns cards, sources, ingestion runs, chunks/embeddings and metadata; M7 owns niches and monthly stats. Separate logical schemas/roles prevent cross-module writes. M2 and M6 expose APIs rather than sharing repositories. pgvector in PostgreSQL is the vector store; keyword indexes and vector retrieval fuse candidates before reranking. Cite chunk ids linked to cards and original URLs. Snapshot permitted public card data for reproducibility.
 
-Redis holds only TTL caches for verdict and retrieval, never authoritative records. Keys must include input/idea version, profile version, rubric version, engine/config/model versions and retrieval/corpus version as relevant; cache hits are visible in traces/UI. Alembic migrations are required; no migrations exist yet. Trace JSONL, permitted snapshots, model artifacts and evaluation results use volumes/artifact storage with retention and redaction; large model weights stay outside Git.
+Redis holds only TTL caches for verdict and retrieval, never authoritative records. Keys must include input/idea version, profile version, rubric version, engine/config/model versions and retrieval/corpus version as relevant; cache hits are visible in traces/UI. M2 has an initial Alembic migration for its application/session/run tables and pgvector extension; later KB migrations remain required. Trace JSONL, permitted snapshots, model artifacts and evaluation results use volumes/artifact storage with retention and redaction; large model weights stay outside Git.
 
 Discover: profile/niche request -> M7/M6 fit and trends -> M8 Ideator -> Gap Analyst -> Skeptic -> M12 supported objection check; loop at most three rounds, dropping defeated ideas -> survivors run Validate -> rank and show reason/verdict cards. Source text has an unclear last-step reference; use the explicit workflow table provisionally and ask coordinator if behavior differs.
 
@@ -77,7 +77,7 @@ Validate: idea/profile intake and result-changing clarifications -> M6 retrieval
 
 ## APIs and records
 
-See [complete proposed contract specification](../schemas/CONTRACTS.md), mapping every Guide Section 2 record and Section 3 capability. Every long-running service exposes /health for process liveness and /ready for dependency/model readiness. Jobs report completion/failure through Job status and telemetry; job probe conventions need review. Gateway authenticates/authorizes access, validates JSON, limits requests and proxies browser requests. Proposed internal authentication and retry/idempotency rules need review before implementation.
+See [shared contract specification](../schemas/CONTRACTS.md), mapping every Guide Section 2 record and Section 3 capability. Every long-running service exposes /health for process liveness and /ready for dependency/model readiness. Jobs report completion/failure through Job status and telemetry; job probe conventions need review. Gateway authenticates/authorizes access, validates JSON, limits requests and proxies browser requests. Approved P1 internal authentication and idempotency behavior are specified in schemas/CONTRACTS.md; future API extensions still require review.
 
 ## Model and external access
 

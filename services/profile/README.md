@@ -1,7 +1,11 @@
-# M2: profile
+# M2 Profile, Session and Cache
 
-Owner: Member 1.
+Member 1 owns this independent FastAPI service. Layering: routes/api.py -> service/application.py -> repositories/store.py -> models/tables.py, with config.py/database.py. Canonical boundary models live in schemas/.
 
-Profile, sessions and cache; layered routes/services/repositories and migrations.
+Implemented: Argon2id password hashes, HS256 bearer tokens (one-hour default) tied to persisted sessions, fixed issuer/audience/algorithm and expiry checks; versioned editable profiles; transactional per-user/idempotency-key run creation with immutable profile snapshot; owned run reads and optimistic locked state transitions; persisted verdict plus six scored/abstained dimension records. Terminal results cannot be edited. PostgreSQL tables also establish approval, conversation and trace-index storage; full approval/trace-cost workflows await their assigned modules.
 
-Phase 0 boundary placeholder only; no executable module, tests or image exists. Implement only after an explicit coordinator task and contract review. Each module must retain an independent image/deployment; jobs use their own images. Every long-running service requires /health and /ready. M1 UI lives in services/ui; gateway in services/gateway.
+Redis TTL profile cache keys include contract/user/profile version. Every read checks authoritative database version; cache hits are visible via X-Cache. No authoritative records live in Redis. Verdict/retrieval caching is not implemented or claimed. pgvector extension is enabled by the initial Alembic migration; no knowledge-base/vector search is implemented.
+
+Internal routes and exact bodies: schemas/CONTRACTS.md. A 32+ character X-Internal-Token is mandatory for business routes; internal services are trusted to supply user identity after gateway verification, an explicit classroom limitation. Browser clients cannot set identity through public bodies. Cross-user run accesses return 404. No password hashes/tokens are echoed in errors. Password minimum 12, maximum 128 characters. Token/JWT secrets must be generated outside Git.
+
+/health reports process liveness; /ready checks the exact migration revision, users table, pgvector extension and Redis. Dockerfile uses repository root build context and a non-root runtime. DATABASE_URL, REDIS_URL, JWT_SECRET and INTERNAL_SERVICE_TOKEN are mandatory. Alembic: `python -m alembic -c services/profile/alembic.ini upgrade head`. Runtime factory: `uvicorn services.profile.app:create_app --factory --host 0.0.0.0 --port 8000`. Use root README for real DB tests and deployment. Later approval/version-2/history APIs remain required; no competing interfaces are invented here.
