@@ -95,3 +95,20 @@ Do not weaken review rules or use an administrator bypass to merge this task.
 The task issue/PR and actual results are recorded in the CI correction handoff. Member 2 personally
 reviews this CI PR; after human merge, Member 2 synchronizes main into PR #6 and obtains new checks.
 Green CI remains necessary, not sufficient, for independent acceptance review.
+
+## Verified protection configuration — 4 December 2026
+
+The administrator subsequently authorized configuration after Member 2 approved final PR #8
+head d088cfd and the human owner merged it as a2fbb63. The eight exact checks listed above are
+now mandatory with strict up-to-date enforcement, bound to GitHub Actions app15368. One approving
+review, stale dismissal, administrator enforcement and conversation resolution remain enabled;
+force pushes and branch deletion remain disabled. Every unrelated protection field was compared
+and preserved. Earlier no-required-checks statements above describe the prior audit snapshot.
+
+Initial enablement required the full protection PUT after the targeted PATCH returned404 because
+checks were not enabled. The PUT and independent protection/status/rules GETs returned200. No
+individual Docker requirements existed to remove. The merged aggregate workflow and all16 local
+Bash outcome combinations were verified. Actual API evidence and screenshot instructions:
+[protection evidence](evidence/phase1/member1/branch-protection/README.md); detailed
+[handoff](../AI_COORDINATION/handoffs/P1-BRANCH-PROTECTION.md). No bypass or PR merge was performed
+by the agent. This documentation update is local and not yet published.

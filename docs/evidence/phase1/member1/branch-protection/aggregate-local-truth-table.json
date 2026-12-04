@@ -1,0 +1,103 @@
+{
+  "scope": "Local Bash execution with fixture prerequisite outcomes; not an online Actions failure",
+  "script_from_merged_main": "test \"$INVENTORY_RESULT\" = success\ntest \"$DOCKER_RESULT\" = success",
+  "cases": [
+    {
+      "inventory_fixture": "success",
+      "matrix_fixture": "success",
+      "actual_bash_exit_code": 0,
+      "expected_pass": true
+    },
+    {
+      "inventory_fixture": "success",
+      "matrix_fixture": "failure",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "success",
+      "matrix_fixture": "skipped",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "success",
+      "matrix_fixture": "cancelled",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "failure",
+      "matrix_fixture": "success",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "failure",
+      "matrix_fixture": "failure",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "failure",
+      "matrix_fixture": "skipped",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "failure",
+      "matrix_fixture": "cancelled",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "skipped",
+      "matrix_fixture": "success",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "skipped",
+      "matrix_fixture": "failure",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "skipped",
+      "matrix_fixture": "skipped",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "skipped",
+      "matrix_fixture": "cancelled",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "cancelled",
+      "matrix_fixture": "success",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "cancelled",
+      "matrix_fixture": "failure",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "cancelled",
+      "matrix_fixture": "skipped",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    },
+    {
+      "inventory_fixture": "cancelled",
+      "matrix_fixture": "cancelled",
+      "actual_bash_exit_code": 1,
+      "expected_pass": false
+    }
+  ],
+  "result": "PASS: all 16 cases"
+}

@@ -1,0 +1,92 @@
+{
+  "source_blob_sha": "33cb3888cff112de4f47042a44e1e84584972cc8",
+  "main_merge_commit": "a2fbb6381f3529da2604421d84b9144c687c565a",
+  "service_inventory": {
+    "name": "service-inventory",
+    "runs-on": "ubuntu-latest",
+    "timeout-minutes": 5,
+    "outputs": {
+      "services": "${{ steps.inventory.outputs.services }}"
+    },
+    "steps": [
+      {
+        "uses": "actions/checkout@v4"
+      },
+      {
+        "uses": "actions/setup-python@v5",
+        "with": {
+          "python-version": "3.12"
+        }
+      },
+      {
+        "id": "inventory",
+        "run": "python -m scripts.ci_scope inventory --github-output \"$GITHUB_OUTPUT\""
+      }
+    ]
+  },
+  "docker_build": {
+    "runs-on": "ubuntu-latest",
+    "strategy": {
+      "fail-fast": false,
+      "matrix": {
+        "service": "${{ fromJSON(needs.service-inventory.outputs.services) }}"
+      }
+    },
+    "steps": [
+      {
+        "uses": "actions/checkout@v4",
+        "with": {
+          "fetch-depth": 2
+        }
+      },
+      {
+        "uses": "actions/setup-python@v5",
+        "with": {
+          "python-version": "3.12"
+        }
+      },
+      {
+        "run": "docker build -f services/${{ matrix.service }}/Dockerfile -t idea-${{ matrix.service }}:${{ github.sha }} ."
+      },
+      {
+        "name": "Start image and check non-root health",
+        "run": "python -m scripts.ci_docker_smoke \"${{ matrix.service }}\" \"idea-${{ matrix.service }}:${{ github.sha }}\" --output \".runtime/ci/startup-${{ matrix.service }}.json\""
+      },
+      {
+        "uses": "actions/upload-artifact@v4",
+        "if": "${{ always() }}",
+        "with": {
+          "name": "startup-${{ matrix.service }}",
+          "path": ".runtime/ci/startup-${{ matrix.service }}.json",
+          "include-hidden-files": true
+        }
+      }
+    ],
+    "name": "docker-build (${{ matrix.service }})",
+    "timeout-minutes": 15,
+    "needs": [
+      "service-inventory"
+    ]
+  },
+  "docker_verify": {
+    "name": "docker-verify",
+    "runs-on": "ubuntu-latest",
+    "timeout-minutes": 5,
+    "needs": [
+      "service-inventory",
+      "docker-build"
+    ],
+    "if": "${{ always() }}",
+    "env": {
+      "INVENTORY_RESULT": "${{ needs.service-inventory.result }}",
+      "DOCKER_RESULT": "${{ needs.docker-build.result }}"
+    },
+    "steps": [
+      {
+        "name": "Require inventory and every image/startup job to succeed",
+        "run": "test \"$INVENTORY_RESULT\" = success\ntest \"$DOCKER_RESULT\" = success"
+      }
+    ]
+  },
+  "static_verification": "passed; matrix result gates every applicable image and startup job"
+}

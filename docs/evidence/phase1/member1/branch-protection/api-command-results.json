@@ -1,0 +1,93 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/pulls/8",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:11:27.042592+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/pulls/8/reviews",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:11:28.115456+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "users/m-shaheer-shoaib",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:11:29.370874+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:11:30.344162+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/rules/branches/main",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:11:31.218341+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/contents/.github/workflows/phase1.yml?ref=main",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:11:31.968814+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/commits/d088cfd64aa63495e0b3a4025414927188f4cc39/check-runs?per_page=100",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:11:32.908031+00:00"
+  },
+  {
+    "method": "PATCH",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection/required_status_checks",
+    "http_status": 404,
+    "exit_code": 1,
+    "observed_at_utc": "2026-12-04T18:11:33.673392+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:12:37.834874+00:00"
+  },
+  {
+    "method": "PUT",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:12:38.768479+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:12:39.554495+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection/required_status_checks",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:12:40.248998+00:00"
+  },
+  {
+    "method": "GET",
+    "endpoint": "repos/i243086-dotcom/idea-generator-go-no-go/rules/branches/main",
+    "http_status": 200,
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-04T18:12:40.956313+00:00"
+  }
+]

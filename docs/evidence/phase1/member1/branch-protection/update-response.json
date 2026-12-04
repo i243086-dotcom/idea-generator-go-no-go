@@ -1,0 +1,5 @@
+{
+  "message": "Required status checks not enabled",
+  "documentation_url": "https://docs.github.com/rest/branches/branch-protection#update-status-check-protection",
+  "status": "404"
+}
