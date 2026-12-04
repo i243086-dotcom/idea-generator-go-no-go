@@ -1,0 +1,103 @@
+P0-M2 SANITIZED ENVIRONMENT EVIDENCE
+Captured: 2026-12-04 Asia/Karachi
+Repository: C:\Users\shahe\OneDrive\Desktop\SCD Project\idea-generator-go-no-go
+
+Commands were read-only unless explicitly identified as Git synchronization/branch creation. Credential values and full environment dumps were not printed.
+
+REPOSITORY AND GIT
+> git --version
+git version 2.55.0.windows.4
+
+> git config --global user.name
+m-shaheer-shoaib
+
+> git config --global user.email
+i243064@isb.nu.edu.pk
+
+> git remote -v
+origin  https://github.com/i243086-dotcom/idea-generator-go-no-go.git (fetch)
+origin  https://github.com/i243086-dotcom/idea-generator-go-no-go.git (push)
+
+> git fetch --prune origin
+From https://github.com/i243086-dotcom/idea-generator-go-no-go
+   798f671..f6d4537  main -> origin/main
+
+> git merge --ff-only origin/main
+Fast-forward from 798f671 to f6d4537.
+
+> git log -1 --oneline --decorate
+f6d4537 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from i243086-dotcom/feat/p0-m1-foundation
+
+> git switch -c feat/p0-m2-readiness
+Switched to a new branch 'feat/p0-m2-readiness'.
+
+Remote read access was verified with `git ls-remote --heads origin`. It advertised main and feat/p0-m1-foundation. GitHub CLI check: `gh: NOT FOUND`; GitHub CLI authentication and issue/PR creation could not be performed.
+
+LANGUAGE RUNTIMES
+> python --version
+Python 3.12.10
+
+> python -m pip --version
+pip 26.3 from the Python 3.12 installation
+
+> python -c "import venv; print('venv: available')"
+venv: available
+
+> py -0p
+Python 3.14 is launcher default; Python 3.12 is also installed. Paths omitted from public evidence.
+
+> node --version
+v24.11.0
+
+> npm.cmd --version
+11.6.1
+
+`npm --version` through npm.ps1 was blocked by the current PowerShell execution policy. `npm.cmd` works without changing system policy.
+
+CONTAINERS, WSL AND KUBERNETES
+> docker --version
+docker: NOT FOUND
+
+> wsl --status
+Default Distribution: Ubuntu-22.04
+Default Version: 2
+
+> wsl --list --verbose
+Ubuntu-22.04  Stopped  2
+docker-desktop Stopped  2
+
+> kubectl version --client=true
+kubectl: NOT FOUND
+
+> kind version
+kind: NOT FOUND
+
+No Kubernetes context could be checked because kubectl is unavailable. The docker-desktop WSL distribution suggests an existing Docker Desktop installation, but the CLI is unavailable on PATH and the engine was not proven ready.
+
+HARDWARE
+Manufacturer/model: HP Laptop 15s-eq2xxx
+CPU: AMD Ryzen 5 5500U with Radeon Graphics, 6 cores / 12 logical processors
+RAM: 7.33 GiB
+C: 441.87 GiB total, 99.05 GiB free
+D: 33.10 GiB total, 18.81 GiB free
+GPU: AMD Radeon(TM) Graphics, integrated
+nvidia-smi: NOT FOUND
+
+HOSTED MODEL CREDENTIAL PRESENCE
+The following variables were checked for presence only in process, user and machine scopes. Values were never read or printed.
+
+OPENAI_API_KEY=False
+ANTHROPIC_API_KEY=False
+GEMINI_API_KEY=False
+GOOGLE_API_KEY=False
+HF_TOKEN=False
+HUGGINGFACE_TOKEN=False
+
+This does not prove the human has no provider account. It proves no checked credential is configured in the inspected environment. Colab/Kaggle login, GPU allocation, quota and model-license acceptance require human verification.
+
+READINESS CONCLUSION
+Ready: Git, remote read access, Python 3.12/pip/venv, Node/npm, WSL2, sufficient disk for source development.
+Missing/not verified: gh, Docker CLI/engine, Docker Compose, kubectl, kind, Kubernetes context/CNI, NVIDIA/CUDA GPU, hosted-model credential, Colab/Kaggle GPU.
+Constraint: 7.33 GiB RAM makes a full local cluster plus databases, Jenkins and a local 2B-3B model high risk. Measure each workload and use a thin profile.
+
+NO system-wide dependencies were installed. NO model weights were downloaded. NO training, paid provisioning, container, cluster or application test was run.
