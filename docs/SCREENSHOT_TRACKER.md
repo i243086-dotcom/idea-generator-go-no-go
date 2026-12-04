@@ -7,8 +7,8 @@ Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Pha
 | SS-01 | 1 | PENDING | 01-protected-main.png | GitHub Settings > Branches > main rule; show review, no bypass and required check | Protected main requires review and checks. |
 | SS-02 | 1 | PENDING | 02-required-checks-pr.png | P0-M1 GitHub PR Checks after actual workflow finishes | Foundation PR with required check result. |
 | SS-03 | 1+2 | PENDING | 03-merge-conflict-pr.png | Future deliberate conflict PR, resolved diff and conversation | A deliberate merge conflict resolved in a PR. |
-| SS-04 | 1 | PENDING | 04-actions-green.png | Actions > actual successful run > jobs | Successful GitHub Actions run. |
-| SS-05 | 1 | PENDING | 05-actions-failing.png | Actions > actual failed run > failing step | Real failing GitHub Actions check. |
+| SS-04 | 1 | CAPTURED | 04-actions-green.png | Actions > actual successful run > jobs | Successful GitHub Actions run. |
+| SS-05 | 1 | CAPTURED | 05-actions-failing.png | Actions > actual failed run > failing step | Real failing GitHub Actions check. |
 | SS-06 | 1 | PENDING | 06-jenkins-green.png | Jenkins actual successful build stage view | Successful Jenkins delivery pipeline. |
 | SS-07 | 1 | PENDING | 07-jenkins-failing.png | Jenkins actual failed build and error | Jenkins stops on a real failed stage. |
 | SS-08 | 1 | PENDING | 08-pods-running.png | Terminal: kubectl get pods -n idea-validator | All required workload pods running. |
@@ -32,3 +32,5 @@ Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Pha
 PR #2 (merged): https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/2 . PR #3 (merged): https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/3 . Green foundation run: https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47320599208 . These are existing evidence to capture, not claims that screenshots are already saved. Human: open each page and use Win+Shift+S; save SS-02 as docs/evidence/screenshots/02-required-checks-pr.png only after required checks are configured, and SS-04 as 04-actions-green.png with captions from the table. For SS-01, administrator opens Settings > Branches > main and captures actual review/check/no-bypass settings after adding required checks. No failing run or deliberate conflict is invented.
 
 Additional actual P1 images: phase1/member1/screenshots/01-registration-login.png, 03-saved-profile-mobile.png and 04-unavailable-orchestrator.png, relative to docs/evidence/. Captions: initial real registration/login screen; saved profile v2 at mobile viewport; actual missing-orchestrator infrastructure error, without a fabricated verdict. These do not satisfy Discover, complete verdict/IE/challenge/what-if or all-pods screenshots.
+
+SS-04 and SS-05 now captured from actual public P1 Actions runs 47364947686 (success) and 47364240617 (failure), saved at their table destinations. Captures were inspected; no login, simulated status or private credentials were used. SS-01/SS-02 remain pending required-check configuration; deliberate conflict/Jenkins/full workload/model evidence remains pending.

@@ -1,4 +1,4 @@
-﻿P1-M1 installed tools - actual command outputs, 4 December 2026 Asia/Karachi
+P1-M1 installed tools - actual command outputs, 4 December 2026 Asia/Karachi
 > py -3.12 --version
 Python 3.12.10
 > project node/npm

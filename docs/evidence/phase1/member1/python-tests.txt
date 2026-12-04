@@ -1,4 +1,4 @@
-﻿...............................................                          [100%]
+...............................................                          [100%]
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\starlette\testclient.py:37
   D:\SCD_Project\idea-generator-go-no-go\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.

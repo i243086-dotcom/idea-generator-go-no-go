@@ -56,11 +56,11 @@
             "resources": {
               "requests": {
                 "cpu": "50m",
-                "memory": "64Mi"
+                "memory": "32Mi"
               },
               "limits": {
                 "cpu": "500m",
-                "memory": "128Mi"
+                "memory": "64Mi"
               }
             },
             "readinessProbe": {

@@ -180,6 +180,6 @@ Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both o
 | P1-GATEWAY | P1 HTTP adapters, auth, validation, rate limits, errors, SSE proxy | IMPLEMENTED | 12 isolated HTTP-contract tests; actual auth/profile through Compose; M3 integration pending |
 | P1-UI | Registration/login/profile/validation/status/verdict renderer | VERIFIED | 8 component/stream tests; real auth/profile desktop/mobile screenshots; real verdict display integration pending |
 | P1-COMPOSE | Real non-root application images and migration/dev subset | VERIFIED | Actual builds and browser checks; missing M3 correctly unready/unavailable |
-| P1-K8S | kind/Calico namespace/storage/policies/workload subset | IN PROGRESS | 30 valid resources; actual migration configuration failure corrected; runtime/policy recheck pending |
-| P1-CI | Genuine stable implemented-scope jobs, existing foundation retained | IMPLEMENTED | Local equivalents passed; actual PR CI pending |
+| P1-K8S | kind/Calico namespace/storage/policies/workload subset | VERIFIED | 30 valid resources; actual migration, auth/profile/run and policy probes passed; gateway unready until real M3 |
+| P1-CI | Genuine stable implemented-scope jobs, existing foundation retained | VERIFIED | All 10 actual PR checks passed on 68b6075; initial failures/corrections recorded |
 | P1-INTEGRATION | Real M3/M11/M13 wiring and full validation | BLOCKED | Requires both reviewed implementation PRs merged and separate human authorization; not executed |

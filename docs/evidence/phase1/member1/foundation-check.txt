@@ -1,4 +1,4 @@
-﻿PASS: nonempty AGENTS.md
+PASS: nonempty AGENTS.md
 PASS: nonempty README.md
 PASS: nonempty .gitignore
 PASS: nonempty .env.example
@@ -82,6 +82,9 @@ PASS: complete individually keyed requirement inventory
 PASS: requirements use allowed traceability statuses
 PASS: 22 separately tracked required screenshot frames
 PASS: screenshots have owners, honest status, filenames, instructions and captions
+PASS: captured screenshot exists: SS-04
+PASS: captured screenshot exists: SS-05
+PASS: captured screenshot exists: SS-12
 PASS: exact eight source report sections
 PASS: report PDF page limit recorded
 PASS: official table template in docs/AI_USAGE_LOG.md

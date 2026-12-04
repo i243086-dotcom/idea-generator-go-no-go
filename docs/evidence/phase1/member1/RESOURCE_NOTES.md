@@ -1,0 +1,9 @@
+# Measured subset resources
+
+Actual cgroup v2 counters and Docker snapshot: k8s-resources.json and docker-resources.txt. Captured after synthetic auth/profile/run probes, not a full-system load test. Cgroup memory includes the pod/container's memory accounting; CPU counters are cumulative, not a throughput benchmark. Docker percentages reflect one sampling interval and can exceed 100% across cores.
+
+Observed K8s profile current memory 70,864,896 bytes (~67.6 MiB), peak 137,224,192 (~130.9 MiB), consistent with transient password hashing memory. Raised profile request from provisional 64 MiB to 160 MiB (headroom above measured peak); kept 384 MiB limit for concurrency/dependency overhead. Gateway current ~42 MiB/peak ~46 MiB on 6f9fe41, request 64 MiB/limit 256 MiB retained. PostgreSQL peak ~79.5 MiB, request 128 MiB/limit 512 MiB retained. Redis peak ~13.6 MiB, request 32 MiB/limit 128 MiB retained. UI peak ~13.4 MiB; request reduced to 32 MiB and limit to 64 MiB. CPU caps remain conservative local budgets (profile/gateway 500m, database 750m, Redis 250m); cumulative throttling was observed, so representative future parallel scoring/validation load must retune them.
+
+The kind node Docker snapshot used ~1.98 GiB of ~7.60 GiB allocated engine memory. This supports the resource-conscious P1 subset, not the later model/Jenkins/full-stack capacity. Initial gateway rollout retains an old unready pod under maxUnavailable=0 because M3 is absent; do not bypass readiness to make it green.
+
+`kubectl top` is not available until metrics-server is installed; actual cgroup/Docker measurements are provided instead. Final HPA, representative load and full resource tuning remain later M14 requirements. Updated manifest budgets must be applied and rechecked; sample JSON preserves original settings and is not retroactively altered.

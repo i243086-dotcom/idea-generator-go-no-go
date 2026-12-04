@@ -7,6 +7,8 @@ PREFIX = ["kubectl", "--context", "kind-idea-p1", "-n", "idea-validator", "exec"
 def probe(workload: str, command: list[str], expected_success: bool, label: str) -> None:
     result = subprocess.run([*PREFIX, "deploy/" + workload, "--", *command], capture_output=True, text=True)
     passed = (result.returncode == 0) == expected_success
+    if not expected_success:
+        passed = passed and any(marker in (result.stdout + result.stderr).lower() for marker in ("timed out", "timeout"))
     print(f"{'PASS' if passed else 'FAIL'}: {label}; native exit={result.returncode}")
     print((result.stdout + result.stderr).strip())
     if not passed:

@@ -1,0 +1,120 @@
+{
+  "measured_at_utc": "2026-12-04T15:28:39.200425+00:00",
+  "scope": "after synthetic auth/profile/run subset smoke; not representative full-system load",
+  "measurements": [
+    {
+      "pod": "gateway-6cb9589f48-x7x7n",
+      "app": "gateway",
+      "image": "idea-gateway:p1-dev",
+      "ready": false,
+      "cgroup_native_exit": 0,
+      "cgroup_counters": "43470848\n56823808\nusage_usec 11805303\nuser_usec 10311632\nsystem_usec 1493670\nnice_usec 0\nnr_periods 3949\nnr_throttled 154\nthrottled_usec 6473808\nnr_bursts 0\nburst_usec 0",
+      "error": null,
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "50m",
+          "memory": "64Mi"
+        }
+      }
+    },
+    {
+      "pod": "gateway-7d469c44f6-nfvn4",
+      "app": "gateway",
+      "image": "idea-gateway:6f9fe41",
+      "ready": false,
+      "cgroup_native_exit": 0,
+      "cgroup_counters": "44326912\n48562176\nusage_usec 4532089\nuser_usec 3987940\nsystem_usec 544148\nnice_usec 0\nnr_periods 1153\nnr_throttled 62\nthrottled_usec 1588273\nnr_bursts 0\nburst_usec 0",
+      "error": null,
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "256Mi"
+        },
+        "requests": {
+          "cpu": "50m",
+          "memory": "64Mi"
+        }
+      }
+    },
+    {
+      "pod": "postgres-0",
+      "app": "postgres",
+      "image": "pgvector/pgvector:0.8.0-pg17",
+      "ready": true,
+      "cgroup_native_exit": 0,
+      "cgroup_counters": "55005184\n83386368\nusage_usec 45196740\nuser_usec 31185277\nsystem_usec 14011463\nnice_usec 0\nnr_periods 1483\nnr_throttled 280\nthrottled_usec 6492606\nnr_bursts 0\nburst_usec 0",
+      "error": null,
+      "resources": {
+        "limits": {
+          "cpu": "750m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    },
+    {
+      "pod": "profile-74cc9b6895-g45xv",
+      "app": "profile",
+      "image": "idea-profile:6f9fe41",
+      "ready": true,
+      "cgroup_native_exit": 0,
+      "cgroup_counters": "70864896\n137224192\nusage_usec 7768876\nuser_usec 6583176\nsystem_usec 1185699\nnice_usec 0\nnr_periods 1243\nnr_throttled 120\nthrottled_usec 6322059\nnr_bursts 0\nburst_usec 0",
+      "error": null,
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "384Mi"
+        },
+        "requests": {
+          "cpu": "50m",
+          "memory": "64Mi"
+        }
+      }
+    },
+    {
+      "pod": "redis-58b75cfc57-kgtbs",
+      "app": "redis",
+      "image": "redis:7.4.3-alpine",
+      "ready": true,
+      "cgroup_native_exit": 0,
+      "cgroup_counters": "5083136\n14221312\nusage_usec 29948630\nuser_usec 21567910\nsystem_usec 8380720\nnice_usec 0\nnr_periods 8348\nnr_throttled 744\nthrottled_usec 44804496\nnr_bursts 0\nburst_usec 0",
+      "error": null,
+      "resources": {
+        "limits": {
+          "cpu": "250m",
+          "memory": "128Mi"
+        },
+        "requests": {
+          "cpu": "25m",
+          "memory": "32Mi"
+        }
+      }
+    },
+    {
+      "pod": "ui-7d485c88dd-8m7fx",
+      "app": "ui",
+      "image": "idea-ui:6f9fe41",
+      "ready": true,
+      "cgroup_native_exit": 0,
+      "cgroup_counters": "9342976\n14061568\nusage_usec 525652\nuser_usec 298343\nsystem_usec 227309\nnice_usec 0\nnr_periods 50\nnr_throttled 5\nthrottled_usec 100278\nnr_bursts 0\nburst_usec 0",
+      "error": null,
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "128Mi"
+        },
+        "requests": {
+          "cpu": "50m",
+          "memory": "64Mi"
+        }
+      }
+    }
+  ]
+}

@@ -78,6 +78,11 @@ def main():
     check(all(f"| SS-{i:02} |" in shots for i in range(1, 23)), "22 separately tracked required screenshot frames")
     shot_rows = [x for x in shots.splitlines() if x.startswith("| SS-")]
     check(len(shot_rows) == 22 and all(x.split("|")[3].strip() in {"PENDING", "CAPTURED"} and ".png |" in x for x in shot_rows), "screenshots have owners, honest status, filenames, instructions and captions")
+    for row in shot_rows:
+        fields = [field.strip() for field in row.split("|")]
+        if fields[3] == "CAPTURED":
+            path = fields[4] if fields[4].startswith("docs/") else "docs/evidence/screenshots/" + fields[4]
+            check((ROOT / path).is_file(), "captured screenshot exists: " + fields[1])
     headings = re.findall(r"^## \d+\. (.+)$", content("docs/report/REPORT_DRAFT.md"), re.M)
     check(headings == REPORT, "exact eight source report sections")
     check("10 pages" in content("docs/report/REPORT_DRAFT.md"), "report PDF page limit recorded")
