@@ -1,0 +1,10 @@
+P1-M2 environment evidence, 2026-12-04 Asia/Karachi
+
+Baseline: b08e944; branch feat/p1-m2-decision.
+`python --version`: Python 3.14.6 (system launcher); approved 3.12 executable path is unavailable.
+Initial `.venv` creation used the previously reported Python 3.12 path, but its interpreter now reports `No Python at C:\Users\shahe\AppData\Local\Programs\Python\Python312\python.exe`.
+FastAPI/Pydantic/pytest/httpx installation was attempted only in isolated project environments. No system-wide package installation was performed.
+`python -m py_compile services/verdict/app.py services/orchestrator/app.py services/agentops/app.py`: PASS.
+`git diff --check`: PASS.
+Pytest: NOT RUN because the isolated interpreter path is unavailable; repair the Python runtime before executing tests.
+Docker/Kubernetes/model training: NOT RUN; outside this thin foundation verification and previously unavailable/not authorized.
