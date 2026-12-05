@@ -17,6 +17,7 @@ from sqlalchemy.engine import Engine
 
 from jobs.ingestion.pipeline import ingest
 from schemas import (
+    CorpusInventory,
     CorpusStats,
     EvidenceItem,
     IngestionRun,
@@ -299,6 +300,21 @@ def index_niches(request: NicheIndexRequest) -> dict[str, str]:
                 text("UPDATE kb.state SET version=version+1 WHERE id=1 RETURNING version")
             ).scalar_one()
     return {"corpus_version": "kb-v" + str(version)}
+
+
+@app.get("/internal/inventory", response_model=CorpusInventory, dependencies=[Depends(authorize)])
+def inventory() -> CorpusInventory:
+    with database().connect() as db:
+        cards = [row[0] for row in db.execute(text("SELECT id FROM kb.cards ORDER BY id"))]
+        links = {
+            row[0]: row[1]
+            for row in db.execute(
+                text("SELECT evidence_id,card_id FROM kb.chunks ORDER BY evidence_id")
+            )
+        }
+    return CorpusInventory(
+        corpus_version=stats().corpus_version, card_ids=cards, evidence_to_card=links
+    )
 
 
 @app.get("/health")

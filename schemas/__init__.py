@@ -2,6 +2,7 @@
 
 from .data import (
     CollectedCard,
+    CorpusInventory,
     CorpusStats,
     FetchRequest,
     FetchResponse,
@@ -132,3 +133,4 @@ __all__ += [
     "TrendResponse",
 ]
 __all__ += ["NicheMembership", "NicheIndexRequest"]
+__all__ += ["CorpusInventory"]

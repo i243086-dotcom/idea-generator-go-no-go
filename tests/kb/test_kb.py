@@ -1,0 +1,233 @@
+"""Actual PostgreSQL/vector/model integration on an owned disposable DB; fixtures synthetic."""
+
+import hashlib
+import os
+import subprocess
+import sys
+import uuid
+from datetime import datetime, timezone
+
+import psycopg
+import pytest
+from fastapi.testclient import TestClient
+from psycopg import sql
+from sqlalchemy import text as sql_text
+from sqlalchemy.engine import make_url
+
+from jobs.ingestion.pipeline import canonical_url, chunks, ingest
+from schemas import CollectedCard, IngestRequest
+from services.common.rag_models import Models
+from services.kb import app as kb
+from services.kb.database import engine
+
+
+@pytest.fixture(scope="module")
+def database():
+    if not os.environ.get("TEST_DATABASE_URL"):
+        pytest.skip("Needs isolated PostgreSQL test resources")
+    url = make_url(os.environ["TEST_DATABASE_URL"])
+    name = "p2_test_" + uuid.uuid4().hex
+    master = url.set(drivername="postgresql", database="postgres").render_as_string(
+        hide_password=False
+    )
+    with psycopg.connect(master, autocommit=True) as db:
+        db.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name)))
+    target = url.set(database=name).render_as_string(hide_password=False)
+    env = os.environ.copy() | {"KB_DATABASE_URL": target}
+    subprocess.run(
+        [sys.executable, "-m", "alembic", "-c", "services/kb/alembic.ini", "upgrade", "head"],
+        check=True,
+        env=env,
+        capture_output=True,
+    )
+    instance = engine(target)
+    yield instance
+    instance.dispose()
+    with psycopg.connect(master, autocommit=True) as db:
+        db.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
+
+
+def card(index, text, source="github", product=None):
+    now = datetime.now(timezone.utc)
+    return CollectedCard.model_validate(
+        {
+            "card": {
+                "id": "synthetic_" + index,
+                "name": index,
+                "summary": text,
+                "problem": "Synthetic test-only description",
+                "customer": "Synthetic test-only students",
+                "niche_tags": ["education"] if index == "planner" else ["infrastructure"],
+                "stage": "unknown",
+                "funding_usd": None,
+                "source": source,
+                "url": "https://example.invalid/" + index,
+                "published_at": "2025-01-01",
+                "fetched_at": now,
+                "text": text,
+            },
+            "provenance": {
+                "source": source,
+                "source_id": index,
+                "source_url": "https://example.invalid/" + index,
+                "product_url": product,
+                "publication_kind": {
+                    "github": "repository_created",
+                    "producthunt": "product_post",
+                    "hackernews": "submission",
+                }[source],
+                "source_group_id": "synthetic_origin_" + index,
+                "fetched_at": now,
+                "attribution": "SYNTHETIC TEST FIXTURE",
+            },
+        }
+    )
+
+
+@pytest.fixture(scope="module")
+def populated(database):
+    models = Models()
+    records = [
+        card(
+            "planner",
+            "Open source student task planner organizing homework deadlines and study sessions",
+            product="https://planner.example.invalid/",
+        ),
+        card(
+            "backup",
+            "PostgreSQL database backup restore replication and point in time recovery automation",
+            "producthunt",
+        ),
+        card(
+            "accessibility",
+            "Screen reader accessibility keyboard navigation checker for blind web users",
+            "hackernews",
+        ),
+    ]
+    report = ingest(IngestRequest(run_id="synthetic_initial", cards=records), database, models)
+    assert report.added == 3 and report.rejected == 0
+    return database, models, records
+
+
+def test_real_embeddings_idempotent_and_canonical_citation_ids(populated):
+    db, models, records = populated
+    original = ingest(IngestRequest(run_id="synthetic_initial", cards=records), db, models)
+    repeated = ingest(IngestRequest(run_id="synthetic_repeat", cards=records), db, models)
+    assert original.added == 3 and repeated.added == 0 and repeated.duplicates == 3
+    assert repeated.corpus_version == original.corpus_version
+    duplicate = card(
+        "syndicated",
+        records[0].card.text,
+        "hackernews",
+        "http://www.planner.example.invalid/?utm_source=mirror",
+    )
+    report = ingest(IngestRequest(run_id="synthetic_cross_source", cards=[duplicate]), db, models)
+    assert report.duplicates == 1 and report.added == 0
+    text = records[0].card.text
+    expected = "synthetic_planner#c" + hashlib.sha256(text.encode()).hexdigest()[:20]
+    with db.connect() as connection:
+        actual = connection.execute(
+            sql_text(
+                "SELECT evidence_id,quote,vector_dims(embedding) FROM kb.chunks WHERE card_id=:id"
+            ),
+            {"id": "synthetic_planner"},
+        ).one()
+        assert actual == (expected, text, 384)
+    assert (
+        canonical_url("http://www.planner.example.invalid/?utm_campaign=x")
+        == "https://planner.example.invalid/"
+    )
+    assert chunks("bounded text") == ["bounded text"]
+
+
+@pytest.fixture
+def client(populated, monkeypatch):
+    db, models, _ = populated
+    monkeypatch.setattr(kb, "TOKEN", "k" * 64)
+    monkeypatch.setattr(kb, "database", lambda: db)
+    monkeypatch.setattr(kb, "models", models)
+    # An actual dedicated Redis DB is supplied by the test runner; keys include corpus/model versions.
+    return TestClient(kb.app, headers={"X-Internal-Token": "k" * 64})
+
+
+@pytest.mark.parametrize("mode", ["lexical", "semantic", "hybrid", "hybrid_rerank"])
+def test_real_four_mode_retrieval_cache_filters_and_quotes(client, mode):
+    query = "student homework deadlines" if mode == "lexical" else "student homework organizer"
+    response = client.post(
+        "/search",
+        json={
+            "query": query,
+            "mode": mode,
+            "top_k": 3,
+            "filters": {"sources": ["github"]},
+            "profile_version": 181,
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["results"], body
+    repeated = client.post(
+        "/search",
+        json={
+            "query": query,
+            "mode": mode,
+            "top_k": 3,
+            "filters": {"sources": ["github"]},
+            "profile_version": 181,
+        },
+    ).json()
+    assert repeated["cache_hit"]
+    assert [x["evidence"]["evidence_id"] for x in repeated["results"]] == [
+        x["evidence"]["evidence_id"] for x in body["results"]
+    ]
+    best = body["results"][0]
+    assert best["evidence"]["card_id"] == "synthetic_planner"
+    assert "homework" in best["evidence"]["quote"]
+    assert best["evidence"]["evidence_id"].startswith("synthetic_planner#c")
+    if mode == "hybrid_rerank":
+        assert best["rerank_score"] is not None
+    filtered = client.post(
+        "/search", json={"query": query, "mode": mode, "filters": {"published_from": "2026-01-01"}}
+    ).json()
+    assert filtered["results"] == [] and filtered["insufficient_reason"]
+    assert (
+        client.post(
+            "/search",
+            json={
+                "query": query,
+                "mode": mode,
+                "filters": {"sources": ["producthunt"], "niches": ["education"]},
+            },
+        ).json()["results"]
+        == []
+    )
+
+
+def test_auth_readiness_and_niche_indexing(client):
+    assert client.get("/stats", headers={"X-Internal-Token": "wrong"}).status_code == 401
+    assert client.get("/ready").status_code == 200
+    state = client.get("/stats").json()
+    response = client.post(
+        "/internal/niches",
+        json={
+            "expected_corpus_version": state["corpus_version"],
+            "memberships": [{"card_id": "synthetic_planner", "niche_id": "niche_school"}],
+        },
+    )
+    assert response.status_code == 200
+    request = {
+        "query": "homework deadlines",
+        "filters": {"niches": ["niche_school"]},
+        "mode": "hybrid",
+    }
+    assert (
+        client.post("/search", json=request).json()["results"][0]["evidence"]["card_id"]
+        == "synthetic_planner"
+    )
+    assert (
+        client.post(
+            "/internal/niches",
+            json={"expected_corpus_version": state["corpus_version"], "memberships": []},
+        ).status_code
+        == 409
+    )

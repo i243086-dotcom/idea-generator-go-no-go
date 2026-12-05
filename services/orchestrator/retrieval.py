@@ -45,6 +45,7 @@ async def step(
     failure = None
     result = None
     try:
+        journal.emit(run.run_id, "tool_call", {"tool": tool, "step_id": number}, key="tool:"+str(number))
         response = await orchestration.call(
             http, "POST", url, json=payload.model_dump(mode="json"), retry_safe=True
         )

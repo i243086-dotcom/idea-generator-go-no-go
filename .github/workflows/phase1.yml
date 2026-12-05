@@ -1,5 +1,5 @@
 {
-  "name": "Phase 1 implemented subset",
+  "name": "Project implemented modules",
   "on": {
     "pull_request": {}
   },
@@ -79,6 +79,17 @@
           "run": "python -m pip install -r requirements-dev.txt"
         },
         {
+          "uses": "actions/cache@v4",
+          "with": {
+            "path": ".runtime/rag-models",
+            "key": "rag-models-v1-${{ hashFiles('config/rag-models.json') }}"
+          }
+        },
+        {
+          "name": "Offline artifact import before runtime tests",
+          "run": "python scripts/prepare_rag_models.py"
+        },
+        {
           "run": "python -m scripts.export_schemas --check"
         },
         {
@@ -131,6 +142,17 @@
         },
         {
           "run": "python -m pip install -r requirements-dev.txt"
+        },
+        {
+          "uses": "actions/cache@v4",
+          "with": {
+            "path": ".runtime/rag-models",
+            "key": "rag-models-v1-${{ hashFiles('config/rag-models.json') }}"
+          }
+        },
+        {
+          "name": "Offline artifact import before runtime tests",
+          "run": "python scripts/prepare_rag_models.py"
         },
         {
           "run": "python -m pytest --collect-only -q\npython -m pytest -q --junitxml=.runtime/ci/python-tests.xml"
@@ -277,7 +299,8 @@
       "runs-on": "ubuntu-latest",
       "timeout-minutes": 5,
       "outputs": {
-        "services": "${{ steps.inventory.outputs.services }}"
+        "services": "${{ steps.inventory.outputs.services }}",
+        "jobs": "${{ steps.inventory.outputs.jobs }}"
       },
       "steps": [
         {
@@ -301,17 +324,115 @@
       "timeout-minutes": 5,
       "needs": [
         "service-inventory",
-        "docker-build"
+        "docker-build",
+        "job-build"
       ],
       "if": "${{ always() }}",
       "env": {
         "INVENTORY_RESULT": "${{ needs.service-inventory.result }}",
-        "DOCKER_RESULT": "${{ needs.docker-build.result }}"
+        "DOCKER_RESULT": "${{ needs.docker-build.result }}",
+        "JOBS_RESULT": "${{ needs.job-build.result }}",
+        "JOBS_PRESENT": "${{ needs.service-inventory.outputs.jobs != '[]' }}"
       },
       "steps": [
         {
           "name": "Require inventory and every image/startup job to succeed",
-          "run": "test \"$INVENTORY_RESULT\" = success\ntest \"$DOCKER_RESULT\" = success"
+          "run": "test \"$INVENTORY_RESULT\" = success\ntest \"$DOCKER_RESULT\" = success\nif test \"$JOBS_PRESENT\" = true; then test \"$JOBS_RESULT\" = success; fi"
+        }
+      ]
+    },
+    "job-build": {
+      "name": "job-build (${{ matrix.job }})",
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 20,
+      "needs": [
+        "service-inventory"
+      ],
+      "if": "${{ needs.service-inventory.outputs.jobs != '[]' }}",
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "job": "${{ fromJSON(needs.service-inventory.outputs.jobs) }}"
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4"
+        },
+        {
+          "run": "docker build -f jobs/${{ matrix.job }}/Dockerfile -t idea-${{ matrix.job }}:${{ github.sha }} ."
+        },
+        {
+          "name": "Actual offline CLI packaging/model check as non-root",
+          "run": "uid=$(docker run --rm --entrypoint id idea-${{ matrix.job }}:${{ github.sha }} -u)\ntest \"$uid\" != 0\ndocker run --rm --network none idea-${{ matrix.job }}:${{ github.sha }} --check"
+        }
+      ]
+    },
+    "retrieval-check": {
+      "name": "retrieval-check",
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 15,
+      "services": {
+        "postgres": {
+          "image": "pgvector/pgvector:0.8.0-pg17",
+          "env": {
+            "POSTGRES_USER": "app",
+            "POSTGRES_PASSWORD": "ci-only-ephemeral-password",
+            "POSTGRES_DB": "idea_p1_test"
+          },
+          "ports": [
+            "5432:5432"
+          ],
+          "options": "--health-cmd \"pg_isready -U app -d idea_p1_test\" --health-interval 5s --health-timeout 3s --health-retries 20"
+        },
+        "redis": {
+          "image": "redis:7.4.3-alpine",
+          "ports": [
+            "6379:6379"
+          ],
+          "options": "--health-cmd \"redis-cli ping\" --health-interval 5s --health-timeout 3s --health-retries 10"
+        }
+      },
+      "env": {
+        "TEST_DATABASE_URL": "postgresql+psycopg://app:ci-only-ephemeral-password@127.0.0.1:5432/idea_p1_test",
+        "REDIS_URL": "redis://127.0.0.1:6379/1"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@v4"
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.12",
+            "cache": "pip"
+          }
+        },
+        {
+          "run": "python -m pip install -r requirements-dev.txt"
+        },
+        {
+          "uses": "actions/cache@v4",
+          "with": {
+            "path": ".runtime/rag-models",
+            "key": "rag-models-v1-${{ hashFiles('config/rag-models.json') }}"
+          }
+        },
+        {
+          "run": "python scripts/prepare_rag_models.py"
+        },
+        {
+          "name": "Actual model retrieval regression on explicitly synthetic isolated corpus",
+          "run": "python -m pytest tests/kb eval/retrieval -q --junitxml=.runtime/ci/retrieval-fixture.xml"
+        },
+        {
+          "uses": "actions/upload-artifact@v4",
+          "if": "${{ always() }}",
+          "with": {
+            "name": "retrieval-fixture-results",
+            "path": ".runtime/ci/retrieval-fixture.xml",
+            "include-hidden-files": true
+          }
         }
       ]
     }

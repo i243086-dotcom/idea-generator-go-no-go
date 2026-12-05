@@ -166,6 +166,24 @@ class CorpusStats(Contract):
     niche_counts: dict[str, int]
 
 
+class CorpusInventory(Contract):
+    corpus_version: ShortText
+    card_ids: list[OpaqueID] = Field(max_length=100000)
+    evidence_to_card: dict[ShortText, OpaqueID] = Field(max_length=100000)
+
+    @model_validator(mode="after")
+    def links(self) -> Self:
+        if len(self.card_ids) != len(set(self.card_ids)):
+            raise ValueError("duplicate card identity")
+        cards = set(self.card_ids)
+        if any(
+            card not in cards or not evidence.startswith(card + "#")
+            for evidence, card in self.evidence_to_card.items()
+        ):
+            raise ValueError("invalid evidence/card link")
+        return self
+
+
 class SearchResponse(Contract):
     query: Text
     mode: RetrievalMode
