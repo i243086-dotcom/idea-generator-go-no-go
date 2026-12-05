@@ -1,0 +1,26 @@
+...............................................................sssssssss [ 27%]
+ss..ss..............................s................................... [ 55%]
+........................................................................ [ 83%]
+...........................................                              [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\shahe\OneDrive\Desktop\SCD Project\idea-generator-go-no-go\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] services\profile\tests\test_profile.py:25: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:42: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:50: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:61: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:82: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:95: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:117: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:125: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:140: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:150: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:170: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_recovery.py:4: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_recovery.py:32: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] tests\integration\test_native_workflow.py:20: Requires isolated PostgreSQL/Redis test resources
+245 passed, 14 skipped, 1 warning in 28.11s

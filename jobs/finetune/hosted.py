@@ -180,6 +180,7 @@ def draft(
     db.execute("CREATE TABLE IF NOT EXISTS labels(key TEXT PRIMARY KEY, payload TEXT)")
     updated = data.model_dump(mode="json")
     calls = 0
+    batch_error: str | None = None
     for item, e in zip(updated["examples"], data.examples, strict=True):
         if e.human_reviewer or e.label_origin != "unlabeled":
             continue
@@ -207,7 +208,8 @@ def draft(
                 # Save invalid responses too. They remain failures for human inspection.
                 db.execute("INSERT INTO labels VALUES(?,?)", (key, json.dumps(saved)))
                 db.commit()
-            except RuntimeError:
+            except RuntimeError as exc:
+                batch_error = str(exc)  # Gemini transport errors are deliberately sanitized above.
                 break  # Preserve successful progress and leave unlabeled remainder explicit.
         try:
             result = parse_result(saved["raw"], request_for(e))
@@ -225,6 +227,7 @@ def draft(
         json.dumps(
             {
                 "new_generations": calls,
+                "batch_error": batch_error,
                 "ledger_actual_http_attempts": api.db.execute(
                     "SELECT COUNT(*) FROM requests"
                 ).fetchone()[0],

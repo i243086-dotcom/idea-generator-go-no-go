@@ -27,7 +27,14 @@ Sign into Colab, select a free GPU runtime, then execute in order. Stop if no GP
 Do not upload secrets/private profiles. Use a pseudonymous corpus-authorized dataset.
 Capture GPU/dependency output, the release gate, training loss and comparison table.
 """)
-    code("""import sys, shutil, subprocess, json, pathlib, importlib.metadata
+    code("""import importlib
+import importlib.metadata
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+
 import torch
 subprocess.run(["nvidia-smi"], check=True)
 assert torch.cuda.is_available(), "Allocate a free GPU; do not train on the laptop CPU"
@@ -39,9 +46,10 @@ print({"python": sys.version, "torch": torch.__version__, "cuda": torch.version.
         "## Exact source and persistent checkpoint directory\nMount Drive interactively. Set the reviewed 40-character implementation commit before cloning."
     )
     code("""import os
+
 from google.colab import drive, files
 drive.mount("/content/drive")
-REPO_COMMIT = "REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT"
+REPO_COMMIT = "88a3482d9a18964c00fb416dc40be71cfa73e019"
 assert len(REPO_COMMIT) == 40 and all(c in "0123456789abcdef" for c in REPO_COMMIT)
 subprocess.run(["git", "clone", "https://github.com/i243086-dotcom/idea-generator-go-no-go", "/content/project"], check=True)
 subprocess.run(["git", "-C", "/content/project", "checkout", "--detach", REPO_COMMIT], check=True)
@@ -57,7 +65,8 @@ RUN.mkdir(parents=True, exist_ok=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "-r", "jobs/finetune/requirements-training.txt",
                 "pydantic[email]==2.11.4", "httpx==0.28.1", "PyYAML==6.0.2"], check=True)
 subprocess.run([sys.executable, "-m", "pip", "check"], check=True)
-import transformers, peft, accelerate, datasets, bitsandbytes
+for package in ["transformers", "peft", "accelerate", "datasets", "bitsandbytes"]:
+    importlib.import_module(package)
 assert importlib.metadata.version("torch") == torch_before
 versions = {p: importlib.metadata.version(p) for p in
             ["torch", "transformers", "peft", "accelerate", "datasets", "bitsandbytes"]}
@@ -67,8 +76,8 @@ print(versions)
     markdown(
         "## Upload approved dataset and verify transfer hash\nObtain approved.json and its SHA256 from Member 1. Do not fill permission or human fields without actual review."
     )
-    code("""from services.scorer.core import sha256, BASE_MODEL, BASE_REVISION
-from jobs.finetune.dataset import load
+    code("""from jobs.finetune.dataset import load
+from services.scorer.core import BASE_MODEL, BASE_REVISION, sha256
 uploaded = files.upload()
 DATASET = pathlib.Path("/content/approved.json")
 assert "approved.json" in uploaded
@@ -84,6 +93,7 @@ assert gate["ready"], "Stop: genuine data/permissions/human-review requirements 
         "## Tokenizer, QLoRA forward smoke, training and resume\nThe pipeline checks assistant boundaries, rejects oversized examples, loads pinned NF4 Qwen, runs an actual forward pass, then trains. Checkpoints persist in Drive. Use an actual checkpoint path to resume."
     )
     code("""from transformers import AutoTokenizer
+
 from jobs.finetune.train import run
 tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, revision=BASE_REVISION)
 assert tokenizer.chat_template

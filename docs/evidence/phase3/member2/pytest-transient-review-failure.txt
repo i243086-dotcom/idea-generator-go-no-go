@@ -1,0 +1,145 @@
+..............................................................ssssssssss [ 28%]
+s..ss...........................s....................................... [ 56%]
+..F..................................................................... [ 84%]
+.......................................                                  [100%]
+================================== FAILURES ===================================
+______________ test_orchestrator_uses_configured_internal_token _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002842A2FE000>
+
+    def test_orchestrator_uses_configured_internal_token(monkeypatch):
+        monkeypatch.setenv("INTERNAL_SERVICE_TOKEN", CONFIGURED_TOKEN)
+>       with TestClient(orch.app, raise_server_exceptions=False) as client:
+
+tests\review\test_phase1_acceptance.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\starlette\testclient.py:691: in __exit__
+    self.exit_stack.close()
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:618: in close
+    self.__exit__(None, None, None)
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:610: in __exit__
+    raise exc_details[1]
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:595: in __exit__
+    if cb(*exc_details):
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:478: in _exit_wrapper
+    callback(*args, **kwds)
+.venv\Lib\site-packages\starlette\testclient.py:684: in wait_shutdown
+    portal.call(self.wait_shutdown)
+.venv\Lib\site-packages\anyio\from_thread.py:347: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv\Lib\site-packages\starlette\testclient.py:731: in wait_shutdown
+    await receive()
+.venv\Lib\site-packages\starlette\testclient.py:721: in receive
+    self.task.result()
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:449: in result
+    return self.__get_result()
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv\Lib\site-packages\starlette\testclient.py:696: in lifespan
+    await self.app(scope, self.stream_receive.receive, self.stream_send.send)
+.venv\Lib\site-packages\fastapi\applications.py:1054: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:112: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:152: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:48: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:714: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:723: in app
+    await self.lifespan(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:692: in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:217: in __aexit__
+    await anext(self.gen)
+services\orchestrator\app.py:293: in lifespan
+    await worker
+services\orchestrator\app.py:268: in supervise
+    run = await fetch_run(http, job.record.run_id, job.record.user_id)
+services\orchestrator\app.py:117: in fetch_run
+    return owned(await call(http, "GET", f"{PROFILE_URL}/internal/runs/{run_id}", params={"user_id": user_id}), run_id, user_id)
+services\orchestrator\app.py:86: in call
+    response = await client.request(method, url, timeout=httpx.Timeout(30, connect=5), **kwargs)
+.venv\Lib\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+.venv\Lib\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+.venv\Lib\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+tests\review\conftest.py:113: in handle_async_request
+    response = await self.wrapped.handle_async_request(req)
+.venv\Lib\site-packages\httpx\_transports\mock.py:34: in handle_async_request
+    response = self.handler(request)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+req = <Request('GET', 'http://profile:8000/internal/runs/run_review?user_id=u_review')>
+
+    def fallback(req):
+        nonlocal current
+        if req.url.path == "/ready":
+            raise httpx.ConnectError("Declared unavailable review-test dependency", request=req)
+        if req.url.path == "/internal/recovery/runs":
+            return httpx.Response(200, json={"records": [], "next_cursor": None})
+        if req.url.path == "/internal/runs" and req.method == "POST":
+            body = module.RunCreateRequest.model_validate_json(req.content)
+            current = with_identity("run_review", body.user_id)
+            current = RunRecord.model_validate(current.model_dump() | {
+                "idea_text": body.idea_text, "title": body.title or "Untitled idea"})
+            return httpx.Response(201, json=current.model_dump(mode="json"))
+        if "/internal/runs/" in req.url.path:
+            run_id = req.url.path.rsplit("/", 1)[-1]
+            owner = req.url.params.get("user_id")
+            if request.node.name.startswith("test_sse_"):
+                if owner != "u_review":
+                    return httpx.Response(
+                        404,
+                        json={
+                            "error": {
+                                "code": "run_missing",
+                                "message": "Run not found",
+                                "retryable": False,
+                            }
+                        },
+                    )
+                return httpx.Response(
+                    200, json=orch.journal().get(run_id).record.model_dump(mode="json")
+                )
+>       raise AssertionError("Test fixture must declare this service request: " + req.url.path)
+E       AssertionError: Test fixture must declare this service request: /internal/runs/run_review
+
+tests\review\conftest.py:105: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\shahe\OneDrive\Desktop\SCD Project\idea-generator-go-no-go\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] services\profile\tests\test_profile.py:25: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:42: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:50: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:61: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:82: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:95: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:117: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:125: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:140: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:150: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_profile.py:170: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_recovery.py:4: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] services\profile\tests\test_recovery.py:32: Real PostgreSQL/Redis tests require TEST_DATABASE_URL; no SQLite substitution
+SKIPPED [1] tests\integration\test_native_workflow.py:20: Requires isolated PostgreSQL/Redis test resources
+1 failed, 240 passed, 14 skipped, 1 warning in 33.89s
