@@ -23,7 +23,7 @@ COVERAGE = {
 
 class Draft(Record):
     query_id: Text
-    query: Text
+    query: Text = Field(max_length=2000)
     category: Text
     filters: Filters
     search_intent: Text
@@ -37,6 +37,23 @@ class Draft(Record):
     reviewer: None
     human_review_status: Literal["pending"]
     verification_status: Literal["pending_corpus_and_human_review"]
+
+    @model_validator(mode="after")
+    def search_contract_limits(self) -> Self:
+        sources, niches = self.filters.sources, self.filters.niches
+        if (
+            len(sources) > 3
+            or len(sources) != len(set(sources))
+            or not set(sources) <= {"github", "hackernews", "producthunt"}
+        ):
+            raise ValueError("sources violate pinned P2 retrieval contract")
+        if (
+            len(niches) > 20
+            or len(niches) != len(set(niches))
+            or any(len(niche) > 256 for niche in niches)
+        ):
+            raise ValueError("niches violate pinned P2 retrieval contract")
+        return self
 
 
 class DraftSet(Record):

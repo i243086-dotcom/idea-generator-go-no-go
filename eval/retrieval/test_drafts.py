@@ -35,3 +35,33 @@ def test_invalid_preparation_is_rejected(change: str) -> None:
         data["queries"][13]["filters"]["date_from"] = None
     with pytest.raises(ValidationError):
         DraftSet.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "long_query",
+        "unknown_source",
+        "duplicate_source",
+        "too_many_niches",
+        "duplicate_niche",
+        "long_niche",
+    ],
+)
+def test_pinned_search_contract_limits(change: str) -> None:
+    data = DraftSet.model_validate_json(content()).model_dump(mode="json")
+    query = data["queries"][0]
+    if change == "long_query":
+        query["query"] = "x" * 2001
+    elif change == "unknown_source":
+        query["filters"]["sources"] = ["unapproved_source"]
+    elif change == "duplicate_source":
+        query["filters"]["sources"] = ["github", "github"]
+    elif change == "too_many_niches":
+        query["filters"]["niches"] = [str(i) for i in range(21)]
+    elif change == "duplicate_niche":
+        query["filters"]["niches"] = ["devtools", "devtools"]
+    else:
+        query["filters"]["niches"] = ["x" * 257]
+    with pytest.raises(ValidationError):
+        DraftSet.model_validate(data)

@@ -21,4 +21,12 @@ Human must review/refine all drafts, record edits/author/reviewer/date and resol
 
 ## Actual verification
 
+### Parallel preparation continuation (5 December 2026)
+
+Read pinned P2 schema revision 6e49a2cf123b4cce3178730fba572c23d120746d again; origin/feat/p2-data-rag has advanced to 6e5e655, but no changes were made there. Existing20 query contents compatible and unchanged. Our draft validator now enforces canonical query<=2000, unique supported sources<=3 and unique niches<=20 with names<=256. Six new regression cases. `docs/evidence/phase2/member2/check_pinned_contract.py` executes actual pinned schema in memory: all160 requests (20queries x4modes x K1/20) pass. No production schema copy; documented mode/date mappings remain correct. Actual service behavior still requires integration.
+
+Checks: 28 evaluator cases passed in0.70s; Ruff eval passed; mypy eval passed7 files. Before this continuation, all15 PR15 checks SUCCESS at exact0910b49, run47500468055. Distinguish subsequent pushed checks from that result. All20 queries presented together in QUERY_REVIEW.md; no human query approval/refinement supplied.
+
+Readiness-only plan saved OUTSIDE Git at `C:\Users\shahe\OneDrive\Desktop\SCD Project\P3-READINESS.md`. Official sources linked; cloud/account/GPU/API availability unverified; proposed package pins not GPU-tested. Hardware: AMD Radeon graphics,7.33GiB RAM/free0.79GiB; C: free95.41GiB; training packages absent. No training/model download/install/paid action. Plan covers genuine300+ training and60+ human-held-out examples, free-cloud/account gates, LoRA/QLoRA, evaluation/export/CPU serving and provider limits. No Phase3 implementation. Two combined probes hit automatic permission-review timeout; narrower local check and official web research succeeded, no security bypass.
+
 `python -m eval.retrieval.drafts`: 20 drafts valid, zero human approvals; `python -m pytest eval/retrieval -q`: 22 passed, 0 failed/skipped in 0.66s; `ruff check eval`: PASS; `mypy eval`: no issues in 7 source files; `scripts.export_schemas --check`: current; `scripts/check_foundation.py`: 0 failures; `git diff --check`: PASS. Python 3.12 existing venv used via supported escalated execution. No installs, Docker/core integration or quality benchmark run. Evidence: docs/evidence/phase2/member2/DATASET_VERIFICATION.md. Publication link recorded below after PR creation; no own approval/merge, no Phase 3.
