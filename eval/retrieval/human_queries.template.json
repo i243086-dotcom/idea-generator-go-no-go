@@ -1,0 +1,369 @@
+{
+  "notice": "BLANK AUTHORING WORKSHEET: not an evaluable dataset and not 20 authored queries. Human must complete all fields from a real frozen corpus.",
+  "format_version": "retrieval-eval-v1",
+  "dataset_version": "",
+  "corpus_version": "",
+  "provenance": "human",
+  "queries": [
+    {
+      "query_id": "q01",
+      "query": "",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q02",
+      "query": "",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q03",
+      "query": "",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q04",
+      "query": "",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q05",
+      "query": "",
+      "category": "niche",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q06",
+      "query": "",
+      "category": "niche",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q07",
+      "query": "",
+      "category": "niche",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q08",
+      "query": "",
+      "category": "competitor",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q09",
+      "query": "",
+      "category": "competitor",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q10",
+      "query": "",
+      "category": "competitor",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q11",
+      "query": "",
+      "category": "customer_segment",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q12",
+      "query": "",
+      "category": "customer_segment",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q13",
+      "query": "",
+      "category": "customer_segment",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q14",
+      "query": "",
+      "category": "date_filtered",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q15",
+      "query": "",
+      "category": "date_filtered",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q16",
+      "query": "",
+      "category": "date_filtered",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q17",
+      "query": "",
+      "category": "source_filtered",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q18",
+      "query": "",
+      "category": "source_filtered",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q19",
+      "query": "",
+      "category": "ambiguous_low_evidence",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    },
+    {
+      "query_id": "q20",
+      "query": "",
+      "category": "ambiguous_low_evidence",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "",
+      "reviewer": "",
+      "author": "",
+      "verification_status": "pending"
+    }
+  ]
+}
