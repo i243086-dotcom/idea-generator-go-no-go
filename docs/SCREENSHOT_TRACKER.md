@@ -34,3 +34,21 @@ PR #2 (merged): https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/2
 Additional actual P1 images: phase1/member1/screenshots/01-registration-login.png, 03-saved-profile-mobile.png and 04-unavailable-orchestrator.png, relative to docs/evidence/. Captions: initial real registration/login screen; saved profile v2 at mobile viewport; actual missing-orchestrator infrastructure error, without a fabricated verdict. These do not satisfy Discover, complete verdict/IE/challenge/what-if or all-pods screenshots.
 
 SS-04 and SS-05 now captured from actual public P1 Actions runs 47364947686 (success) and 47364240617 (failure), saved at their table destinations. Captures were inspected; no login, simulated status or private credentials were used. SS-01/SS-02 remain pending required-check configuration; deliberate conflict/Jenkins/full workload/model evidence remains pending.
+
+## Genuine Phase1 completion captures — 5 December2026
+
+| Evidence | Status | Owner | Filename | One-line caption |
+|---|---|---|---|---|
+| Thin Validate/IE card and six missing-evidence dimensions | CAPTURED | Member1 | evidence/phase1/member1/completion/screenshots/actual-validate-desktop.png | Real Compose UI result from M11, persisted run and four live SSE events; no scorer/corpus yet. |
+| Responsive same actual result | CAPTURED | Member1 | evidence/phase1/member1/completion/screenshots/actual-validate-mobile.png | Real mobile-width Phase1 validation, six abstentions and missing evidence. |
+
+These captures do not satisfy future Discover/scored verdict/model/advanced Ops screenshots.
+For deployment evidence: open a terminal, select kind-idea-p1, run `kubectl -n idea-validator get
+pods,pvc,networkpolicy`, capture the actual Ready workloads/policies to
+evidence/phase1/member1/completion/screenshots/kubernetes-phase1-ready.png, caption “Actual Phase1
+eight-pod subset with durable volumes/default-deny policies.” Never show Secrets or .env.
+For successor CI: open its actual successful Actions run after it finishes and capture the checks
+to screenshots/successor-actions.png, caption “Expanded six-service Phase1 CI at the recorded SHA.”
+No terminal/CI screenshot is claimed until actually captured.
+
+CAPTURED and visually inspected: completion/screenshots/successor-actions.png, actual successful public run47409970866 at a1ae518, six-image matrix and aggregate visible. This supersedes the pending CI capture instruction above; authenticated settings/terminal captures remain human actions where listed.

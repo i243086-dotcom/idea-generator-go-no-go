@@ -1,0 +1,474 @@
+dimension: competition
+version: 1
+rubric_set_version: r1
+scale: 0-5 (higher is better)
+notice: All examples are illustrative fixtures. They do not count as corpus cards, training data or evaluations.
+anchors:
+  0: At least five strong direct incumbents cover the same user and core workflow.
+  1: Four strong direct alternatives cover nearly the complete workflow.
+  2: Three direct alternatives exist with significant incumbent strength.
+  3: Two direct alternatives leave a documented underserved segment.
+  4: One weak direct alternative leaves material workflow limitations.
+  5: A completed scoped search documents no direct alternative; adjacent products do not cover the workflow.
+features:
+  direct_competitor_count:
+    formula: Count distinct normalized products matching both target user and core-feature checklist in completed
+      search scope.
+    unit: products
+    direction: lower supports entry
+  incumbent_strength:
+    formula: Verified strong-incumbent observations / five reviewed comparison criteria.
+    unit: ratio [0,1]
+    direction: lower supports entry
+  search_coverage:
+    formula: Completed required scoped search tasks / planned scoped tasks; an incomplete competition check leaves
+      gate facts unknown.
+    unit: ratio [0,1]
+    direction: coverage prerequisite, not automatic absence of competitors
+evidence_requirements:
+  numeric: Every numeric score, including zero, cites verified findings with stored quotes and provenance.
+  missing: Missing/unverifiable evidence yields DimensionAbstention with score/confidence null, never a guessed
+    zero.
+  independence: Group mirrors/syndication by source_group_id; canonical platform is the independent origin platform.
+  gates: M11 separately enforces at least three independent origins on two platforms and the other hard gates.
+output_schema:
+  reference: schemas/json/DimensionScore.json
+  alternative: schemas/json/DimensionAbstention.json
+  fields:
+  - status
+  - dimension
+  - score
+  - confidence
+  - evidence_ids
+  - features
+  - reason
+  - rubric_version
+  - model
+agent_mapping: See dimensions.yaml; demand, competition/differentiation, feasibility/learning and risk.
+examples:
+- score: 0
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Offline-first deadline reconciliation for small student project teams
+    observations:
+      direct_products: 5
+      strong_incumbent_observations: 5
+      reviewed_criteria: 5
+      completed_search_tasks: 5
+      planned_search_tasks: 5
+    evidence:
+    - evidence_id: illustrative_competition_0_0#c0
+      card_id: illustrative_competition_0_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/0/0
+      quote: 'ILLUSTRATIVE ONLY: At least five strong direct incumbents cover the same user and core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_0_1#c0
+      card_id: illustrative_competition_0_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/0/1
+      quote: 'ILLUSTRATIVE ONLY: At least five strong direct incumbents cover the same user and core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_0_2#c0
+      card_id: illustrative_competition_0_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/0/2
+      quote: 'ILLUSTRATIVE ONLY: At least five strong direct incumbents cover the same user and core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_0_3#c0
+      card_id: illustrative_competition_0_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/0/3
+      quote: 'ILLUSTRATIVE ONLY: At least five strong direct incumbents cover the same user and core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_0_4#c0
+      card_id: illustrative_competition_0_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/0/4
+      quote: 'ILLUSTRATIVE ONLY: At least five strong direct incumbents cover the same user and core workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id001
+    direct_competitor_count: 5
+    incumbent_strength: 1.0
+    search_coverage: 1
+  expected:
+    status: scored
+    dimension: competition
+    score: 0
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_competition_0_0#c0
+    - illustrative_competition_0_1#c0
+    - illustrative_competition_0_2#c0
+    - illustrative_competition_0_3#c0
+    - illustrative_competition_0_4#c0
+    features: *id001
+    reason: 'Illustrative application: At least five strong direct incumbents cover the same user and core workflow.'
+    rubric_version: competition@v1
+    model: illustrative-authoring-example
+- score: 1
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Offline-first deadline reconciliation for small student project teams
+    observations:
+      direct_products: 4
+      strong_incumbent_observations: 4
+      reviewed_criteria: 5
+      completed_search_tasks: 5
+      planned_search_tasks: 5
+    evidence:
+    - evidence_id: illustrative_competition_1_0#c0
+      card_id: illustrative_competition_1_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/1/0
+      quote: 'ILLUSTRATIVE ONLY: Four strong direct alternatives cover nearly the complete workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_1_1#c0
+      card_id: illustrative_competition_1_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/1/1
+      quote: 'ILLUSTRATIVE ONLY: Four strong direct alternatives cover nearly the complete workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_1_2#c0
+      card_id: illustrative_competition_1_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/1/2
+      quote: 'ILLUSTRATIVE ONLY: Four strong direct alternatives cover nearly the complete workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_1_3#c0
+      card_id: illustrative_competition_1_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/1/3
+      quote: 'ILLUSTRATIVE ONLY: Four strong direct alternatives cover nearly the complete workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_1_4#c0
+      card_id: illustrative_competition_1_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/1/4
+      quote: 'ILLUSTRATIVE ONLY: Four strong direct alternatives cover nearly the complete workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id002
+    direct_competitor_count: 4
+    incumbent_strength: 0.8
+    search_coverage: 1
+  expected:
+    status: scored
+    dimension: competition
+    score: 1
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_competition_1_0#c0
+    - illustrative_competition_1_1#c0
+    - illustrative_competition_1_2#c0
+    - illustrative_competition_1_3#c0
+    - illustrative_competition_1_4#c0
+    features: *id002
+    reason: 'Illustrative application: Four strong direct alternatives cover nearly the complete workflow.'
+    rubric_version: competition@v1
+    model: illustrative-authoring-example
+- score: 2
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Offline-first deadline reconciliation for small student project teams
+    observations:
+      direct_products: 3
+      strong_incumbent_observations: 3
+      reviewed_criteria: 5
+      completed_search_tasks: 5
+      planned_search_tasks: 5
+    evidence:
+    - evidence_id: illustrative_competition_2_0#c0
+      card_id: illustrative_competition_2_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/2/0
+      quote: 'ILLUSTRATIVE ONLY: Three direct alternatives exist with significant incumbent strength.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_2_1#c0
+      card_id: illustrative_competition_2_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/2/1
+      quote: 'ILLUSTRATIVE ONLY: Three direct alternatives exist with significant incumbent strength.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_2_2#c0
+      card_id: illustrative_competition_2_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/2/2
+      quote: 'ILLUSTRATIVE ONLY: Three direct alternatives exist with significant incumbent strength.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_2_3#c0
+      card_id: illustrative_competition_2_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/2/3
+      quote: 'ILLUSTRATIVE ONLY: Three direct alternatives exist with significant incumbent strength.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_2_4#c0
+      card_id: illustrative_competition_2_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/2/4
+      quote: 'ILLUSTRATIVE ONLY: Three direct alternatives exist with significant incumbent strength.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id003
+    direct_competitor_count: 3
+    incumbent_strength: 0.6
+    search_coverage: 1
+  expected:
+    status: scored
+    dimension: competition
+    score: 2
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_competition_2_0#c0
+    - illustrative_competition_2_1#c0
+    - illustrative_competition_2_2#c0
+    - illustrative_competition_2_3#c0
+    - illustrative_competition_2_4#c0
+    features: *id003
+    reason: 'Illustrative application: Three direct alternatives exist with significant incumbent strength.'
+    rubric_version: competition@v1
+    model: illustrative-authoring-example
+- score: 3
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Offline-first deadline reconciliation for small student project teams
+    observations:
+      direct_products: 2
+      strong_incumbent_observations: 2
+      reviewed_criteria: 5
+      completed_search_tasks: 5
+      planned_search_tasks: 5
+    evidence:
+    - evidence_id: illustrative_competition_3_0#c0
+      card_id: illustrative_competition_3_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/3/0
+      quote: 'ILLUSTRATIVE ONLY: Two direct alternatives leave a documented underserved segment.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_3_1#c0
+      card_id: illustrative_competition_3_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/3/1
+      quote: 'ILLUSTRATIVE ONLY: Two direct alternatives leave a documented underserved segment.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_3_2#c0
+      card_id: illustrative_competition_3_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/3/2
+      quote: 'ILLUSTRATIVE ONLY: Two direct alternatives leave a documented underserved segment.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_3_3#c0
+      card_id: illustrative_competition_3_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/3/3
+      quote: 'ILLUSTRATIVE ONLY: Two direct alternatives leave a documented underserved segment.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_3_4#c0
+      card_id: illustrative_competition_3_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/3/4
+      quote: 'ILLUSTRATIVE ONLY: Two direct alternatives leave a documented underserved segment.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id004
+    direct_competitor_count: 2
+    incumbent_strength: 0.4
+    search_coverage: 1
+  expected:
+    status: scored
+    dimension: competition
+    score: 3
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_competition_3_0#c0
+    - illustrative_competition_3_1#c0
+    - illustrative_competition_3_2#c0
+    - illustrative_competition_3_3#c0
+    - illustrative_competition_3_4#c0
+    features: *id004
+    reason: 'Illustrative application: Two direct alternatives leave a documented underserved segment.'
+    rubric_version: competition@v1
+    model: illustrative-authoring-example
+- score: 4
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Offline-first deadline reconciliation for small student project teams
+    observations:
+      direct_products: 1
+      strong_incumbent_observations: 1
+      reviewed_criteria: 5
+      completed_search_tasks: 5
+      planned_search_tasks: 5
+    evidence:
+    - evidence_id: illustrative_competition_4_0#c0
+      card_id: illustrative_competition_4_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/4/0
+      quote: 'ILLUSTRATIVE ONLY: One weak direct alternative leaves material workflow limitations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_4_1#c0
+      card_id: illustrative_competition_4_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/4/1
+      quote: 'ILLUSTRATIVE ONLY: One weak direct alternative leaves material workflow limitations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_4_2#c0
+      card_id: illustrative_competition_4_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/4/2
+      quote: 'ILLUSTRATIVE ONLY: One weak direct alternative leaves material workflow limitations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_4_3#c0
+      card_id: illustrative_competition_4_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/4/3
+      quote: 'ILLUSTRATIVE ONLY: One weak direct alternative leaves material workflow limitations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_4_4#c0
+      card_id: illustrative_competition_4_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/4/4
+      quote: 'ILLUSTRATIVE ONLY: One weak direct alternative leaves material workflow limitations.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id005
+    direct_competitor_count: 1
+    incumbent_strength: 0.2
+    search_coverage: 1
+  expected:
+    status: scored
+    dimension: competition
+    score: 4
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_competition_4_0#c0
+    - illustrative_competition_4_1#c0
+    - illustrative_competition_4_2#c0
+    - illustrative_competition_4_3#c0
+    - illustrative_competition_4_4#c0
+    features: *id005
+    reason: 'Illustrative application: One weak direct alternative leaves material workflow limitations.'
+    rubric_version: competition@v1
+    model: illustrative-authoring-example
+- score: 5
+  input:
+    notice: ILLUSTRATIVE authoring fixture, not collected evidence or an observed model result
+    idea: Offline-first deadline reconciliation for small student project teams
+    observations:
+      direct_products: 0
+      strong_incumbent_observations: 0
+      reviewed_criteria: 5
+      completed_search_tasks: 5
+      planned_search_tasks: 5
+    evidence:
+    - evidence_id: illustrative_competition_5_0#c0
+      card_id: illustrative_competition_5_0
+      source_group_id: illustrative_origin_0
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/5/0
+      quote: 'ILLUSTRATIVE ONLY: A completed scoped search documents no direct alternative; adjacent products do
+        not cover the workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_5_1#c0
+      card_id: illustrative_competition_5_1
+      source_group_id: illustrative_origin_1
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/5/1
+      quote: 'ILLUSTRATIVE ONLY: A completed scoped search documents no direct alternative; adjacent products do
+        not cover the workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_5_2#c0
+      card_id: illustrative_competition_5_2
+      source_group_id: illustrative_origin_2
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/5/2
+      quote: 'ILLUSTRATIVE ONLY: A completed scoped search documents no direct alternative; adjacent products do
+        not cover the workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_5_3#c0
+      card_id: illustrative_competition_5_3
+      source_group_id: illustrative_origin_3
+      platform: illustrative_platform_b
+      source: illustrative_fixture
+      url: https://example.invalid/competition/5/3
+      quote: 'ILLUSTRATIVE ONLY: A completed scoped search documents no direct alternative; adjacent products do
+        not cover the workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+    - evidence_id: illustrative_competition_5_4#c0
+      card_id: illustrative_competition_5_4
+      source_group_id: illustrative_origin_4
+      platform: illustrative_platform_a
+      source: illustrative_fixture
+      url: https://example.invalid/competition/5/4
+      quote: 'ILLUSTRATIVE ONLY: A completed scoped search documents no direct alternative; adjacent products do
+        not cover the workflow.'
+      retrieved_at: '2026-12-04T00:00:00Z'
+  computed_features: &id006
+    direct_competitor_count: 0
+    incumbent_strength: 0.0
+    search_coverage: 1
+  expected:
+    status: scored
+    dimension: competition
+    score: 5
+    confidence: 0.8
+    evidence_ids:
+    - illustrative_competition_5_0#c0
+    - illustrative_competition_5_1#c0
+    - illustrative_competition_5_2#c0
+    - illustrative_competition_5_3#c0
+    - illustrative_competition_5_4#c0
+    features: *id006
+    reason: 'Illustrative application: A completed scoped search documents no direct alternative; adjacent products
+      do not cover the workflow.'
+    rubric_version: competition@v1
+    model: illustrative-authoring-example

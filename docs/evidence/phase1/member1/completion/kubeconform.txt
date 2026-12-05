@@ -1,0 +1,1 @@
+Summary: 39 resources found parsing stdin - Valid: 39, Invalid: 0, Errors: 0, Skipped: 0

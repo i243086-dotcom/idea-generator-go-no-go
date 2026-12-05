@@ -1,20 +1,20 @@
 # Report draft
 
-Historical Phase 0 draft; current P1-M1 verified subset results are in [its report fragment](fragments/P1-M1.md). Full report consolidation waits for reviewed implementation merges and authorized integration.
+Consolidated Phase1 draft. Current verified results and attribution are in [the completion fragment](fragments/P1-COMPLETION.md). Human review/final PDF consolidation remain pending; original member fragments are historical contributions.
 
-CS4032; Syed Ayaan Haider 24i-3086 and Shaheer Shoaib 24i-3064. Draft only, 4 December 2026 (Asia/Karachi). Final PDF must be at most 10 pages excluding screenshots. Exactly the eight required report sections follow; all unmeasured content is pending.
+CS4032; Syed Ayaan Haider 24i-3086 and Shaheer Shoaib 24i-3064. Draft only, 5 December 2026 (Asia/Karachi). Final PDF must be at most 10 pages excluding screenshots. Exactly the eight required report sections follow; all unmeasured content is pending.
 
 ## 1. summary and changes from the architecture above
 
-Phase 0 documentation foundation authored. Application implementation and approved architecture deviations: PENDING. Proposed stack matches the task; details await coordinator review.
+Phase 0 foundation and authorized Phase 1 application/platform thin path implemented. The real profile/gateway/UI and M3/M11/M13 services are integrated and locally verified. Coordinator transferred remaining corrective work to Member 1 after Member 2's handover; original contributions/history remain preserved. Operational single-node journal/trace decisions are documented in ADR004/005. Human successor review/merge and coordinator acceptance remain pending.
 
 ## 2. modules and architecture figure
 
-Proposed independently deployable boundaries and ownership are in AI_COORDINATION/ARCHITECTURE.md, including a proposed architecture figure. Running modules: none. Final deployed figure: PENDING.
+Proposed independently deployable boundaries and ownership are in AI_COORDINATION/ARCHITECTURE.md, including a proposed architecture figure. Running Phase1 modules: gateway, profile, orchestrator, verdict, AgenticOps and UI, plus PostgreSQL/pgvector and Redis. Real Compose/kind integration verified; architecture figure is tracked in coordination docs.
 
 ## 3. verdict design (gates, weights, thresholds, rubrics, tuning results with a before and after confusion matrix, one worked example)
 
-PENDING: implementation, resolved domain decisions, calibrated rules/rubrics, actual matrices and measured worked example. No evaluation results exist.
+Approved deterministic gates/presets/thresholds, fourteen sensitivity perturbations, challenge arithmetic and exact minimum-change what-if are implemented and tested. The official synthetic example produces 70.5 and BORDERLINE. Six versioned rubrics include 36 explicitly illustrative worked examples. Real labelled tuning and before/after confusion matrices remain PENDING; no model evaluation is claimed.
 
 ## 4. knowledge base (sources, card counts, retrieval results)
 
@@ -26,12 +26,12 @@ PENDING: dataset, human labels, training, settings, real comparison and failure-
 
 ## 6. AgenticOps results
 
-PENDING: traces, replay, budget behavior, evaluation, drift and dashboard measurements.
+Canonical durable traces, actual timing, deduplication and restart persistence verified in Phase1. Advanced budgets/evaluation/drift/dashboard results remain PENDING; see completion fragment.
 
 ## 7. platform (pipeline, Kubernetes design, how you measured requests and limits)
 
-Foundation PR workflow/checker authored. Actual local verification is recorded under docs/evidence/phase0/member1/. Docker engine was unavailable and Kubernetes context unset at audit; Jenkins/deployment/resource measurements: PENDING.
+Expanded Phase 1 CI covers all six service images and repository-wide backend tests/lint/types. Local verification: 184 backend and 8 UI tests pass, six non-root images start, all 39 manifests validate. Real Compose and kind/Calico auth/profile/validation/IE/SSE/trace/ownership/restart workflows pass. Eight project pods are Ready; default-deny policy probes pass. Actual cgroup CPU/memory and Docker snapshots are recorded in Phase 1 completion evidence, with requests/limits and measurement limits. Jenkins, scans, metrics-server/HPA and final project delivery remain PENDING. Latest actual online CI belongs in the completion handoff.
 
 ## 8. known limits and next steps
 
-Node/npm, Python 3.12 and kind readiness, stopped Docker, review/required-check setup and domain decisions remain actions. See audit/handoff. Future phases require explicit coordinator assignment.
+Python3.12/Node/Docker/kind/Calico are working; mandatory branch protection is API-verified. Human successor review/merge and coordinator acceptance are pending. Single-node operational storage/shared internal token are explicit limits. All real data/model/full workflow/advanced Ops/Jenkins/scans/final submission work remains pending; no Phase2 begun.

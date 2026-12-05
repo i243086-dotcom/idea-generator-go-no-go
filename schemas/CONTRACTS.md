@@ -97,4 +97,32 @@ Known transition graph for M2 persistence: queued -> running/failed/cancelled; r
 
 P1 authentication uses short-lived bearer sessions; implementation details and expiry are documented with profile service. Password material and internal secrets come from env/Secrets. Retries are not automatic for unsafe mutations without an idempotency key. SSE uses authenticated fetch in the browser, never a token query parameter. Resource bounds and service timeouts are explicit implementation settings.
 
-All Guide capabilities outside this P1 table (Discover, challenge/what-if UI/history/compare, M5/M6/M10 etc.) remain required later. No competing M7/M8/M9 interfaces are introduced. Canonical schema updates are published on feat/p1-m1-application for inspection; integration still requires reviewed main and separate authorization.
+All Guide capabilities outside this P1 table (Discover, challenge/what-if UI/history/compare, M5/M6/M10 etc.) remain required later. No competing M7/M8/M9 interfaces are introduced.
+
+### Centralized Phase 1 completion extension
+
+The coordinator authorized Member 1 to finish and integrate the handed-over Member 2 services on
+feat/p1-completion, preserving c458b1050b3fa3515cbd72671c2a5529145afda1 and its authorship.
+The original member ownership labels above identify contribution origins, not a current edit restriction.
+
+`GET /internal/recovery/runs?cursor=<run_id>&limit=100` is M2's internal-authenticated recovery
+capability. It returns canonical `RecoveryRunPage` (`records: RunRecord[]`, `next_cursor: OpaqueID|null`),
+containing queued/running runs ordered by ID. Limit is 1–100 and cursor is exclusive. It is not
+exposed by the gateway; only the trusted supervisor uses it to reconcile application state.
+No new authoritative application database or Redis records are introduced.
+
+M3 persists checkpoints/events in its operational journal and checks M2 ownership before SSE.
+`Last-Event-ID` must be a nonnegative decimal cursor; invalid input is 422. Terminal runs replay
+without scheduling another decision. Infrastructure errors persist a failed record and an error
+trace outbox. `/ready` checks storage, authentication/configuration and all three dependencies;
+`/health` checks the process. M13 storage corruption/unwritable storage yields readiness 503.
+Trace POST deduplicates identical run/step content; conflicting content returns 409. Canonical JSON
+serialization and nested credential redaction precede durable append. Optional timing metrics use
+`GET /metrics?include_timing=true`; they report measured decision latency and retries.
+
+M11 HTTP requests must match the trusted goal-selected config loaded from `ENGINE_CONFIG_PATH`
+(default config/engine-v1.json); mismatches return 409. No production legacy verdict endpoint exists.
+The compatibility domain classes remain only for preserved tests. Unknown/missing scores remain
+abstentions; M11 alone determines the thin workflow's INSUFFICIENT_EVIDENCE result. What-if is a
+hypothetical score-change calculation, not a claim of new evidence or actual model rescoring.
+See decisions 004/005 and the completion handoff for persistence and single-node limitations.

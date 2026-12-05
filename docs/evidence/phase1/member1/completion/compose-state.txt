@@ -1,0 +1,17 @@
+NAME                        IMAGE                          COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+
+idea-p1-m1-agentops-1       idea-agentops:783ee38          "uvicorn services.ag…"   agentops       5 minutes ago   Up 3 minutes (healthy)   8000/tcp
+
+idea-p1-m1-gateway-1        idea-gateway:783ee38           "uvicorn services.ga…"   gateway        5 minutes ago   Up 4 minutes (healthy)   8000/tcp
+
+idea-p1-m1-orchestrator-1   idea-orchestrator:783ee38      "uvicorn services.or…"   orchestrator   5 minutes ago   Up 3 minutes (healthy)   8000/tcp
+
+idea-p1-m1-postgres-1       pgvector/pgvector:0.8.0-pg17   "docker-entrypoint.s…"   postgres       4 hours ago     Up 4 hours (healthy)     127.0.0.1:55432->5432/tcp
+
+idea-p1-m1-profile-1        idea-profile:783ee38           "uvicorn services.pr…"   profile        5 minutes ago   Up 3 minutes (healthy)   8000/tcp
+
+idea-p1-m1-redis-1          redis:7.4.3-alpine             "docker-entrypoint.s…"   redis          4 hours ago     Up 4 hours (healthy)     127.0.0.1:56379->6379/tcp
+
+idea-p1-m1-ui-1             idea-ui:783ee38                "/docker-entrypoint.…"   ui             5 minutes ago   Up 4 minutes (healthy)   127.0.0.1:8080->8080/tcp
+
+idea-p1-m1-verdict-1        idea-verdict:783ee38           "uvicorn services.ve…"   verdict        5 minutes ago   Up 5 minutes (healthy)   8000/tcp

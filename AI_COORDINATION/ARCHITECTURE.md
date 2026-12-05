@@ -104,3 +104,24 @@ The original Phase 0 questions are resolved by [PHASE1_DECISIONS.md](PHASE1_DECI
 M2's PostgreSQL service owns profiles, secure auth/session records, immutable ideas/versions, runs, verdicts/dimension results, approvals, conversations and trace indexes. The gateway communicates with M2 and the real M3 over authenticated internal HTTP. Browser traffic enters UI/gateway only. P1 endpoints and deployment commands are in schemas/CONTRACTS.md and the root README. Only the implemented subset may be claimed deployed.
 
 Main b08e944 incorporates reviewed PRs #2/#3. P1-M1 and P1-M2 proceed separately. No full-system integration claim until both implementation PRs merge and the human authorizes a separate integration branch. Later Jenkins, data, model, full Ops, final egress/ingress/HPA and submission requirements remain mandatory.
+
+## Authorized Phase1 completion and observed deployment
+
+Coordinator transferred remaining M3/M11/M13/rubric correction ownership to Member1 after Member2
+stopped at c458b10. Contributions/history remain preserved; original future-module ownership remains.
+Actual running Phase1 path: UI→M1 gateway→M2 profile/auth and M3 orchestrator→M11 verdict/M13 traces.
+Six non-root images plus PostgreSQL/pgvector and Redis now run in Compose and dedicated kind/Calico.
+M11 computes IE from six explicit abstentions; no RAG/scorer/model calls are invented. Native actual
+HTTP and both deployed thin paths verified ownership, durable state/events/traces and restarts.
+
+M2/PostgreSQL remains authoritative application storage; Redis remains cache. M3 operational SQLite
+WAL journal/outbox/events and M13 locked JSONL use dedicated persistent volumes. A supervisor lock
+and authenticated M2 recovery endpoint close queued-creation gaps; uncheckpointed running records
+fail explicitly as abandoned. These files are single-node operational storage, not HA/multi-node
+databases. See ADR004. Trusted engine JSON mounts through ConfigMap/read-only Compose file (ADR005).
+All existing default-deny policies remain enforced; no Phase1 workload receives internet egress.
+M5 positive-egress verification awaits actual M5 implementation.39 rendered resources validate;
+resource snapshots are measured smoke observations, not throughput/latency capacity claims.
+
+Phase1 public challenge/what-if/history/Discover, budget approvals, real corpus/scorers/training,
+advanced AgenticOps, Jenkins/scans/HPA remain later work. Details/evidence in completion handoff.

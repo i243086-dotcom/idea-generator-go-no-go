@@ -1,0 +1,74 @@
+[
+  {
+    "name": "docker-verify",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145247028997"
+  },
+  {
+    "name": "docker-build (gateway)",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246739646"
+  },
+  {
+    "name": "docker-build (profile)",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246739572"
+  },
+  {
+    "name": "docker-build (ui)",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246739530"
+  },
+  {
+    "name": "service-inventory",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246577382"
+  },
+  {
+    "name": "manifest-check",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246577339"
+  },
+  {
+    "name": "schema-check",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246577328"
+  },
+  {
+    "name": "python-lint",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246577277"
+  },
+  {
+    "name": "python-types",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246577253"
+  },
+  {
+    "name": "ui-check",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246577204"
+  },
+  {
+    "name": "python-tests",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727399/job/145246576864"
+  },
+  {
+    "name": "foundation-check",
+    "conclusion": "success",
+    "app_id": 15368,
+    "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47391727271/job/145246576164"
+  }
+]

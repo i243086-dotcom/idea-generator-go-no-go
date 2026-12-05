@@ -1,0 +1,11 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "engine-config-v1",
+    "namespace": "idea-validator"
+  },
+  "data": {
+    "engine-v1.json": "{\n  \"startup\": {\n    \"weights\": {\n      \"demand_pain\": 25,\n      \"competition\": 20,\n      \"differentiation\": 20,\n      \"feasibility\": 15,\n      \"risk\": 15,\n      \"learning\": 5\n    },\n    \"thresholds\": {\n      \"T_go\": 70,\n      \"T_no\": 50,\n      \"floor\": 1.5\n    },\n    \"minimum_confidence\": 0.5,\n    \"engine_version\": \"m11@v1\",\n    \"rubric_set_version\": \"r1\",\n    \"profile_weights_version\": \"w1\"\n  },\n  \"portfolio\": {\n    \"weights\": {\n      \"demand_pain\": 15,\n      \"competition\": 15,\n      \"differentiation\": 15,\n      \"feasibility\": 25,\n      \"risk\": 10,\n      \"learning\": 20\n    },\n    \"thresholds\": {\n      \"T_go\": 70,\n      \"T_no\": 50,\n      \"floor\": 1.5\n    },\n    \"minimum_confidence\": 0.5,\n    \"engine_version\": \"m11@v1\",\n    \"rubric_set_version\": \"r1\",\n    \"profile_weights_version\": \"w1\"\n  },\n  \"course_project\": {\n    \"weights\": {\n      \"demand_pain\": 10,\n      \"competition\": 10,\n      \"differentiation\": 15,\n      \"feasibility\": 35,\n      \"risk\": 10,\n      \"learning\": 20\n    },\n    \"thresholds\": {\n      \"T_go\": 70,\n      \"T_no\": 50,\n      \"floor\": 1.5\n    },\n    \"minimum_confidence\": 0.5,\n    \"engine_version\": \"m11@v1\",\n    \"rubric_set_version\": \"r1\",\n    \"profile_weights_version\": \"w1\"\n  }\n}\n"
+  }
+}

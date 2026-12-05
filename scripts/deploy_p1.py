@@ -1,4 +1,4 @@
-"""Apply only Member 1's subset to dedicated kind; never wires Member 2 implementations."""
+"""Apply the authorized Phase 1 services to dedicated kind, preserving existing data volumes."""
 import argparse
 import json
 import subprocess
@@ -28,12 +28,12 @@ def main() -> None:
     kubectl("apply", "-f", "k8s/base/namespace.yaml")
     kubectl("apply", "--server-side", "-f", "-", data=json.dumps(template))
     rendered = subprocess.check_output(["kubectl", "kustomize", "k8s/base"], text=True)
-    for service in ("profile", "gateway", "ui"):
+    for service in ("profile", "gateway", "ui", "orchestrator", "verdict", "agentops"):
         rendered = rendered.replace(f"idea-{service}:p1-dev", f"idea-{service}:{args.tag}")
     # Immutable Job names are versioned by tag, preserving previous migration evidence.
     rendered = rendered.replace("name: profile-migrate", "name: profile-migrate-" + args.tag)
     kubectl("apply", "-f", "-", data=rendered)
-    print("Applied Member 1 subset; readiness/results must be verified separately. Orchestrator intentionally absent.")
+    print("Applied Phase 1 services; actual rollout/readiness, persistence, policies and workflow must be verified separately.")
 
 
 if __name__ == "__main__":

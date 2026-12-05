@@ -1,0 +1,2 @@
+version: 1
+mapping: {demand_agent: [demand_pain], competition_agent: [competition, differentiation], feasibility_agent: [feasibility, learning], risk_agent: [risk]}

@@ -1,0 +1,17 @@
+idea-p1-m1-ui-1 0.00% 7.504MiB / 128MiB
+
+idea-p1-m1-gateway-1 0.38% 41.23MiB / 256MiB
+
+idea-p1-m1-orchestrator-1 60.59% 42.82MiB / 256MiB
+
+idea-p1-m1-profile-1 0.37% 64.55MiB / 384MiB
+
+idea-p1-m1-verdict-1 16.42% 37.59MiB / 256MiB
+
+idea-p1-m1-agentops-1 0.39% 34.21MiB / 256MiB
+
+idea-p1-m1-redis-1 1.80% 16.98MiB / 128MiB
+
+idea-p1-m1-postgres-1 1.68% 106.2MiB / 512MiB
+
+idea-p1-control-plane 193.55% 2.193GiB / 7.595GiB

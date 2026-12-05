@@ -140,7 +140,7 @@
           "if": "${{ always() }}",
           "with": {
             "name": "python-test-results",
-            "path": ".runtime/ci/python-tests.xml",
+            "path": ".runtime/ci/python-tests.xml\n.runtime/ci/native/",
             "include-hidden-files": true
           }
         }

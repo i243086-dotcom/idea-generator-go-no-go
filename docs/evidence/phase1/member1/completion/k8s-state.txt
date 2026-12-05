@@ -1,0 +1,77 @@
+NAME                                READY   STATUS      RESTARTS   AGE
+
+pod/agentops-696f954484-v66kx       1/1     Running     0          77s
+
+pod/gateway-746989966d-pjcm9        1/1     Running     0          2m56s
+
+pod/orchestrator-786f96479b-ztswz   1/1     Running     0          77s
+
+pod/postgres-0                      1/1     Running     0          4h16m
+
+pod/profile-7778468475-wgnjr        1/1     Running     0          77s
+
+pod/profile-migrate-68b6075-8vkpr   0/1     Completed   0          4h1m
+
+pod/profile-migrate-6f9fe41-mr7gw   0/1     Completed   0          4h5m
+
+pod/profile-migrate-783ee38-fwrr2   0/1     Completed   0          2m55s
+
+pod/profile-migrate-p1-dev-dqdp7    0/1     Error       0          4h16m
+
+pod/profile-migrate-p1-dev-hk6c9    0/1     Error       0          4h14m
+
+pod/profile-migrate-p1-dev-zstxq    0/1     Error       0          4h14m
+
+pod/redis-58b75cfc57-kgtbs          1/1     Running     0          4h16m
+
+pod/ui-76cff66cf6-jn24w             1/1     Running     0          2m55s
+
+pod/verdict-769d566dc4-n84k7        1/1     Running     0          2m55s
+
+
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+
+persistentvolumeclaim/agentops-data       Bound    pvc-25162801-0d12-4f1e-834f-3560bf4b637b   1Gi        RWO            standard       <unset>                 2m56s
+
+persistentvolumeclaim/data-postgres-0     Bound    pvc-29750490-dae1-4bcd-a7a3-c09383a67104   2Gi        RWO            standard       <unset>                 4h16m
+
+persistentvolumeclaim/orchestrator-data   Bound    pvc-b9d3a27d-712d-4c2e-ac75-11adfdf831fc   1Gi        RWO            standard       <unset>                 2m56s
+
+
+
+NAME                                                                 POD-SELECTOR       AGE
+
+networkpolicy.networking.k8s.io/allow-dns                            <none>             4h16m
+
+networkpolicy.networking.k8s.io/default-deny                         <none>             4h16m
+
+networkpolicy.networking.k8s.io/egress-gateway                       app=gateway        4h16m
+
+networkpolicy.networking.k8s.io/egress-migrate                       app=migrate        4h16m
+
+networkpolicy.networking.k8s.io/egress-orchestrator                  app=orchestrator   4h16m
+
+networkpolicy.networking.k8s.io/egress-profile                       app=profile        4h16m
+
+networkpolicy.networking.k8s.io/egress-ui                            app=ui             4h16m
+
+networkpolicy.networking.k8s.io/ingress-agentops-from-orchestrator   app=agentops       4h16m
+
+networkpolicy.networking.k8s.io/ingress-gateway-from-ui              app=gateway        4h16m
+
+networkpolicy.networking.k8s.io/ingress-orchestrator-from-gateway    app=orchestrator   4h16m
+
+networkpolicy.networking.k8s.io/ingress-postgres-from-migrate        app=postgres       4h16m
+
+networkpolicy.networking.k8s.io/ingress-postgres-from-profile        app=postgres       4h16m
+
+networkpolicy.networking.k8s.io/ingress-profile-from-gateway         app=profile        4h16m
+
+networkpolicy.networking.k8s.io/ingress-profile-from-orchestrator    app=profile        4h16m
+
+networkpolicy.networking.k8s.io/ingress-redis-from-profile           app=redis          4h16m
+
+networkpolicy.networking.k8s.io/ingress-ui                           app=ui             4h16m
+
+networkpolicy.networking.k8s.io/ingress-verdict-from-orchestrator    app=verdict        4h16m

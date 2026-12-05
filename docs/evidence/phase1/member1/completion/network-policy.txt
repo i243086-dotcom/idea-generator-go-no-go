@@ -1,0 +1,29 @@
+PASS: gateway -> profile allowed; native exit=0
+
+{"status":"alive"}
+
+PASS: UI -> profile direct denied; native exit=1
+
+wget: download timed out
+
+command terminated with exit code 1
+
+PASS: non-M5 profile external TCP denied; native exit=1
+
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+  File "/usr/local/lib/python3.12/socket.py", line 865, in create_connection
+
+    raise exceptions[0]
+
+  File "/usr/local/lib/python3.12/socket.py", line 850, in create_connection
+
+    sock.connect(sa)
+
+TimeoutError: timed out
+
+command terminated with exit code 1
+
+M5 positive-egress comparison NOT RUN: M5 is a later module. This is subset policy evidence only.

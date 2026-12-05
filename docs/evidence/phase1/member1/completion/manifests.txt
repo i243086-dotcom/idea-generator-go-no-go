@@ -1,0 +1,1 @@
+PASS: 39 rendered resources; probes, resource budgets, secret template and default-deny/explicit-only egress

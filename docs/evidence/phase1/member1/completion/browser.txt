@@ -1,0 +1,1 @@
+PASS: actual browser registration/login, profile v1/v2, validation, persisted M11 abstention verdict, six missing-evidence dimensions, live progress, mobile layout and logout.

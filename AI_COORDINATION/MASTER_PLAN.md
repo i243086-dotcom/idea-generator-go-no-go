@@ -1,6 +1,6 @@
 # Master plan
 
-Deadline: 6 December 2026, Asia/Karachi; submission cutoff time must be confirmed with GCR. This is an accelerated dependency-aware proposal, not a claim that the scope is feasible or completed. Phase 0 accepted at b08e944; P1-M1 and P1-M2 are authorized by separate coordinator prompts. Full integration continuation and Phase 2 are not authorized. Stop after each assigned milestone.
+Deadline: 6 December 2026, Asia/Karachi; submission cutoff time must be confirmed with GCR. This is an accelerated dependency-aware proposal, not a claim that the scope is feasible or completed. Phase 0 accepted at b08e944; P1-M1 and P1-M2 are authorized by separate coordinator prompts. Full Phase1 integration was subsequently authorized for centralized takeover; Phase2 remains unauthorized. Stop after each assigned milestone.
 
 | Window | Milestone | Dependencies | Member 1 scope | Member 2 scope | Exit evidence |
 |---|---|---|---|---|---|
@@ -14,3 +14,5 @@ Deadline: 6 December 2026, Asia/Karachi; submission cutoff time must be confirme
 Parallel work is permitted only after shared contracts and ownership are approved. Do not skip fine-tuning, Jenkins or Kubernetes because the deadline is short. Escalate schedule risks to coordinator with remaining scope; never substitute placeholders for deliverables. Data permission, human labels/reviews, GPU allocation and model download time are critical-path risks.
 
 Each future task needs an owner, branch, issue, explicit prompt, acceptance criteria, tests and evidence. Member 1 owns shared integration and final report consolidation; both members check report accuracy and demonstrate the complete system. Coordinator assigns future prompts only after reviewing the consolidated handoff. Integration requires Member 2 review of this PR; no self-merge.
+
+5 December update: centralized Phase1 local implementation and actual native/Compose/Kubernetes integration passed. Human successor review/merge/coordinator acceptance pending. See handoffs/P1-COMPLETION.md. Earlier dated roadmap windows are a proposed schedule, not completed future work.

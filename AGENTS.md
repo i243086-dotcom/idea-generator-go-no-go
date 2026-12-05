@@ -1,5 +1,12 @@
 # Project agent instructions
 
+Coordinator override for centralized Phase 1 completion: Member 2 handed over and stopped at
+c458b1050b3fa3515cbd72671c2a5529145afda1. Member 1 may correct all Phase 1 services/rubrics/shared
+files and perform the full Phase 1 integration on feat/p1-completion. Preserve history/authorship
+and original evidence. Do not push Member 2's branch or close PR #6 without human confirmation.
+This supersedes earlier ownership/integration prerequisites below for this task only. No Phase 2,
+self-approval, unreviewed merge, security weakening or fabricated evidence. See AI_COORDINATION/tasks/P1-COMPLETION.md.
+
 Read all three local files under docs/requirements/: Project.md, Project_Guide.md, and Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md completely, then AI_COORDINATION/ARCHITECTURE.md and the approved contracts before implementation. If originals are missing, stop implementation and request their location. Originals remain local because public redistribution is not authorized.
 
 1. Work only on the coordinator's explicitly assigned task and milestone; stop after every assigned milestone and await the next prompt.

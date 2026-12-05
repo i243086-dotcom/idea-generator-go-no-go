@@ -95,3 +95,31 @@ Do not weaken review rules or use an administrator bypass to merge this task.
 The task issue/PR and actual results are recorded in the CI correction handoff. Member 2 personally
 reviews this CI PR; after human merge, Member 2 synchronizes main into PR #6 and obtains new checks.
 Green CI remains necessary, not sufficient, for independent acceptance review.
+
+## Verified protection configuration — 4 December 2026
+
+The administrator subsequently authorized configuration after Member 2 approved final PR #8
+head d088cfd and the human owner merged it as a2fbb63. The eight exact checks listed above are
+now mandatory with strict up-to-date enforcement, bound to GitHub Actions app15368. One approving
+review, stale dismissal, administrator enforcement and conversation resolution remain enabled;
+force pushes and branch deletion remain disabled. Every unrelated protection field was compared
+and preserved. Earlier no-required-checks statements above describe the prior audit snapshot.
+
+Initial enablement required the full protection PUT after the targeted PATCH returned404 because
+checks were not enabled. The PUT and independent protection/status/rules GETs returned200. No
+individual Docker requirements existed to remove. The merged aggregate workflow and all16 local
+Bash outcome combinations were verified. Actual API evidence and screenshot instructions:
+[protection evidence](evidence/phase1/member1/branch-protection/README.md); detailed
+[handoff](../AI_COORDINATION/handoffs/P1-BRANCH-PROTECTION.md). No bypass or PR merge was performed
+by the agent. The protection documentation/evidence was preserved and is included in the centralized Phase1 successor.
+
+## Centralized Phase1 successor
+
+The successor introduces all six runtime services; inventory automatically includes their image
+build/startup jobs. Root pytest now discovers184 passing backend cases including the native TCP
+five-service test against real disposable PostgreSQL/Redis. Native logs/results are retained in
+the Python-test artifact. Tests/review is a separately labeled/provenance-checked56-case adapter;
+the original private file remains unchanged and its harness failures are disclosed. No assertions
+were silently weakened. Local discovery/lint/types/image inventories and deployment results are
+in completion evidence. Final latest online checks are recorded in P1-COMPLETION handoff.
+The same eight mandatory check names remain unchanged; no protection/review relaxation needed.

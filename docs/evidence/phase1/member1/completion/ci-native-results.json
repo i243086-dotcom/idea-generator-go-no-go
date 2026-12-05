@@ -1,0 +1,18 @@
+{
+  "five_service_readiness": "PASS",
+  "registration_login_profile_versions": "PASS",
+  "actual_m2_m3_m11_m13_workflow": {
+    "state": "completed",
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "score": null,
+    "profile_version": 2,
+    "trace_count": 1,
+    "decision_latency_ms": 37.014,
+    "sse_event_count": 4
+  },
+  "authentication_and_cross_user_ownership": "PASS",
+  "actual_dependency_outage_is_failed_not_insufficient_evidence": "PASS",
+  "restart_trace_persistence_sse_replay_queued_recovery_and_abandoned_failure": "PASS",
+  "transport": "Actual Uvicorn TCP HTTP, real PostgreSQL/Redis, durable module files; no production doubles",
+  "result": "PASS"
+}

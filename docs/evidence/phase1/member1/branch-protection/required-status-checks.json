@@ -1,0 +1,49 @@
+{
+  "url": "https://api.github.com/repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection/required_status_checks",
+  "strict": true,
+  "contexts": [
+    "foundation-check",
+    "python-lint",
+    "python-types",
+    "schema-check",
+    "python-tests",
+    "ui-check",
+    "manifest-check",
+    "docker-verify"
+  ],
+  "contexts_url": "https://api.github.com/repos/i243086-dotcom/idea-generator-go-no-go/branches/main/protection/required_status_checks/contexts",
+  "checks": [
+    {
+      "context": "foundation-check",
+      "app_id": 15368
+    },
+    {
+      "context": "python-lint",
+      "app_id": 15368
+    },
+    {
+      "context": "python-types",
+      "app_id": 15368
+    },
+    {
+      "context": "schema-check",
+      "app_id": 15368
+    },
+    {
+      "context": "python-tests",
+      "app_id": 15368
+    },
+    {
+      "context": "ui-check",
+      "app_id": 15368
+    },
+    {
+      "context": "manifest-check",
+      "app_id": 15368
+    },
+    {
+      "context": "docker-verify",
+      "app_id": 15368
+    }
+  ]
+}

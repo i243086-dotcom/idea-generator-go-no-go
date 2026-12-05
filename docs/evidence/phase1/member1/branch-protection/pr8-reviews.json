@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6194099482,
+    "node_id": "PRR_kwDOWFr65c8AAAABcTJ1Gg",
+    "user": {
+      "login": "m-shaheer-shoaib",
+      "id": 236697808,
+      "node_id": "U_kgDODhu40A",
+      "avatar_url": "https://avatars.githubusercontent.com/u/236697808?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/m-shaheer-shoaib",
+      "html_url": "https://github.com/m-shaheer-shoaib",
+      "followers_url": "https://api.github.com/users/m-shaheer-shoaib/followers",
+      "following_url": "https://api.github.com/users/m-shaheer-shoaib/following{/other_user}",
+      "gists_url": "https://api.github.com/users/m-shaheer-shoaib/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/m-shaheer-shoaib/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/m-shaheer-shoaib/subscriptions",
+      "organizations_url": "https://api.github.com/users/m-shaheer-shoaib/orgs",
+      "repos_url": "https://api.github.com/users/m-shaheer-shoaib/repos",
+      "events_url": "https://api.github.com/users/m-shaheer-shoaib/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/m-shaheer-shoaib/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "APPROVED",
+    "html_url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/8#pullrequestreview-6194099482",
+    "pull_request_url": "https://api.github.com/repos/i243086-dotcom/idea-generator-go-no-go/pulls/8",
+    "author_association": "COLLABORATOR",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/8#pullrequestreview-6194099482"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/i243086-dotcom/idea-generator-go-no-go/pulls/8"
+      }
+    },
+    "submitted_at": "2026-12-04T18:01:55Z",
+    "commit_id": "d088cfd64aa63495e0b3a4025414927188f4cc39"
+  }
+]

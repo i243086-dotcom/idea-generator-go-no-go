@@ -1,0 +1,237 @@
+PASS: nonempty AGENTS.md
+
+PASS: nonempty README.md
+
+PASS: nonempty .gitignore
+
+PASS: nonempty .env.example
+
+PASS: nonempty .dockerignore
+
+PASS: nonempty AI_COORDINATION/MASTER_PLAN.md
+
+PASS: nonempty AI_COORDINATION/ARCHITECTURE.md
+
+PASS: nonempty AI_COORDINATION/TASK_TRACKER.md
+
+PASS: nonempty AI_COORDINATION/REQUIREMENTS_TRACKER.md
+
+PASS: nonempty AI_COORDINATION/CHATGPT_HANDOFF.md
+
+PASS: nonempty schemas/CONTRACTS.md
+
+PASS: nonempty docs/report/REPORT_DRAFT.md
+
+PASS: nonempty docs/SCREENSHOT_TRACKER.md
+
+PASS: nonempty docs/AI_USAGE_LOG.md
+
+PASS: nonempty docs/CONTRIBUTIONS.md
+
+PASS: nonempty docs/ENVIRONMENT_AUDIT.md
+
+PASS: nonempty .github/workflows/foundation.yml
+
+PASS: nonempty scripts/audit_environment.ps1
+
+PASS: documented services
+
+PASS: documented jobs
+
+PASS: documented schemas
+
+PASS: documented rubrics
+
+PASS: documented config
+
+PASS: documented eval
+
+PASS: documented k8s
+
+PASS: documented scripts
+
+PASS: documented tests
+
+PASS: documented docs
+
+PASS: documented docs/decisions
+
+PASS: documented docs/evidence
+
+PASS: documented docs/evidence/phase0
+
+PASS: documented docs/evidence/phase0/member1
+
+PASS: M1 owned by Member 1
+
+PASS: M1 boundary documented
+
+PASS: M1 requirement tracked
+
+PASS: M2 owned by Member 1
+
+PASS: M2 boundary documented
+
+PASS: M2 requirement tracked
+
+PASS: M3 owned by Member 2
+
+PASS: M3 boundary documented
+
+PASS: M3 requirement tracked
+
+PASS: M4 owned by Member 1
+
+PASS: M4 boundary documented
+
+PASS: M4 requirement tracked
+
+PASS: M5 owned by Member 1
+
+PASS: M5 boundary documented
+
+PASS: M5 requirement tracked
+
+PASS: M6 owned by Member 1
+
+PASS: M6 boundary documented
+
+PASS: M6 requirement tracked
+
+PASS: M6i owned by Member 1
+
+PASS: M6i boundary documented
+
+PASS: M6i requirement tracked
+
+PASS: M7 owned by Member 1
+
+PASS: M7 boundary documented
+
+PASS: M7 requirement tracked
+
+PASS: M8 owned by Member 2
+
+PASS: M8 boundary documented
+
+PASS: M8 requirement tracked
+
+PASS: M9 owned by Member 2
+
+PASS: M9 boundary documented
+
+PASS: M9 requirement tracked
+
+PASS: M10 owned by Member 2
+
+PASS: M10 boundary documented
+
+PASS: M10 requirement tracked
+
+PASS: M10t owned by Member 2
+
+PASS: M10t boundary documented
+
+PASS: M10t requirement tracked
+
+PASS: M11 owned by Member 2
+
+PASS: M11 boundary documented
+
+PASS: M11 requirement tracked
+
+PASS: M12 owned by Member 2
+
+PASS: M12 boundary documented
+
+PASS: M12 requirement tracked
+
+PASS: M13 owned by Member 2
+
+PASS: M13 boundary documented
+
+PASS: M13 requirement tracked
+
+PASS: M14 owned by Member 1
+
+PASS: M14 boundary documented
+
+PASS: M14 requirement tracked
+
+PASS: complete individually keyed requirement inventory
+
+PASS: requirements use allowed traceability statuses
+
+PASS: 22 separately tracked required screenshot frames
+
+PASS: screenshots have owners, honest status, filenames, instructions and captions
+
+PASS: captured screenshot exists: SS-04
+
+PASS: captured screenshot exists: SS-05
+
+PASS: captured screenshot exists: SS-12
+
+PASS: exact eight source report sections
+
+PASS: report PDF page limit recorded
+
+PASS: official table template in docs/AI_USAGE_LOG.md
+
+PASS: official table template in docs/CONTRIBUTIONS.md
+
+PASS: three genuine decisions use complete template
+
+PASS: Guide API capabilities all specified for review
+
+PASS: six minimum Guide records specified
+
+PASS: separate member handoff sections: Task Information
+
+PASS: separate member handoff sections: Implementation
+
+PASS: separate member handoff sections: GitHub
+
+PASS: separate member handoff sections: Tests and Verification
+
+PASS: separate member handoff sections: Integration Information
+
+PASS: separate member handoff sections: Issues and Remaining Work
+
+PASS: separate member handoff sections: Suggested Next Task
+
+PASS: workflow parses as JSON-compatible YAML with real stable PR check and read-only permissions
+
+PASS: environment example has empty secret/integration values
+
+PASS: no large artifacts: []
+
+PASS: no disallowed tracked/candidate files: []
+
+PASS: no recognizable credential patterns (heuristic, not exhaustive): []
+
+PASS: original excluded: Project.md
+
+PASS: original locally accessible: Project.md
+
+PASS: original excluded: Project_Guide.md
+
+PASS: original locally accessible: Project_Guide.md
+
+PASS: original excluded: Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md
+
+PASS: original locally accessible: Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md
+
+PASS: original excluded: PHASE1_COORDINATOR_DECISIONS.md
+
+PASS: original locally accessible: PHASE1_COORDINATOR_DECISIONS.md
+
+PASS: git diff --check
+
+PASS: git diff --cached --check
+
+Foundation result: 0 failure(s). Application verification is recorded separately by milestone.
+
+warning: in the working copy of 'services/agentops/app.py', LF will be replaced by CRLF the next time Git touches it
+
+warning: in the working copy of 'services/orchestrator/app.py', LF will be replaced by CRLF the next time Git touches it

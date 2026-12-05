@@ -1,0 +1,68 @@
+[
+  {
+    "service": "agentops",
+    "image": "idea-agentops:783ee38",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "10001",
+    "ready_status": 200,
+    "result": "passed startup; readiness dependency integration not asserted"
+  },
+  {
+    "service": "gateway",
+    "image": "idea-gateway:783ee38",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "10001",
+    "ready_status": 503,
+    "result": "passed startup; readiness dependency integration not asserted"
+  },
+  {
+    "service": "orchestrator",
+    "image": "idea-orchestrator:783ee38",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "10001",
+    "ready_status": 503,
+    "result": "passed startup; readiness dependency integration not asserted"
+  },
+  {
+    "service": "profile",
+    "image": "idea-profile:783ee38",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "10001",
+    "ready_status": 503,
+    "result": "passed startup; readiness dependency integration not asserted"
+  },
+  {
+    "service": "ui",
+    "image": "idea-ui:783ee38",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "101",
+    "ready_status": 200,
+    "result": "passed startup; readiness dependency integration not asserted"
+  },
+  {
+    "service": "verdict",
+    "image": "idea-verdict:783ee38",
+    "scope": "isolated startup",
+    "readiness_scope": "dependencies deliberately unavailable",
+    "probe_transport": "real HTTP on container loopback",
+    "health_status": 200,
+    "uid": "10001",
+    "ready_status": 200,
+    "result": "passed startup; readiness dependency integration not asserted"
+  }
+]

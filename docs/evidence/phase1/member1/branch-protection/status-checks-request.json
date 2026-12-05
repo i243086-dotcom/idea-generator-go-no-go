@@ -1,0 +1,37 @@
+{
+  "strict": true,
+  "checks": [
+    {
+      "context": "foundation-check",
+      "app_id": 15368
+    },
+    {
+      "context": "python-lint",
+      "app_id": 15368
+    },
+    {
+      "context": "python-types",
+      "app_id": 15368
+    },
+    {
+      "context": "schema-check",
+      "app_id": 15368
+    },
+    {
+      "context": "python-tests",
+      "app_id": 15368
+    },
+    {
+      "context": "ui-check",
+      "app_id": 15368
+    },
+    {
+      "context": "manifest-check",
+      "app_id": 15368
+    },
+    {
+      "context": "docker-verify",
+      "app_id": 15368
+    }
+  ]
+}

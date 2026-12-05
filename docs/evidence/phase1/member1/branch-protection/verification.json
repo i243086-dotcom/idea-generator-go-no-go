@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "repository": "i243086-dotcom/idea-generator-go-no-go",
+  "branch": "main",
+  "required_check_count": 8,
+  "required_checks": [
+    "foundation-check",
+    "python-lint",
+    "python-types",
+    "schema-check",
+    "python-tests",
+    "ui-check",
+    "manifest-check",
+    "docker-verify"
+  ],
+  "strict_up_to_date": true,
+  "github_actions_app_id": 15368,
+  "all_other_protection_fields_identical": true,
+  "effective_rulesets_unchanged": true,
+  "required_approving_review_count": 1,
+  "dismiss_stale_reviews": true,
+  "enforce_admins": true,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "required_conversation_resolution": true,
+  "push_actor_restrictions": null,
+  "direct_push_controls": "PR review required including administrators; no live push attempted",
+  "mutation": "initial enablement via PUT after subresource PATCH404 left rule unchanged",
+  "verification": "independent full GET, dedicated status-check GET and effective-rules GET: HTTP200",
+  "verified_at_utc": "2026-12-04T18:12:40.957073+00:00"
+}

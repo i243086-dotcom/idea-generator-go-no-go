@@ -1,0 +1,77 @@
+namespace/idea-validator unchanged (server dry run)
+
+configmap/app-config unchanged (server dry run)
+
+configmap/engine-config-v1 unchanged (server dry run)
+
+service/agentops unchanged (server dry run)
+
+service/gateway unchanged (server dry run)
+
+service/orchestrator unchanged (server dry run)
+
+service/postgres unchanged (server dry run)
+
+service/profile unchanged (server dry run)
+
+service/redis unchanged (server dry run)
+
+service/ui unchanged (server dry run)
+
+service/verdict unchanged (server dry run)
+
+persistentvolumeclaim/agentops-data unchanged (server dry run)
+
+persistentvolumeclaim/orchestrator-data unchanged (server dry run)
+
+deployment.apps/agentops configured (server dry run)
+
+deployment.apps/gateway configured (server dry run)
+
+deployment.apps/orchestrator configured (server dry run)
+
+deployment.apps/profile configured (server dry run)
+
+deployment.apps/redis unchanged (server dry run)
+
+deployment.apps/ui configured (server dry run)
+
+deployment.apps/verdict configured (server dry run)
+
+statefulset.apps/postgres configured (server dry run)
+
+job.batch/profile-migrate created (server dry run)
+
+networkpolicy.networking.k8s.io/allow-dns unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/default-deny unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/egress-gateway unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/egress-migrate unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/egress-orchestrator unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/egress-profile unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/egress-ui unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-agentops-from-orchestrator unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-gateway-from-ui unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-orchestrator-from-gateway unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-postgres-from-migrate unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-postgres-from-profile unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-profile-from-gateway unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-profile-from-orchestrator unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-redis-from-profile unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-ui unchanged (server dry run)
+
+networkpolicy.networking.k8s.io/ingress-verdict-from-orchestrator unchanged (server dry run)
