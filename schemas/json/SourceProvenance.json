@@ -1,0 +1,101 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "attribution": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Attribution",
+      "type": "string"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "license_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "License Id"
+    },
+    "product_url": {
+      "anyOf": [
+        {
+          "maxLength": 10000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Product Url"
+    },
+    "publication_kind": {
+      "enum": [
+        "submission",
+        "repository_created",
+        "product_post"
+      ],
+      "title": "Publication Kind",
+      "type": "string"
+    },
+    "redistribution": {
+      "default": "local_only",
+      "enum": [
+        "local_only",
+        "licensed"
+      ],
+      "title": "Redistribution",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "hackernews",
+        "github",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "source_group_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Source Group Id",
+      "type": "string"
+    },
+    "source_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_url": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Source Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "source_id",
+    "source_url",
+    "publication_kind",
+    "source_group_id",
+    "fetched_at",
+    "attribution"
+  ],
+  "title": "SourceProvenance",
+  "type": "object"
+}

@@ -1,0 +1,325 @@
+{
+  "$defs": {
+    "CorpusStats": {
+      "additionalProperties": false,
+      "properties": {
+        "chunks": {
+          "minimum": 0,
+          "title": "Chunks",
+          "type": "integer"
+        },
+        "corpus_version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Corpus Version",
+          "type": "string"
+        },
+        "latest_fetched_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Latest Fetched At"
+        },
+        "missing_publication_dates": {
+          "minimum": 0,
+          "title": "Missing Publication Dates",
+          "type": "integer"
+        },
+        "niche_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Niche Counts",
+          "type": "object"
+        },
+        "source_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "hackernews",
+              "github",
+              "producthunt"
+            ]
+          },
+          "title": "Source Counts",
+          "type": "object"
+        },
+        "stale_cards": {
+          "minimum": 0,
+          "title": "Stale Cards",
+          "type": "integer"
+        },
+        "unique_cards": {
+          "minimum": 0,
+          "title": "Unique Cards",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "corpus_version",
+        "unique_cards",
+        "chunks",
+        "source_counts",
+        "missing_publication_dates",
+        "stale_cards",
+        "latest_fetched_at",
+        "niche_counts"
+      ],
+      "title": "CorpusStats",
+      "type": "object"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Card Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "platform": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Platform",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "source_group_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Source Group Id",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 2048,
+          "minLength": 8,
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "card_id",
+        "quote",
+        "source",
+        "url",
+        "retrieved_at",
+        "source_group_id",
+        "platform"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "RankedEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/EvidenceItem"
+        },
+        "fusion_score": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fusion Score"
+        },
+        "lexical_score": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lexical Score"
+        },
+        "niche_tags": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Niche Tags",
+          "type": "array"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published At"
+        },
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "rerank_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rerank Score"
+        },
+        "semantic_score": {
+          "anyOf": [
+            {
+              "ge": -1.000001,
+              "le": 1.000001,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Score"
+        }
+      },
+      "required": [
+        "rank",
+        "evidence",
+        "published_at",
+        "niche_tags"
+      ],
+      "title": "RankedEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cache_hit": {
+      "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "corpus": {
+      "$ref": "#/$defs/CorpusStats"
+    },
+    "embedding_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Embedding Version",
+      "type": "string"
+    },
+    "insufficient_reason": {
+      "anyOf": [
+        {
+          "maxLength": 10000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Insufficient Reason"
+    },
+    "latency_ms": {
+      "ge": 0,
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "mode": {
+      "enum": [
+        "lexical",
+        "semantic",
+        "hybrid",
+        "hybrid_rerank"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "query": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "reranker_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Reranker Version",
+      "type": "string"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/RankedEvidence"
+      },
+      "maxItems": 20,
+      "title": "Results",
+      "type": "array"
+    },
+    "retrieval_version": {
+      "default": "hybrid-rrf-v1",
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Retrieval Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "mode",
+    "results",
+    "corpus",
+    "cache_hit",
+    "latency_ms",
+    "embedding_version",
+    "reranker_version"
+  ],
+  "title": "SearchResponse",
+  "type": "object"
+}

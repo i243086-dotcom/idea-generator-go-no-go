@@ -1,0 +1,55 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "operation": {
+      "enum": [
+        "hn_list",
+        "hn_item",
+        "github_search",
+        "producthunt_posts"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "maxProperties": 8,
+      "title": "Parameters",
+      "type": "object"
+    },
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "hackernews",
+        "github",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "step_id": {
+      "minimum": 10,
+      "title": "Step Id",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "source",
+    "operation",
+    "run_id",
+    "step_id"
+  ],
+  "title": "FetchRequest",
+  "type": "object"
+}

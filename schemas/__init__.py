@@ -1,4 +1,25 @@
 """Canonical cross-service exports; see CONTRACTS.md."""
+from .data import (
+    CollectedCard,
+    CorpusStats,
+    FetchRequest,
+    FetchResponse,
+    GapRecord,
+    IngestionRun,
+    IngestRequest,
+    MonthlyCount,
+    NicheResult,
+    RankedEvidence,
+    RetrievalFilters,
+    RetrievalMode,
+    ScoutRequest,
+    ScoutResult,
+    SearchRequest,
+    SearchResponse,
+    Source,
+    SourceProvenance,
+    TrendResponse,
+)
 from .models import (
     DIMENSIONS,
     GATES,
@@ -44,3 +65,7 @@ from .models import (
 )
 
 __all__ = ['DIMENSIONS', 'GATES', 'Compute', 'Contract', 'Credentials', 'Dimension', 'DimensionAbstention', 'DimensionResult', 'DimensionScore', 'EngineConfig', 'ErrorDetail', 'ErrorResponse', 'EvidenceItem', 'GateFacts', 'GateName', 'GateStatus', 'Goal', 'IdeaCard', 'InternalValidateInput', 'LoginResponse', 'ProfileUpdate', 'RecoveryRunPage', 'RunCreateRequest', 'RunEvent', 'RunPatch', 'RunRecord', 'RunStart', 'RunState', 'Sensitivity', 'SensitivityScenario', 'StudentProfile', 'Thresholds', 'TraceRecord', 'UserResponse', 'ValidateInput', 'Verdict', 'VerdictRequest', 'VerdictResult', 'VerdictVersions', 'VerifyRequest', 'WhatIfSuggestion']
+__all__ += ['CollectedCard', 'CorpusStats', 'FetchRequest', 'FetchResponse', 'GapRecord',
+            'IngestionRun', 'IngestRequest', 'MonthlyCount', 'NicheResult', 'RankedEvidence',
+            'RetrievalFilters', 'RetrievalMode', 'ScoutRequest', 'ScoutResult', 'SearchRequest',
+            'SearchResponse', 'Source', 'SourceProvenance', 'TrendResponse']
