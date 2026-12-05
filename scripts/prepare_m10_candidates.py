@@ -116,6 +116,26 @@ def draft(inventory: Path, output: Path, *, count: int = 70) -> dict[str, object
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     unlabeled_path = output.with_name("m10-unlabeled-v1.json")
     unlabeled_path.write_text(unlabeled.model_dump_json(indent=2), encoding="utf-8")
+    worksheet = output.with_name("m10-idea-review.md")
+    lines = [
+        "# M10 candidate proposal and source review",
+        "",
+        "AI-assisted drafts; no human approval or source-rights attestation is recorded.",
+        "The representative profile is coordinator-supplied, not a personal biography.",
+        "Check each proposal's meaning, feasibility, source license scope, attribution and quote.",
+        "",
+    ]
+    for idea in ideas:
+        lines.extend((f"## {idea['idea_id']}", "", str(idea["idea_text"]), ""))
+        for evidence_id in idea["evidence_ids"]:
+            item = selected_evidence[evidence_id]
+            card = selected_cards[str(item["card_id"])]
+            lines.append(
+                f"- Evidence `{evidence_id}`: [{card['name']}]({card['url']}); "
+                "collected license metadata: MIT (scope unverified)."
+            )
+        lines.extend(("- Proposal review: PENDING", "- Source-rights review: PENDING", ""))
+    worksheet.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return {
         "corpus_version": source["corpus_version"],
         "idea_candidates": len(ideas),
@@ -128,6 +148,7 @@ def draft(inventory: Path, output: Path, *, count: int = 70) -> dict[str, object
         "label_origin": "unlabeled",
         "corpus_output": str(output),
         "dataset_output": str(unlabeled_path),
+        "review_worksheet": str(worksheet),
     }
 
 

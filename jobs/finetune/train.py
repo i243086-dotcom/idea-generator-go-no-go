@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import importlib.metadata
 import json
 import platform
 import subprocess
@@ -188,12 +189,29 @@ def run(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("dataset", type=Path, nargs="?")
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--check", action="store_true", help="verify offline image packaging without a GPU")
     parser.add_argument("--resume")
     parser.add_argument("--max-length", type=int, default=2048)
     parser.add_argument("--epochs", type=float, default=2)
     args = parser.parse_args()
+    if args.check:
+        if args.dataset is not None or args.output is not None:
+            parser.error("--check does not accept a dataset or output")
+        for package in ("torch", "transformers", "peft", "accelerate", "datasets", "bitsandbytes"):
+            importlib.metadata.version(package)
+        for module in ("torch", "transformers", "peft", "accelerate", "datasets"):
+            importlib.import_module(module)
+        from jobs.finetune.pipeline import Corpus
+        from services.scorer.contracts import ScoreRequest
+
+        if not Corpus.model_json_schema() or not ScoreRequest.model_json_schema():
+            raise RuntimeError("canonical scorer schema packaging failed")
+        print("PASS: offline training dependency imports and canonical schemas; GPU/training not asserted")
+        return
+    if args.dataset is None or args.output is None:
+        parser.error("dataset and output are required unless --check is used")
     if not 128 <= args.max_length <= 8192 or not 0 < args.epochs <= 5:
         parser.error("bounded sequence length 128..8192 and epochs >0..5 required")
     run(
