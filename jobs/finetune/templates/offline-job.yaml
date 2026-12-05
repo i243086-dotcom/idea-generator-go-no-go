@@ -1,0 +1,28 @@
+# Module-owned template, not central deployment. Replace image digest/PVC; offline GPU infrastructure only.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: m10t-offline-training
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 10800
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
+      containers:
+        - name: finetune
+          image: REPLACE_WITH_REVIEWED_M10T_IMAGE_DIGEST
+          args: [/data/approved.json, /output/run]
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          resources:
+            requests: {cpu: '2', memory: 8Gi}
+            limits: {cpu: '4', memory: 16Gi, nvidia.com/gpu: '1'}
+          volumeMounts:
+            - {name: data, mountPath: /data, readOnly: true}
+            - {name: output, mountPath: /output}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: REPLACE_APPROVED_DATA_PVC}
+        - name: output
+          persistentVolumeClaim: {claimName: REPLACE_MODEL_OUTPUT_PVC}

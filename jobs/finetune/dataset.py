@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Literal, Self
 
-from pydantic import AwareDatetime, Field, model_validator
+from pydantic import AwareDatetime, Field, JsonValue, model_validator
 
 from schemas.models import (
     DIMENSIONS,
@@ -32,7 +32,8 @@ class Example(Contract):
     evidence: list[EvidenceItem]
     draft_label: DimensionResult
     label: DimensionResult
-    label_origin: Literal["human", "hosted_draft", "synthetic_test_only"]
+    label_origin: Literal["unlabeled", "human", "hosted_draft", "synthetic_test_only"]
+    features: dict[str, JsonValue] = Field(default_factory=dict)
     human_reviewer: Text | None = None
     reviewed_at: AwareDatetime | None = None
     review_notes: Text | None = None
@@ -54,6 +55,8 @@ class Example(Contract):
             raise ValueError("human review requires actual reviewer, timestamp and notes together")
         if self.label != self.draft_label and not self.human_reviewer:
             raise ValueError("corrected label requires recorded human review")
+        if self.label_origin == "human" and not self.human_reviewer:
+            raise ValueError("human label requires actual review record")
         return self
 
 
@@ -62,6 +65,7 @@ class PortableDataset(Contract):
     corpus_version: Text
     source_permissions_confirmed: bool
     training_authorized: bool
+    label_permissions_confirmed: bool = False
     evidence_inventory: dict[str, str]  # evidence_id -> SHA256 of exact stored quote
     rubric_versions: dict[Dimension, str]
     examples: list[Example] = Field(min_length=1)
@@ -110,8 +114,15 @@ class PortableDataset(Contract):
         failures = []
         if not self.source_permissions_confirmed or not self.training_authorized:
             failures.append("permissions and explicit training authorization required")
+        if (
+            any(e.label_origin == "hosted_draft" for e in self.examples)
+            and not self.label_permissions_confirmed
+        ):
+            failures.append("hosted training-label permission must be confirmed")
         if any(e.label_origin == "synthetic_test_only" for e in self.examples):
             failures.append("synthetic fixtures cannot train or evaluate a real model")
+        if any(e.label_origin == "unlabeled" for e in self.examples):
+            failures.append("unlabeled examples cannot train or evaluate")
         if any(e.split == "verdict_tuning" for e in self.examples):
             failures.append("verdict-tuning examples must remain outside scorer dataset")
         if counts["train"] < 300 or counts["validation"] < 1 or reviewed_test < 60:
