@@ -1,0 +1,461 @@
+{
+  "draft_format_version": "retrieval-draft-v1",
+  "dataset_version": "ai-draft-v1",
+  "provenance": "ai_assisted_draft",
+  "corpus_version": null,
+  "coverage": {
+    "problem": 4,
+    "niche": 3,
+    "competitor": 3,
+    "customer_segment": 3,
+    "date_filtered": 3,
+    "source_filtered": 2,
+    "ambiguous_low_evidence": 2
+  },
+  "queries": [
+    {
+      "query_id": "rq01",
+      "query": "How are small software teams finding and reconciling duplicate customer bug reports arriving through email, chat and issue trackers?",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find tools addressing cross-channel bug deduplication and triage.",
+      "expected_characteristics": "Explicit cross-channel report intake and duplicate matching; issue trackers alone are partial.",
+      "judgment_guidance": "Exclude generic chat aggregators without bug deduplication.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq02",
+      "query": "What tools help university societies reconcile ticket payments and attendance when event registrations are scattered across forms and spreadsheets?",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find small-organization event reconciliation workflows.",
+      "expected_characteristics": "Registration, payment reconciliation and attendance supported; student-club fit is useful.",
+      "judgment_guidance": "Ticket sales without reconciliation are partial; unrelated accounting is not relevant.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq03",
+      "query": "Which developer tools detect API response changes before they break a small team's mobile or web clients?",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find contract-drift detection and compatibility testing.",
+      "expected_characteristics": "API schema/response comparison, consumer contracts or breaking-change alerts.",
+      "judgment_guidance": "Generic uptime checks or code formatting alone do not satisfy the intent.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq04",
+      "query": "How are small retailers handling stock mismatches between an online shop and products sold at a physical stall?",
+      "category": "problem",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find multichannel inventory reconciliation opportunities.",
+      "expected_characteristics": "Inventory synchronization, conflict handling or stock reconciliation for small sellers.",
+      "judgment_guidance": "Marketplace discovery and warehouse robotics alone are not relevant.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq05",
+      "query": "Find lightweight tools for scheduling and sharing access to university laboratory equipment without an enterprise facilities-management system.",
+      "category": "niche",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Explore research-lab resource booking.",
+      "expected_characteristics": "Shared instrument calendars, access rules and collision avoidance.",
+      "judgment_guidance": "Generic personal calendar apps are weak unless shared-equipment workflows are explicit.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq06",
+      "query": "What open-source or low-cost products help maintainers check accessibility regressions in web interfaces during development?",
+      "category": "niche",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Explore developer-facing accessibility testing.",
+      "expected_characteristics": "Repeatable accessibility checks integrated with development or tests.",
+      "judgment_guidance": "One-time accessibility consulting and general UI design tools are partial at best.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq07",
+      "query": "Find software for tracking cold-chain temperature records and alerting small food businesses when deliveries may be unsafe.",
+      "category": "niche",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Explore small-business cold-chain monitoring.",
+      "expected_characteristics": "Temperature logs, delivery monitoring and excursion alerts.",
+      "judgment_guidance": "General fleet tracking without temperature or food-safety context is not relevant.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq08",
+      "query": "What alternatives to Notion focus on offline-first team knowledge bases with reliable synchronization?",
+      "category": "competitor",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find competing team knowledge products with a specific unmet constraint.",
+      "expected_characteristics": "Offline editing plus synchronization in a shared knowledge base.",
+      "judgment_guidance": "Notion integrations and online-only note apps do not meet the full intent.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq09",
+      "query": "Find alternatives to Trello designed for student capstone teams that need milestone evidence and contribution tracking.",
+      "category": "competitor",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find project-management competitors suited to assessed teamwork.",
+      "expected_characteristics": "Team boards or task workflows with milestone artifacts or attribution.",
+      "judgment_guidance": "Generic boards may be marginal; personal to-do lists are not direct matches.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq10",
+      "query": "Which products compete with Calendly for appointment booking but support shared equipment or room availability as well as people?",
+      "category": "competitor",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find resource-aware scheduling alternatives.",
+      "expected_characteristics": "Appointment booking with constraints on physical resources.",
+      "judgment_guidance": "Calendar visualization alone is insufficient; do not assume named competitors are in corpus.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq11",
+      "query": "What software helps freelance tutors track prepaid lesson credits, rescheduling and progress reports for parents?",
+      "category": "customer_segment",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find tools for independent tutors rather than large schools.",
+      "expected_characteristics": "Tutor billing/credit balance, scheduling or parent communication; multiple functions strengthen relevance.",
+      "judgment_guidance": "Enterprise university LMS products without tutor support are weak matches.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq12",
+      "query": "Find tools for student developers maintaining open-source projects who need to reproduce and prioritize bug reports with limited time.",
+      "category": "customer_segment",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find maintainer-focused bug reproduction and triage products.",
+      "expected_characteristics": "Reproduction environments, actionable report capture or prioritization for small maintainers.",
+      "judgment_guidance": "General AI coding assistance without bug workflow evidence is not relevant.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq13",
+      "query": "What products help small nonprofit volunteer coordinators fill shifts and handle last-minute cancellations without paid HR software?",
+      "category": "customer_segment",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Find volunteer scheduling tools for small nonprofits.",
+      "expected_characteristics": "Volunteer availability, shift filling and cancellation coverage.",
+      "judgment_guidance": "Employee payroll products without volunteer support are not direct matches.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq14",
+      "query": "Among products published in 2025, find tools that automate pull-request review for small development teams.",
+      "category": "date_filtered",
+      "filters": {
+        "date_from": "2025-01-01",
+        "date_to": "2025-12-31",
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Test bounded publication-year filtering for code-review products.",
+      "expected_characteristics": "Both publication-date eligibility and PR review functionality are required.",
+      "judgment_guidance": "Exclude undated records and dates inferred from crawl time.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq15",
+      "query": "Find products published from January through June 2026 that help small organizations manage meeting notes and follow-up actions.",
+      "category": "date_filtered",
+      "filters": {
+        "date_from": "2026-01-01",
+        "date_to": "2026-06-30",
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Test inclusive half-year date range with a common semantic topic.",
+      "expected_characteristics": "Published in range with meeting-note capture and/or action tracking.",
+      "judgment_guidance": "Do not infer launch dates from repository updates or fetched_at.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq16",
+      "query": "What developer observability tools published since 1 July 2026 help diagnose failures in background jobs?",
+      "category": "date_filtered",
+      "filters": {
+        "date_from": "2026-07-01",
+        "date_to": "2026-12-05",
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Test recent-window filtering with a specific operational problem.",
+      "expected_characteristics": "Publication within July–5 December 2026 and background-job diagnostics.",
+      "judgment_guidance": "Exclude generic analytics without job failure evidence and future-dated records.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq17",
+      "query": "Search GitHub-sourced projects for self-hostable tools that visualize database schema changes during code review.",
+      "category": "source_filtered",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [
+          "github"
+        ],
+        "niches": []
+      },
+      "search_intent": "Test GitHub source selection with a developer infrastructure task.",
+      "expected_characteristics": "GitHub provenance plus schema migration/diff visualization or review.",
+      "judgment_guidance": "Self-hosting must be evidenced, not inferred merely from GitHub presence.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq18",
+      "query": "Search Hacker News-sourced products for local-first personal finance tools that avoid uploading transaction data to a vendor.",
+      "category": "source_filtered",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [
+          "hackernews"
+        ],
+        "niches": []
+      },
+      "search_intent": "Test Hacker News provenance and privacy-oriented retrieval.",
+      "expected_characteristics": "Hacker News provenance and explicit local data handling for personal finance.",
+      "judgment_guidance": "Discussion of privacy alone is not proof of local-first implementation.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq19",
+      "query": "Find something that makes collaboration less chaotic for a two-person student project.",
+      "category": "ambiguous_low_evidence",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Test broad intent where several tool categories can reasonably match.",
+      "expected_characteristics": "Specific collaboration pain reduction for tiny teams; record plausible interpretations.",
+      "judgment_guidance": "Do not treat all team software as highly relevant; explain interpretation and uncertainty.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    },
+    {
+      "query_id": "rq20",
+      "query": "Is there a tool that reliably predicts whether a student's software startup will succeed before it is built?",
+      "category": "ambiguous_low_evidence",
+      "filters": {
+        "date_from": null,
+        "date_to": null,
+        "sources": [],
+        "niches": []
+      },
+      "search_intent": "Test aspirational claims and potentially absent supported results.",
+      "expected_characteristics": "Tools claiming startup validation can be candidates, but reliability requires actual supporting evidence.",
+      "judgment_guidance": "Distinguish a product's marketing claim from verified predictive accuracy; zero relevant results is acceptable.",
+      "expected_card_ids": [],
+      "expected_evidence_ids": [],
+      "judgments": [],
+      "judgment_notes": "Pending genuine corpus inspection and human relevance verification.",
+      "author": "Codex (AI-assisted draft)",
+      "reviewer": null,
+      "human_review_status": "pending",
+      "verification_status": "pending_corpus_and_human_review"
+    }
+  ]
+}
