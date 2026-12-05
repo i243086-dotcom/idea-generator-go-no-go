@@ -19,4 +19,3 @@
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 - generated xml file: <REPO>\.runtime\p2\backend-final.xml -
 259 passed, 3 warnings in 297.27s (0:04:57)
-

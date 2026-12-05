@@ -5,16 +5,16 @@
 
  RUN  v3.1.3 D:/SCD_Project/idea-generator-go-no-go/services/ui
 
- ✓ src/api.test.ts (2 tests) 34ms
- ✓ src/EvidencePanel.test.tsx (2 tests) 366ms
-   ✓ actual-result evidence renderer > renders supplied citation/source and treats source markup as text  344ms
- ✓ src/App.test.tsx (6 tests) 3755ms
-   ✓ student workspace > registers, saves a versioned profile and renders the returned abstention  1929ms
-   ✓ student workspace > handles authentication expiry without leaving a usable session  777ms
-   ✓ student workspace > shows actual service errors and permits retry  758ms
+ ✓ src/api.test.ts (2 tests) 30ms
+ ✓ src/progress.test.ts (2 tests) 6ms
+ ✓ src/EvidencePanel.test.tsx (2 tests) 315ms
+ ✓ src/App.test.tsx (6 tests) 4805ms
+   ✓ student workspace > shows only initial account actions, no fabricated results  355ms
+   ✓ student workspace > registers, saves a versioned profile and renders the returned abstention  2210ms
+   ✓ student workspace > handles authentication expiry without leaving a usable session  890ms
+   ✓ student workspace > shows actual service errors and permits retry  1277ms
 
- Test Files  3 passed (3)
-      Tests  10 passed (10)
-   Start at  14:15:16
-   Duration  47.02s (transform 512ms, setup 37.89s, collect 4.10s, tests 4.16s, environment 70.81s, prepare 5.54s)
-
+ Test Files  4 passed (4)
+      Tests  12 passed (12)
+   Start at  17:15:16
+   Duration  22.02s (transform 513ms, setup 17.89s, collect 1.08s, tests 5.16s, environment 41.63s, prepare 2.55s)

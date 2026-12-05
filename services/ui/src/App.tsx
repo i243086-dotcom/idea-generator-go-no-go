@@ -8,6 +8,7 @@ import type { RunRecord } from './generated/RunRecord';
 import { VerdictCard } from './VerdictCard';
 import { EvidencePanel } from './EvidencePanel';
 import type { SearchResponse } from './generated/SearchResponse';
+import { progressMessage } from './progress';
 
 const emptyProfile: ProfileUpdate = { skills: [], interests: [], hours_per_week: 10, weeks_available: 12, team_size: 1, compute: 'laptop', goal: 'course_project', expected_version: 0 };
 const split = (text: string) => text.split(',').map((item) => item.trim()).filter(Boolean);
@@ -90,7 +91,7 @@ export default function App() {
           void api<SearchResponse>(`/runs/${encodeURIComponent(id)}/evidence`, accessToken)
             .then(setRetrieval).catch(() => setRetrievalError('Evidence could not be loaded.'));
         }
-        setEvents((previous) => [...previous.slice(-19), { name: name.replaceAll('_', ' '), detail: typeof data === 'object' ? JSON.stringify(data) : String(data) }]);
+        setEvents((previous) => [...previous.slice(-19), { name: name.replaceAll('_', ' '), detail: progressMessage(name, data) }]);
         if (['done', 'error', 'state', 'completed', 'verdict_ready'].includes(name)) void refresh(id, accessToken).catch(report);
       }, (id) => { lastEventId.current = id; });
       if (!controller.signal.aborted) await refresh(id, accessToken);

@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import os
 import re
 import sqlite3
@@ -111,12 +112,25 @@ def cooldown(source: str, seconds: float) -> None:
 
 def retry_after(value: str) -> float:
     try:
-        return max(1, float(value))
+        delay = float(value)
+        return max(1, delay) if math.isfinite(delay) else 60
     except ValueError:
         try:
             return max(1, parsedate_to_datetime(value).timestamp() - time.time())
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, OverflowError):
             return 60
+
+
+def source_delay(metadata: dict[str, str]) -> float:
+    """Honor both official retry hints; never shorten the provider's cooldown."""
+    delay = retry_after(metadata.get("retry-after", "60"))
+    try:
+        reset = float(metadata.get("x-ratelimit-reset", "0"))
+        if math.isfinite(reset):
+            delay = max(delay, reset - time.time())
+    except ValueError:
+        pass
+    return delay
 
 
 def connector(item: FetchRequest) -> tuple[str, dict[str, str], bytes | None, float]:
@@ -314,9 +328,11 @@ def fetch(item: FetchRequest) -> FetchResponse:
                 time.sleep(max(interval, 2**attempt))
                 continue
             if status in {429, 403} and (
-                "retry-after" in metadata or metadata.get("x-ratelimit-remaining") == "0"
+                status == 429
+                or "retry-after" in metadata
+                or metadata.get("x-ratelimit-remaining") == "0"
             ):
-                delay = retry_after(metadata.get("retry-after", "60"))
+                delay = source_delay(metadata)
                 cooldown(item.source, delay)
                 raise ServiceError(
                     429,
