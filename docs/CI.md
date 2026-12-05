@@ -130,10 +130,10 @@ Inventory now builds/starts10runtime images and builds the independent ingestion
 aggregates service-inventory, all applicable docker-build matrix jobs and job-build; it fails if a present
 job fails. Job startup runs offline --check as non-root; this does not claim database readiness. Canonical
 schemas and foundation checker remain active. Python scope automatically includes jobs/services/schemas/eval/
-tests. The latest fully verified prior implementation head `73d28a7` passed all21 GitHub checks;
-downloaded JUnit reports268 backend tests, zero failures/errors/skips. Two focused analyst tests were
-added afterward; six analyst cases and12 UI cases passed locally with Ruff/mypy/UI lint/types/build.
-Read latest-head checks after the final commit; prior-head success is not current-head evidence.
+tests. Tested head `7dad374` passed all21 GitHub checks (run47544969446); downloaded JUnit reports
+270 backend tests, zero failures/errors/skips. Six analyst cases and12 UI cases passed locally with
+Ruff/mypy/UI lint/types/build. A subsequent handoff-only commit needs its own check readback;
+previous-head success is never called latest-head evidence.
 UI12component tests pass. Model artifacts are preloaded only in explicit build/test setup, with pinned hashes.
 
 New retrieval-check executes actual ONNX+PostgreSQL retrieval regression on explicitly synthetic fixtures and

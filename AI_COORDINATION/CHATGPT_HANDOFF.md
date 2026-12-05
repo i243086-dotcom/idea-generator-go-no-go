@@ -19,6 +19,8 @@ identical after metadata-only changes. Member2's final ZIP is explicitly AI-only
 grades/query authorship, so no human quality baseline is claimed. M4/M5/M6/M6i/M7 actual implementations
 and Compose/Kube workflow/restart/policy tests pass. Focused Product Hunt date-provenance correction
 was deployed and checked in both runtimes. Full results, PR status and human action are in P2-M1 handoff.
+Tested head `7dad374`: GitHub Actions run47544969446 has21/21 SUCCESS and downloaded JUnit270/0/0/0.
+Draft PR16 requests Member2 review. Human benchmark/query authorship and baseline approval remain pending.
 Member2's original independent sections and task files remain preserved below. No Phase3 authorized.
 
 

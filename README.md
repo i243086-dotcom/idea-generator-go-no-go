@@ -43,8 +43,8 @@ abstentions because scoring agents belong to Phase 3; it never invents numerical
 
 ## Verification
 
-The prior implementation head `73d28a7` had all 21 GitHub checks successful and 268 backend tests
-passed; current-head status belongs in the [handoff](AI_COORDINATION/handoffs/P2-M1.md). Focused M7
+Tested head `7dad374` had all 21 GitHub checks successful and 270 backend tests
+passed; any later handoff-only commit status belongs in the [handoff](AI_COORDINATION/handoffs/P2-M1.md). Focused M7
 correction: six analyst tests, 12 UI tests, lint/types/build and real Compose/kind rollout passed.
 See [CI guide](docs/CI.md), [Phase 2 evidence](docs/evidence/phase2/member1/README.md) and the genuine
 [screenshots](docs/evidence/phase2/member1/screenshots/). The eight protected-main checks and one human

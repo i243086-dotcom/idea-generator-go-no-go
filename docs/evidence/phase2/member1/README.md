@@ -16,7 +16,7 @@ credentials, model weights and the unverified human worksheet remain ignored in 
 | `kube-resource-summary.json` | Actual 12-Ready-pod cgroup snapshot, requests/limits; not a load benchmark or a post-rollout measurement. |
 | `runtime-current.json` | Post-rollout snapshot of 12 healthy Compose containers, 12 Ready kind project pods and three unsuspended scout CronJobs. |
 | `verification-current.json` | Focused checks after the provenance correction, with prior-head full regression clearly separated from latest-head CI still pending. |
-| `docker-builds-ca3a54b.json`, `github-checks-73d28a7.json`, `backend-tests.xml`, `ui-tests.txt` | Historical verified implementation build/check/test results; final latest-head CI must be read separately. |
+| `docker-builds-ca3a54b.json`, `github-checks-73d28a7.json`, `github-checks-7dad374.json`, `backend-tests.xml`, `ui-tests.txt` | Historical image build inventory plus actual head7dad CI 21/21 and 270-test JUnit; older head73d check file is labeled historical. |
 | `screenshots/actual-retrieval-desktop.png`, `screenshots/actual-retrieval-mobile.png` | Real updated Compose browser workflow with source-record date label; no intercepted requests or fabricated result. |
 
 The historical `compose-integration.json`, original `repeat-ingestion-results.json`, and startup

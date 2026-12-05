@@ -30,7 +30,13 @@
     "commit": "73d28a7",
     "ci_checks": "21 SUCCESS",
     "backend_junit": "268 pass,0 fail/error/skip",
-    "scope_limit": "Focused two-test addition has not yet been through latest-head CI; read subsequent GitHub run"
+    "scope_limit": "Historical prior-head result; latest 270-test run shown separately"
   },
-  "human_retrieval_quality": "PENDING; 0 verified judgments and no approved baseline"
+  "human_retrieval_quality": "PENDING; 0 verified judgments and no approved baseline",
+  "latest_verified_ci": {
+    "commit": "7dad3742de6df95a938c169448b580ba79731bbe",
+    "run": "47544969446",
+    "checks": "21 SUCCESS",
+    "backend_junit": "270 tests,0 failures,0 errors,0 skipped"
+  }
 }
