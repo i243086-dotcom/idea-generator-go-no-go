@@ -1,6 +1,13 @@
 [
   {
-    "test": "M5 real allow-listed HackerNews fetch succeeds",
+    "test": "M5 current external TCP to permitted source allowed",
+    "passed": true,
+    "exit_code": 0,
+    "output": "Actual permitted-source TCP connection established",
+    "error": ""
+  },
+  {
+    "test": "M5 real allow-listed HackerNews fetch succeeds (cache flag explicit)",
     "passed": true,
     "exit_code": 0,
     "output": "{\"http\": 200, \"source\": \"hackernews\", \"cache_hit\": false, \"external_source_data_id\": 8863}",
@@ -45,7 +52,7 @@
     "test": "KB runtime role cannot read M2 users",
     "passed": true,
     "exit_code": 0,
-    "output": "KB cards 1648\nPASS: KB runtime denied M2 users table",
+    "output": "KB cards 1717\nPASS: KB runtime denied M2 users table",
     "error": ""
   }
 ]

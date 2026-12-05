@@ -1,0 +1,176 @@
+{
+  "measured_at_utc": "2026-12-05T15:09:40.325092+00:00",
+  "compose": {
+    "containers": [
+      {
+        "name": "idea-p1-m1-analyst-1",
+        "image": "idea-analyst:69725ea",
+        "status": "Up 14 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-ui-1",
+        "image": "idea-ui:69725ea",
+        "status": "Up 14 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-gateway-1",
+        "image": "idea-gateway:ca3a54b",
+        "status": "Up 50 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-orchestrator-1",
+        "image": "idea-orchestrator:ca3a54b",
+        "status": "Up 49 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-scouts-1",
+        "image": "idea-scouts:ca3a54b",
+        "status": "Up 49 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-tools-1",
+        "image": "idea-tools:ca3a54b",
+        "status": "Up 49 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-kb-1",
+        "image": "idea-kb:ca3a54b",
+        "status": "Up 49 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-profile-1",
+        "image": "idea-profile:ca3a54b",
+        "status": "Up 49 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-verdict-1",
+        "image": "idea-verdict:ca3a54b",
+        "status": "Up 51 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-agentops-1",
+        "image": "idea-agentops:ca3a54b",
+        "status": "Up 49 minutes (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-redis-1",
+        "image": "redis:7.4.3-alpine",
+        "status": "Up 3 hours (healthy)"
+      },
+      {
+        "name": "idea-p1-m1-postgres-1",
+        "image": "pgvector/pgvector:0.8.0-pg17",
+        "status": "Up 3 hours (healthy)"
+      }
+    ],
+    "healthy": 12
+  },
+  "kubernetes": {
+    "workloads": [
+      {
+        "kind": "Deployment",
+        "name": "agentops",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-agentops:ca3a54b"
+      },
+      {
+        "kind": "Deployment",
+        "name": "analyst",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-analyst:69725ea"
+      },
+      {
+        "kind": "Deployment",
+        "name": "gateway",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-gateway:ca3a54b"
+      },
+      {
+        "kind": "Deployment",
+        "name": "kb",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-kb:ca3a54b"
+      },
+      {
+        "kind": "Deployment",
+        "name": "orchestrator",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-orchestrator:ca3a54b"
+      },
+      {
+        "kind": "Deployment",
+        "name": "profile",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-profile:ca3a54b"
+      },
+      {
+        "kind": "Deployment",
+        "name": "redis",
+        "ready": 1,
+        "desired": 1,
+        "image": "redis:7.4.3-alpine"
+      },
+      {
+        "kind": "Deployment",
+        "name": "scouts",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-scouts:ca3a54b"
+      },
+      {
+        "kind": "Deployment",
+        "name": "tools",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-tools:ca3a54b"
+      },
+      {
+        "kind": "Deployment",
+        "name": "ui",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-ui:69725ea"
+      },
+      {
+        "kind": "Deployment",
+        "name": "verdict",
+        "ready": 1,
+        "desired": 1,
+        "image": "idea-verdict:ca3a54b"
+      },
+      {
+        "kind": "StatefulSet",
+        "name": "postgres",
+        "ready": 1,
+        "desired": 1,
+        "image": "pgvector/pgvector:0.8.0-pg17"
+      },
+      {
+        "kind": "CronJob",
+        "name": "scout-github",
+        "schedule": "10 2 * * *",
+        "suspended": false
+      },
+      {
+        "kind": "CronJob",
+        "name": "scout-hackernews",
+        "schedule": "0 2 * * *",
+        "suspended": false
+      },
+      {
+        "kind": "CronJob",
+        "name": "scout-producthunt",
+        "schedule": "20 2 * * *",
+        "suspended": false
+      }
+    ],
+    "ready_project_pods": 12,
+    "expected_project_pods": 12
+  }
+}

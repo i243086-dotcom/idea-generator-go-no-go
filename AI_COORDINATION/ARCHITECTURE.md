@@ -137,3 +137,14 @@ for application records. Models downloaded only during explicit build/import, pi
 See docs/P2_DATA_RAG.md and schemas/P2_RETRIEVAL.md for exact APIs/algorithms/cache/filter/version semantics.
 The actual repeat exposed and corrected alias overwrite; retained primary identities/content are protected.
 Human-reviewed full-corpus labels/metrics remain required; AI drafts/fixture checks are not that benchmark.
+
+Observed Phase2 deployment: 1,705 unique Compose cards/1,747 chunks across GitHub, HN and Product Hunt;
+separate kind corpus 1,717/1,759. Ten application services plus PostgreSQL/Redis were healthy in
+Compose; 12 kind project pods Ready. Actual end-to-end citations/M11 abstention/SSE/traces/restart
+and eight positive/negative Calico egress probes passed. The frozen kb-v50 corpus is identity and
+result-list compatible with the original kb-v46 20-query draft worksheet; only five fetched-at
+observations advanced. Its 236 candidates have **zero human-verified grades**. The source-date
+audit established Product Hunt `createdAt` as post creation, not original product launch;
+`spherical-kmeans-monthly-v2` leaves launches unknown and keeps actual source-record dates.
+See the separate handoff and evidence for test scope; historical Phase0/1 paragraphs above are
+not current deployment status. Phase3 modules and full human retrieval quality remain pending.

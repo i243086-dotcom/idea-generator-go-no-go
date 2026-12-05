@@ -1,7 +1,7 @@
 # CHATGPT HANDOFF REPORT
 
 Last updated: 5 December 2026 (Asia/Karachi).
-Current milestone: authorized centralized Phase 1 completion and real integration; human review pending.
+Current milestone: authorized centralized Phase2 data/RAG/integration; human benchmark review in progress.
 Overall project status: IN PROGRESS
 
 Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b08e944 is accepted for progression. Member 2 GitHub CLI installation is human-confirmed; its exact laptop version is not verified here. Member 2 Phase 0 report below is preserved as a historical snapshot; its former pending-PR/tool notes are superseded by this correction. P1 original task reports: AI_COORDINATION/handoffs/P1-M1.md and P1-M2.md. The original pre-integration reports are preserved; the subsequent explicit takeover authorized full integration, now verified in the completion handoff.
@@ -9,6 +9,18 @@ Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b0
 ---
 
 ## MEMBER 1 - CODEX 1
+
+
+Current Member1 task: [P2-M1](handoffs/P2-M1.md), branch feat/p2-data-rag, issue11, draftPR16.
+Phase1 accepted; PR10 merged as e1f392a and preserved Member2 ancestry (PR6 indirectly merged).
+Reviewed harness PR13 and AI-query-draft PR15 are merged/integrated. Genuine1705-card/1747-chunk Compose
+corpus frozen at kb-v50; the kb-v46 worksheet's 236 candidates and all80 ordered four-mode lists remain
+identical after metadata-only changes. Member2's final ZIP is explicitly AI-only: zero human-verified
+grades/query authorship, so no human quality baseline is claimed. M4/M5/M6/M6i/M7 actual implementations
+and Compose/Kube workflow/restart/policy tests pass. Focused Product Hunt date-provenance correction
+was deployed and checked in both runtimes. Full results, PR status and human action are in P2-M1 handoff.
+Member2's original independent sections and task files remain preserved below. No Phase3 authorized.
+
 
 Current authoritative Phase1 report: [P1-COMPLETION](handoffs/P1-COMPLETION.md). The coordinator authorized takeover after Member2 stopped at c458b10 and authorized full integration. 184 backend/8 UI tests and actual native/Compose/Kubernetes thin workflow/restart checks pass locally. Member2 original commits/report are preserved; PR6 remains open. Earlier paragraphs and both Phase0 reports below are historical snapshots. Latest successor publication/CI is recorded in the completion handoff.
 
@@ -140,3 +152,13 @@ historical snapshot; Member 2's independent section remains unchanged.
 - Current external dependency: human peer review/merge. No requested free-tool installation blocker remains.
 
 Publication: successor PR10 is open with Member2 personal review requested. Source/evidence a1ae518 has all15 checks SUCCESS; actual CI artifacts verify184 backend cases and real native integration. See completion handoff for run URLs, original-test limitations and final review actions. PR6 remains open/unmerged; no self approval or merge.
+
+
+## Current Phase2 shared integration status (supersedes historical Phase1 pending notes)
+
+Real Compose/Kubernetes workflow and restart persistence passed with1705 genuine cards across3sources;
+Kube subsequently collected12 additional genuine ProductHunt cards via a manual run of its CronJob template.
+Mandatory Calico egress boundary passed: M5 allowed, scouts/KB/profile denied, required internal calls allowed.
+KB runtime cannot read M2 users. Human review of20queries/236pooled candidates remains external; Member2
+is preparing/verifying the portable worksheet. DraftPR16 exposes real expanded21checks. Latest status and
+final results must be read from handoffs/P2-M1.md, not historical pre-integration reports.

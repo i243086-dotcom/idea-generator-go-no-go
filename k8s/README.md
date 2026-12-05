@@ -1,41 +1,39 @@
-# Kubernetes Member 1 subset
+# Current local Phase2 deployment
 
-Dedicated cluster idea-p1/context kind-idea-p1; namespace idea-validator. Pinned kind v0.33.0, Kubernetes v1.36.4 node digest in kind.yaml, Calico v3.33.1. Official references: https://kind.sigs.k8s.io/docs/user/quick-start/ and https://docs.tigera.io/calico/latest/getting-started/kubernetes/kind . Default CNI is disabled; initial node wait can expire before Calico installation. No existing clusters/volumes are deleted.
+Dedicated context kind-idea-p1 / cluster idea-p1 / namespace idea-validator; Kubernetes1.36.1 with Calico
+NetworkPolicy enforcement. Existing PostgreSQL17/pgvector and PVC data are preserved. No production claim.
 
-```powershell
-.tools/kind.exe create cluster --name idea-p1 --config k8s/kind.yaml
-curl.exe -fsSL https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico.yaml -o .tools/calico-v3.33.1.yaml
-kubectl --context kind-idea-p1 apply --server-side -f .tools/calico-v3.33.1.yaml
-kubectl --context kind-idea-p1 get nodes
-kubectl --context kind-idea-p1 get pods -n kube-system
-```
+Build from repository root with services/<name>/Dockerfile for profile,gateway,ui,orchestrator,verdict,
+agentops,tools,scouts,kb,analyst, plus jobs/ingestion/Dockerfile. Use immutable tested Git tags. Export one
+linux/amd64 archive with docker image save --platform linux/amd64, then `.tools/kind.exe load image-archive
+--name idea-p1 <archive>`. Base images/dependencies and offline model checksums are pinned.
 
-Inspect downloaded settings/CIDR/images before applying. Calico CNI requires privileged node components in kube-system; application pods remain non-root and do not receive service account tokens. No host networking/NetworkPolicy bypass is used. PostgreSQL's official entrypoint initializes its PVC then drops to its database user; application images explicitly run non-root.
+Run `python scripts/deploy_p2.py --tag <tested-sha>` after ignored .env is configured. The helper passes
+Secrets on stdin, applies Kustomize, tags images and gives migration Jobs immutable names. Never apply
+secret.template.json unchanged. Inspect both profile-migrate-<tag> and kb-migrate-<tag>; the latter creates
+only additive schema kb and restricted kb_app role. Existing M2 application records remain intact.
 
-Build actual committed application images from root. Set IMAGE_TAG to implementation short SHA for Compose builds. Export only linux/amd64 and load archives if Docker's multi-platform content index causes kind digest errors (official workaround: https://kind.sigs.k8s.io/docs/user/known-issues/). Example:
+Stage genuine acquired snapshots into the ingestion-data PVC, then apply k8s/base/ingestion-job.yaml with
+the matching image tag and unique Job name. The template is intentionally excluded from Kustomize until
+snapshots are staged. It runs actual M6i -> M6 ingestion. Three enabled daily UTC scout CronJobs (02:00 HN,
+02:10 GitHub,02:20 ProductHunt) run bounded M6i -> M4 -> M5 acquisitions. A manual job from a CronJob template
+verifies that configuration; it does not claim an automatic scheduled firing has been observed.
 
-```powershell
-$env:IMAGE_TAG = (git rev-parse --short HEAD)
-docker compose build profile gateway ui
-docker image save --platform linux/amd64 -o .tools/app-amd64.tar "idea-profile:$env:IMAGE_TAG" "idea-gateway:$env:IMAGE_TAG" "idea-ui:$env:IMAGE_TAG"
-.tools/kind.exe load image-archive --name idea-p1 .tools/app-amd64.tar
-docker image save --platform linux/amd64 -o .tools/postgres-amd64.tar pgvector/pgvector:0.8.0-pg17
-.tools/kind.exe load image-archive --name idea-p1 .tools/postgres-amd64.tar
-docker image save --platform linux/amd64 -o .tools/redis-amd64.tar redis:7.4.3-alpine
-.tools/kind.exe load image-archive --name idea-p1 .tools/redis-amd64.tar
-.venv/Scripts/python.exe -m scripts.deploy_p1 --tag $env:IMAGE_TAG
-```
+All ten application Deployments plus PostgreSQL/Redis were observed Ready, and genuine P2 validation,
+seven citations, actual M11 abstention and persistent traces/SSE survived targeted service restarts.
+Old failed p1-dev migration Jobs are retained historical artifacts, not hidden or relabeled successful.
+Full results/versions/limitations are in docs/evidence/phase2/member1 and handoffs/P2-M1.md.
 
-The deployment helper reads ignored .env, supplies Secrets on stdin without printing them, renders Kustomize, sets image tags and versioned migration Job names. Never apply secret.template.json unchanged or commit real secret values. New image tags produce new migration Jobs; database PVCs persist. Inspect job logs/status before declaring migration success. Namespace/network policies are applied in the same subset, and remain default-deny.
+Default-deny ingress/egress remains active. Only tools(M5) has public TCP443 egress; private/link-local/
+reserved IP ranges are excluded. Explicit DNS and required internal service paths are allowed. Same-source
+M5 external TCP/fetch succeeded; scouts/KB/profile external attempts timed out; internal calls and KB-only
+DB permissions passed. Reproduce: `python docs/evidence/phase2/member1/reproduce_networkpolicy.py`.
+Kubernetes enforces the mandatory runtime network boundary. Compose retains its supported development
+bridge because Docker Desktop internal bridges prevented published localhost access in an actual test;
+Compose is not claimed to provide Kubernetes NetworkPolicy enforcement.
 
-```powershell
-kubectl --context kind-idea-p1 -n idea-validator get pods,pvc,jobs
-.venv/Scripts/python.exe -m scripts.probe_network
-kubectl --context kind-idea-p1 -n idea-validator port-forward service/ui 8081:8080
-```
-
-With M3 absent, gateway is Running but not Ready and its Service deliberately has no ready endpoint. UI static assets/profile storage can run; complete browser validation and gateway readiness are pending actual Member 2 integration. Do not publish unready addresses or relax policies. Use Compose for the currently available browser auth/profile subset. Any K8s gateway -> profile health check is a subset probe, not full workflow verification.
-
-Policies allow DNS; UI -> gateway; gateway -> profile/orchestrator; profile -> postgres/redis; migration -> postgres; prepared future orchestrator -> profile/verdict/agentops. There is no external egress allowance in P1. The probe compares actual allowed gateway/profile with denied UI/profile and denied profile/external requests. M5 positive-egress comparison remains NOT RUN until M5 exists. Public UI ingress only on 8080; final ingress/controller/HPA/metrics setup and full system manifests remain later requirements.
-
-Resource snapshots are in docs/evidence/phase1/member1/k8s-resources.json and docker-resources.txt; RESOURCE_NOTES.md explains profile memory request 160Mi and UI request/limit 32Mi/64Mi, adjusted from measured subset peaks. Other budgets remain conservative until representative full-workflow load. Do not infer full-system capacity from these subset samples. Validate with scripts/check_manifests.py, kubeconform strict v1.36.0 schemas and actual kubectl server dry-run. Jenkins/rollout/rollback/full images and production hardening remain required later.
+`python scripts/verify_phase2_runtime.py --mode kubernetes --output .runtime/p2/recheck.json` runs real
+workflow/restart tests. `kubectl --context kind-idea-p1 -n idea-validator get pods,jobs,cronjobs,pvc` inspects
+actual status. Port-forward svc/ui 8081:8080 for the browser. No secrets in URLs or committed output.
+Actual cgroup memory/CPU counters cover12 Ready project workloads after smoke; they are not capacity or
+representative-load results. HPA/metrics-server/Jenkins/scans/final operational hardening remain later scope.

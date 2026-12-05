@@ -20,7 +20,7 @@ Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Pha
 | SS-14 | 1+2 | PENDING | 14-ui-verdict.png | Running UI actual verdict card with six scores/gates/evidence | Verdict card exposes evidence and deterministic scoring. |
 | SS-15 | 1+2 | PENDING | 15-ui-challenge.png | Running UI actual claim challenge result | Critic rechecks a challenged claim. |
 | SS-16 | 1+2 | PENDING | 16-ui-whatif-v2.png | Running UI version 2 after applying actual what-if change | Applied what-if produces a recomputed version 2. |
-| SS-17 | 1+2 | PENDING | 17-ui-insufficient-evidence.png | Running UI actual thin-evidence abstention | Abstention explains missing evidence. |
+| SS-17 | 1+2 | CAPTURED | docs/evidence/phase2/member1/screenshots/actual-retrieval-desktop.png | Actual updated Edge workflow with real citations, source-record date label, M11 insufficient-evidence result and six abstentions; mobile companion beside it | Missing scoring is explicit while real source citations remain visible. |
 | SS-18 | 2 | PENDING | 18-trace.png | Actual completed run trace viewer | Trace links agent and tool steps under one run. |
 | SS-19 | 2 | PENDING | 19-dashboard.png | Running AgenticOps dashboard populated with actual metrics | Dashboard shows measured agent operations. |
 | SS-20 | 2 | PENDING | 20-drift-report.png | Actual post-ingestion drift report | Drift report measures freshness, coverage and verdict shift. |
@@ -52,3 +52,9 @@ to screenshots/successor-actions.png, caption “Expanded six-service Phase1 CI 
 No terminal/CI screenshot is claimed until actually captured.
 
 CAPTURED and visually inspected: completion/screenshots/successor-actions.png, actual successful public run47409970866 at a1ae518, six-image matrix and aggregate visible. This supersedes the pending CI capture instruction above; authenticated settings/terminal captures remain human actions where listed.
+
+Phase2 actual screenshot capture: services/ui/scripts/smoke-phase2.mjs. SS08/09/11 human: open terminal in repo,
+run kubectl --context kind-idea-p1 -n idea-validator get pods,jobs; rollout status deployment/gateway; and
+python docs/evidence/phase2/member1/reproduce_networkpolicy.py respectively. Save docs/evidence/screenshots/
+08-pods-running.png,09-rollout.png,11-networkpolicy.png using captions above. Include actual failures/history
+honestly; no simulated terminal images. SS21 awaits real human-verified >=20query metric output.

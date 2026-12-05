@@ -1,0 +1,12 @@
+{
+  "from_version": "kb-v46",
+  "to_version": "kb-v50",
+  "from_inventory_commit": "b89f16a",
+  "cards": 1705,
+  "evidence_links": 1747,
+  "card_and_evidence_ids_identical": true,
+  "identity_sha256": "880772c9cf1016e44933185d662b5e2b0930c846044747ae05ccae2d7bd5b2e8",
+  "changes": "Five previously missed fetched_at observations reconciled; no text/publication-date/evidence-ID changes",
+  "new_run_repeat": "42 batches,0added/0updated/0chunks_added,4same rejections after convergence",
+  "human_labels": "Original kb-v46 pooled candidate IDs remain valid; preserve original review provenance, document metadata version binding separately"
+}

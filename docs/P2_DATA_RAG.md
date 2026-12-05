@@ -17,6 +17,8 @@ real tool responses/traces for recovery. Six scoring abstentions remain until Ph
 - Product Hunt official noncommercial API: https://api.producthunt.com/v2/docs. Human supplied authorized
   developer token privately; attribution/source links retained, conservative 1.2s spacing/20 posts per page.
   No login/CAPTCHA/rate-limit circumvention. YC excluded because its terms prohibit automated scraping.
+  The official [Post schema](https://api-v2-docs.producthunt.com/object/post/) defines `createdAt` as
+  post creation and `featuredAt` as time featured. Neither establishes the original product launch.
 
 The project does not publish third-party raw text snapshots. Reacquisition is reproducible with official
 credentials and current source permissions; live data can change. IDs/counts/provenance and measured derived
@@ -64,6 +66,10 @@ bounded1..12 and20 iterations. Names use summary token frequencies. Trends requi
 of the last6 complete months. Rising slope>0.15; saturated means sampled density>=100 cards and mean>=10,
 not market saturation. Sparse coverage returns insufficient_data. Request-language gap records quote real
 source chunks and are investigation leads, not verified unmet demand. No fabricated trends/funding/complaints.
+The `spherical-kmeans-monthly-v2` snapshot key includes algorithm, corpus version and UTC month.
+Monthly mentions use source-record creation/submission dates. Monthly launches are `null` because
+the three sources do not supply a verified uniform product launch date; the UI labels dates as
+source record dates. Existing v1 cached launch counts are not reused.
 
 ## Deployment and evaluation
 
@@ -78,3 +84,11 @@ Member2 independently owns eval/retrieval and its human dataset. Live adapter an
 are supplied by Member1. CI retrieval-check uses actual models and PostgreSQL with explicitly SYNTHETIC
 fixtures, plus harness unit tests. It is not full-corpus quality. A >=20-human-query full-corpus measurement
 and reviewed versioned baseline remain separately required; never invent human authorship/judgments/approval.
+The actual frozen Compose corpus is `kb-v50` (1,705 cards/1,747 chunks); the kb-v46 draft worksheet
+still has identical IDs and all 80 four-mode result lists, with only five fetched-at metadata updates.
+The second AI-only review ZIP proposes 200/29/6/1 grades 0/1/2/3 but has zero human verification.
+At K=5, actual reranked output filled 22 of 100 slots. A read-only diagnostic found 748 hybrid
+eligible chunks and only 27 above the unchanged raw-logit cutoff -6; 11 queries returned none.
+This is a fill-rate diagnosis, not Recall/MRR or a basis to lower the cutoff. See
+`docs/evidence/phase2/member1/retrieval-quality-investigation.json`. The separate Kubernetes
+instance has 1,717 cards and its own corpus version; do not mix it into the frozen benchmark.

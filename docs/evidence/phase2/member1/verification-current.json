@@ -1,0 +1,36 @@
+{
+  "date_local": "2026-12-05 Asia/Karachi",
+  "code_commit_focused": "69725ea",
+  "repository_checks": {
+    "foundation_local_requirements": "PASS 0 failures",
+    "schema_export": "PASS current",
+    "manifest_validation": "PASS 76 rendered resources",
+    "actionlint": "PASS",
+    "staged_whitespace": "PASS",
+    "staged_secret_matches": 0,
+    "staged_private_requirement_docs": 0
+  },
+  "focused_tests": {
+    "analyst_pytest": "6 passed; 1 upstream Starlette/AnyIO deprecation warning",
+    "analyst_ruff": "PASS",
+    "analyst_mypy": "PASS",
+    "ui_vitest": "12 passed in 4 files",
+    "ui_lint": "PASS",
+    "ui_types": "PASS",
+    "ui_build": "PASS"
+  },
+  "deployment": {
+    "compose": "12 healthy; updated analyst/UI image 69725ea",
+    "kubernetes": "12 project pods Ready; updated analyst/UI image 69725ea",
+    "analyst_compose": "kb-v50,8 niches,0 known monthly launch counts",
+    "analyst_kubernetes": "kb-v44,8 niches,0 known monthly launch counts",
+    "browser": "PASS actual updated UI workflow; two genuine screenshots"
+  },
+  "historical_full_regression": {
+    "commit": "73d28a7",
+    "ci_checks": "21 SUCCESS",
+    "backend_junit": "268 pass,0 fail/error/skip",
+    "scope_limit": "Focused two-test addition has not yet been through latest-head CI; read subsequent GitHub run"
+  },
+  "human_retrieval_quality": "PENDING; 0 verified judgments and no approved baseline"
+}

@@ -1,11 +1,21 @@
-.venv/Scripts/python.exe : warning: in the working copy of 'tests/tools/test_tools.py', LF will be replaced by CRLF
-the next time Git touches it
-At line:5 char:1
-+ .venv/Scripts/python.exe scripts/check_foundation.py > .runtime/p2-fo ...
+.venv/Scripts/python.exe : warning: in the working copy of 'AI_COORDINATION/CHATGPT_HANDOFF.md', LF will be replaced
+by CRLF the next time Git touches it
+At line:11 char:1
++ .venv/Scripts/python.exe scripts/check_foundation.py --local-requirem ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
 
+warning: in the working copy of 'AI_COORDINATION/REQUIREMENTS_TRACKER.md', LF will be replaced by CRLF the next time
+Git touches it
+warning: in the working copy of 'docs/CI.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/SCREENSHOT_TRACKER.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/evidence/phase2/member1/corpus-inventory.json', LF will be replaced by CRLF the
+next time Git touches it
+warning: in the working copy of 'jobs/ingestion/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'k8s/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/kb/test_kb.py', LF will be replaced by CRLF the next time Git touches it
 PASS: nonempty AGENTS.md
 PASS: nonempty README.md
 PASS: nonempty .gitignore
@@ -93,6 +103,7 @@ PASS: screenshots have owners, honest status, filenames, instructions and captio
 PASS: captured screenshot exists: SS-04
 PASS: captured screenshot exists: SS-05
 PASS: captured screenshot exists: SS-12
+PASS: captured screenshot exists: SS-17
 PASS: exact eight source report sections
 PASS: report PDF page limit recorded
 PASS: official table template in docs/AI_USAGE_LOG.md
@@ -113,9 +124,13 @@ PASS: no large artifacts: []
 PASS: no disallowed tracked/candidate files: []
 PASS: no recognizable credential patterns (heuristic, not exhaustive): []
 PASS: original excluded: Project.md
+PASS: original locally accessible: Project.md
 PASS: original excluded: Project_Guide.md
+PASS: original locally accessible: Project_Guide.md
 PASS: original excluded: Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md
+PASS: original locally accessible: Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md
 PASS: original excluded: PHASE1_COORDINATOR_DECISIONS.md
+PASS: original locally accessible: PHASE1_COORDINATOR_DECISIONS.md
 PASS: git diff --check
 PASS: git diff --cached --check
 Foundation result: 0 failure(s). Application verification is recorded separately by milestone.

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "before_cards": 1705,
+  "after_cards": 1705,
+  "before_chunks": 1747,
+  "after_chunks": 1747,
+  "corpus_version": "kb-v50",
+  "received": 1716,
+  "duplicates": 1712,
+  "added": 0,
+  "updated": 0,
+  "rejected": 4,
+  "rejections_match_original_batches": true,
+  "batch_count": 42,
+  "transport": "Actual authenticated HTTP and PostgreSQL; new run IDs, same genuine source snapshots"
+}
