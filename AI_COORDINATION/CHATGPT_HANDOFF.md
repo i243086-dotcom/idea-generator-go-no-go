@@ -21,6 +21,9 @@ and Compose/Kube workflow/restart/policy tests pass. Focused Product Hunt date-p
 was deployed and checked in both runtimes. Full results, PR status and human action are in P2-M1 handoff.
 Tested head `7dad374`: GitHub Actions run47544969446 has21/21 SUCCESS and downloaded JUnit270/0/0/0.
 Draft PR16 requests Member2 review. Human benchmark/query authorship and baseline approval remain pending.
+Coordinator-authorized two-pass AI-only provisional kb-v50 evaluation is now recorded with actual
+20-query/four-mode pooled Recall/MRR/Precision/nDCG and latency in Phase2 evidence. It has no
+approved floor or human reviewer; mandatory human release evaluation remains open.
 Member2's original independent sections and task files remain preserved below. No Phase3 authorized.
 
 

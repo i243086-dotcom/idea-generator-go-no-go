@@ -18,7 +18,7 @@ Approved deterministic gates/presets/thresholds, fourteen sensitivity perturbati
 
 ## 4. knowledge base (sources, card counts, retrieval results)
 
-Actual official-API corpus: 1,705 unique cards/1,747 chunks (GitHub985, Hacker News128, Product Hunt592). Real lexical, semantic, hybrid and reranked retrieval and source citations are verified. Twenty AI-draft queries and 236 candidate assessments are awaiting genuine human authorship/verification. Full-corpus quality metrics and an approved baseline are **PENDING**; see the Phase 2 fragment.
+Actual official-API corpus: 1,705 unique cards/1,747 chunks (GitHub985, Hacker News128, Product Hunt592). Real lexical, semantic, hybrid and reranked retrieval and source citations are verified. Twenty AI-draft queries and 236 candidate assessments now have an explicitly **AI-assisted provisional** four-mode metric comparison in the Phase 2 fragment. Genuine human authorship/verification and a human-approved release baseline are **PENDING**.
 
 ## 5. fine-tuning (data, settings, comparison table, one case where it did not help)
 

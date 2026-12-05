@@ -17,6 +17,7 @@ CI_SCRIPTS = {
     "deploy_p1.py",
     "prepare_rag_models.py",
     "retrieval_adapter.py",
+    "provisional_retrieval_eval.py",
     "deploy_p2.py",
     "init_p2_env.py",
     "test_local.py",

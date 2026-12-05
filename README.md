@@ -52,8 +52,9 @@ approval remain mandatory. No agent self-approval or direct push to main is perm
 
 The synthetic retrieval fixture tests CI plumbing and actual model execution, **not** full-corpus
 quality. The 20 current queries are AI drafts; Member 2's second review ZIP contains proposed grades
-but zero human-verified judgments. Human query authorship, relevance review, measured metrics and an
-approved baseline remain required. [Evaluation handoff](docs/evidence/phase2/member1/CORPUS_FOR_EVALUATION.md).
+but zero human-verified judgments. An explicitly [AI-assisted provisional comparison](docs/evidence/phase2/member1/PROVISIONAL_RETRIEVAL_EVALUATION.md)
+now reports actual four-mode pooled metrics/latency from the frozen kb-v50 result lists. Human query
+authorship, relevance review and an approved release baseline remain required.
 
 Read [AGENTS.md](AGENTS.md), [requirements access](docs/requirements/README.md),
 [task register](AI_COORDINATION/tasks/README.md), [requirements tracker](AI_COORDINATION/REQUIREMENTS_TRACKER.md)

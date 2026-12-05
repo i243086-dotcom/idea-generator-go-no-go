@@ -1,0 +1,86 @@
+{
+  "reference_version": "p2-ai-assisted-diagnostic-v1",
+  "status": "PROVISIONAL_NOT_APPROVED",
+  "approved_by": null,
+  "release_gate_eligible": false,
+  "corpus_version": "kb-v50",
+  "review_zip_sha256": "9bcc7cbbe9ec663332a603beecdbcd42726481e80c375cd3b0e8f3668c47dd79",
+  "corpus_inventory_sha256": "fe144494928db6977c40250a19078b27d6eb58fdaefbbf48d28aa3eef5281837",
+  "pool_sha256": "b546a95092f9d6ca05361ba7c6a298e5565779258d9c6883cb2168963c5cbb83",
+  "k": 5,
+  "query_count": 20,
+  "judged_candidate_pairs": 236,
+  "human_verified_judgments": 0,
+  "observed_metrics": {
+    "hybrid": {
+      "card": {
+        "mrr": 0.4803921568627451,
+        "ndcg": 0.4596783768765009,
+        "precision": 0.21000000000000002,
+        "recall": 0.611764705882353
+      },
+      "evidence": {
+        "mrr": 0.4803921568627451,
+        "ndcg": 0.4596783768765009,
+        "precision": 0.21000000000000002,
+        "recall": 0.611764705882353
+      },
+      "mean_latency_ms": 121.3511866502813,
+      "p95_latency_ms": 256.74671200249577,
+      "returned_hits": 100
+    },
+    "hybrid_rerank": {
+      "card": {
+        "mrr": 0.17647058823529413,
+        "ndcg": 0.15018508647106726,
+        "precision": 0.05,
+        "recall": 0.1411764705882353
+      },
+      "evidence": {
+        "mrr": 0.17647058823529413,
+        "ndcg": 0.15018508647106726,
+        "precision": 0.05,
+        "recall": 0.1411764705882353
+      },
+      "mean_latency_ms": 412.778076900031,
+      "p95_latency_ms": 627.634839998791,
+      "returned_hits": 22
+    },
+    "lexical": {
+      "card": {
+        "mrr": 0.1784313725490196,
+        "ndcg": 0.1799151701687913,
+        "precision": 0.08,
+        "recall": 0.24901960784313726
+      },
+      "evidence": {
+        "mrr": 0.1784313725490196,
+        "ndcg": 0.1799151701687913,
+        "precision": 0.08,
+        "recall": 0.24901960784313726
+      },
+      "mean_latency_ms": 78.47979584985296,
+      "p95_latency_ms": 98.81265600051847,
+      "returned_hits": 100
+    },
+    "semantic": {
+      "card": {
+        "mrr": 0.5705882352941176,
+        "ndcg": 0.5403503478426719,
+        "precision": 0.25,
+        "recall": 0.7147058823529412
+      },
+      "evidence": {
+        "mrr": 0.5705882352941176,
+        "ndcg": 0.5403503478426719,
+        "precision": 0.25,
+        "recall": 0.7147058823529412
+      },
+      "mean_latency_ms": 77.00745465026557,
+      "p95_latency_ms": 115.14813000030699,
+      "returned_hits": 96
+    }
+  },
+  "minimum_quality_floors": null,
+  "rule": "Do not pass this file to the approved Baseline gate; replace only after genuine human authorship, verification, metrics and approval."
+}

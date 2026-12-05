@@ -1,0 +1,1702 @@
+{
+  "aggregate": {
+    "hybrid": {
+      "card": {
+        "mrr": 0.4803921568627451,
+        "ndcg": 0.4596783768765009,
+        "precision": 0.21000000000000002,
+        "recall": 0.611764705882353
+      },
+      "evidence": {
+        "mrr": 0.4803921568627451,
+        "ndcg": 0.4596783768765009,
+        "precision": 0.21000000000000002,
+        "recall": 0.611764705882353
+      },
+      "mean_latency_ms": 121.3511866502813,
+      "p95_latency_ms": 256.74671200249577,
+      "returned_hits": 100
+    },
+    "hybrid_rerank": {
+      "card": {
+        "mrr": 0.17647058823529413,
+        "ndcg": 0.15018508647106726,
+        "precision": 0.05,
+        "recall": 0.1411764705882353
+      },
+      "evidence": {
+        "mrr": 0.17647058823529413,
+        "ndcg": 0.15018508647106726,
+        "precision": 0.05,
+        "recall": 0.1411764705882353
+      },
+      "mean_latency_ms": 412.778076900031,
+      "p95_latency_ms": 627.634839998791,
+      "returned_hits": 22
+    },
+    "lexical": {
+      "card": {
+        "mrr": 0.1784313725490196,
+        "ndcg": 0.1799151701687913,
+        "precision": 0.08,
+        "recall": 0.24901960784313726
+      },
+      "evidence": {
+        "mrr": 0.1784313725490196,
+        "ndcg": 0.1799151701687913,
+        "precision": 0.08,
+        "recall": 0.24901960784313726
+      },
+      "mean_latency_ms": 78.47979584985296,
+      "p95_latency_ms": 98.81265600051847,
+      "returned_hits": 100
+    },
+    "semantic": {
+      "card": {
+        "mrr": 0.5705882352941176,
+        "ndcg": 0.5403503478426719,
+        "precision": 0.25,
+        "recall": 0.7147058823529412
+      },
+      "evidence": {
+        "mrr": 0.5705882352941176,
+        "ndcg": 0.5403503478426719,
+        "precision": 0.25,
+        "recall": 0.7147058823529412
+      },
+      "mean_latency_ms": 77.00745465026557,
+      "p95_latency_ms": 115.14813000030699,
+      "returned_hits": 96
+    }
+  },
+  "baseline_approved": false,
+  "corpus_inventory_sha256": "fe144494928db6977c40250a19078b27d6eb58fdaefbbf48d28aa3eef5281837",
+  "corpus_version": "kb-v50",
+  "grade_distribution_ai_only": {
+    "0": 200,
+    "1": 29,
+    "2": 6,
+    "3": 1
+  },
+  "human_verified_judgments": 0,
+  "judged_candidate_pairs": 236,
+  "k": 5,
+  "latency_rule": "Actual frozen kb-v50 HTTP acquisition per mode, warm ONNX models and cold retrieval cache; not replay timing",
+  "limitations": [
+    "AI-assisted queries and two AI review passes, no human authorship or relevance verification",
+    "Pooled judgments may miss relevant unpooled cards; recall is relative to this incomplete pool",
+    "Source record dates are not verified product launch dates",
+    "No approved quality floor or release gate"
+  ],
+  "metric_rule": "Member2 harness.metrics; pooled unjudged hits count nonrelevant; null recall/MRR/nDCG excluded from macro means; card grade=max pooled evidence grade",
+  "mode_runs": 80,
+  "per_query": [
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.9639404333166532,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.9639404333166532,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 96.0283869972045,
+      "mode": "lexical",
+      "query_id": "rq01",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.5,
+        "ndcg": 0.6590018048024133,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.5,
+        "ndcg": 0.6590018048024133,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 162.87508999812417,
+      "mode": "semantic",
+      "query_id": "rq01",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.5,
+        "ndcg": 0.6590018048024133,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.5,
+        "ndcg": 0.6590018048024133,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 122.07240499992622,
+      "mode": "hybrid",
+      "query_id": "rq01",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 656.614098999853,
+      "mode": "hybrid_rerank",
+      "query_id": "rq01",
+      "returned": 2
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 140.88535900009447,
+      "mode": "lexical",
+      "query_id": "rq02",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.46927872602275644,
+        "precision": 0.2,
+        "recall": 0.3333333333333333
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.46927872602275644,
+        "precision": 0.2,
+        "recall": 0.3333333333333333
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 67.84590799725265,
+      "mode": "semantic",
+      "query_id": "rq02",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.41618115554873086,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.41618115554873086,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 119.18046400023741,
+      "mode": "hybrid",
+      "query_id": "rq02",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 397.8651739998895,
+      "mode": "hybrid_rerank",
+      "query_id": "rq02",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 97.89786599867512,
+      "mode": "lexical",
+      "query_id": "rq03",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.25,
+        "ndcg": 0.5012658353418871,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.25,
+        "ndcg": 0.5012658353418871,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 109.28839500047616,
+      "mode": "semantic",
+      "query_id": "rq03",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.25,
+        "ndcg": 0.2640681225725909,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "evidence": {
+        "mrr": 0.25,
+        "ndcg": 0.2640681225725909,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 256.74671200249577,
+      "mode": "hybrid",
+      "query_id": "rq03",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 604.6868599987647,
+      "mode": "hybrid_rerank",
+      "query_id": "rq03",
+      "returned": 4
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 82.83853600005386,
+      "mode": "lexical",
+      "query_id": "rq04",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 76.14656899750116,
+      "mode": "semantic",
+      "query_id": "rq04",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 194.1530399999465,
+      "mode": "hybrid",
+      "query_id": "rq04",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 455.69433700075024,
+      "mode": "hybrid_rerank",
+      "query_id": "rq04",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 77.10371499706525,
+      "mode": "lexical",
+      "query_id": "rq05",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 49.602986000536475,
+      "mode": "semantic",
+      "query_id": "rq05",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 86.47097100038081,
+      "mode": "hybrid",
+      "query_id": "rq05",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 282.0108519990754,
+      "mode": "hybrid_rerank",
+      "query_id": "rq05",
+      "returned": 2
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 83.15750499968999,
+      "mode": "lexical",
+      "query_id": "rq06",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 86.0894030010968,
+      "mode": "semantic",
+      "query_id": "rq06",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 136.47098499859567,
+      "mode": "hybrid",
+      "query_id": "rq06",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 579.4562560004124,
+      "mode": "hybrid_rerank",
+      "query_id": "rq06",
+      "returned": 1
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 98.81265600051847,
+      "mode": "lexical",
+      "query_id": "rq07",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 115.14813000030699,
+      "mode": "semantic",
+      "query_id": "rq07",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 290.54281400021864,
+      "mode": "hybrid",
+      "query_id": "rq07",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 627.634839998791,
+      "mode": "hybrid_rerank",
+      "query_id": "rq07",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 78.9772179996362,
+      "mode": "lexical",
+      "query_id": "rq08",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.2,
+        "ndcg": 0.23719771276929622,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "evidence": {
+        "mrr": 0.2,
+        "ndcg": 0.23719771276929622,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 76.3710169994738,
+      "mode": "semantic",
+      "query_id": "rq08",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.25,
+        "ndcg": 0.2640681225725909,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "evidence": {
+        "mrr": 0.25,
+        "ndcg": 0.2640681225725909,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 103.366620001907,
+      "mode": "hybrid",
+      "query_id": "rq08",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 324.75586399959866,
+      "mode": "hybrid_rerank",
+      "query_id": "rq08",
+      "returned": 1
+    },
+    {
+      "card": {
+        "mrr": 0.25,
+        "ndcg": 0.10425656783464912,
+        "precision": 0.2,
+        "recall": 0.3333333333333333
+      },
+      "evidence": {
+        "mrr": 0.25,
+        "ndcg": 0.10425656783464912,
+        "precision": 0.2,
+        "recall": 0.3333333333333333
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 64.2954840004677,
+      "mode": "lexical",
+      "query_id": "rq09",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.924133208028394,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.924133208028394,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 60.41668000034406,
+      "mode": "semantic",
+      "query_id": "rq09",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.5,
+        "ndcg": 0.25698967907334247,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "evidence": {
+        "mrr": 0.5,
+        "ndcg": 0.25698967907334247,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 82.4967159969674,
+      "mode": "hybrid",
+      "query_id": "rq09",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 391.7000960027508,
+      "mode": "hybrid_rerank",
+      "query_id": "rq09",
+      "returned": 1
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 63.5426010012452,
+      "mode": "lexical",
+      "query_id": "rq10",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.41618115554873086,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.41618115554873086,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 55.531560003146296,
+      "mode": "semantic",
+      "query_id": "rq10",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.7653606369886217,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.7653606369886217,
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 79.06920299865305,
+      "mode": "hybrid",
+      "query_id": "rq10",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 3,
+      "judged_evidence_positives": 3,
+      "latency_ms": 519.0149879999808,
+      "mode": "hybrid_rerank",
+      "query_id": "rq10",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 52.030581999133574,
+      "mode": "lexical",
+      "query_id": "rq11",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.6131471927654584,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.6131471927654584,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 54.64256199775264,
+      "mode": "semantic",
+      "query_id": "rq11",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5706417189553201,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5706417189553201,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 78.31038199947216,
+      "mode": "hybrid",
+      "query_id": "rq11",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 302.202489998308,
+      "mode": "hybrid_rerank",
+      "query_id": "rq11",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 77.13818000047468,
+      "mode": "lexical",
+      "query_id": "rq12",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.4935456744811716,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.4935456744811716,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 47.31872200136422,
+      "mode": "semantic",
+      "query_id": "rq12",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.8262346571285599,
+        "precision": 0.2,
+        "recall": 0.5
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 94.35566699903575,
+      "mode": "hybrid",
+      "query_id": "rq12",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 391.36934900307097,
+      "mode": "hybrid_rerank",
+      "query_id": "rq12",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 66.10238500070409,
+      "mode": "lexical",
+      "query_id": "rq13",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 46.86781000054907,
+      "mode": "semantic",
+      "query_id": "rq13",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 87.85150299809175,
+      "mode": "hybrid",
+      "query_id": "rq13",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 496.67366500216303,
+      "mode": "hybrid_rerank",
+      "query_id": "rq13",
+      "returned": 1
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 81.95667199834133,
+      "mode": "lexical",
+      "query_id": "rq14",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 106.24874899804126,
+      "mode": "semantic",
+      "query_id": "rq14",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 77.4885910032026,
+      "mode": "hybrid",
+      "query_id": "rq14",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 127.49214999712422,
+      "mode": "hybrid_rerank",
+      "query_id": "rq14",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.2,
+        "ndcg": 0.38685280723454163,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.2,
+        "ndcg": 0.38685280723454163,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 49.16551299902494,
+      "mode": "lexical",
+      "query_id": "rq15",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 64.98053000177606,
+      "mode": "semantic",
+      "query_id": "rq15",
+      "returned": 1
+    },
+    {
+      "card": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 72.84519500171882,
+      "mode": "hybrid",
+      "query_id": "rq15",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 100.00831599973026,
+      "mode": "hybrid_rerank",
+      "query_id": "rq15",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 51.43693600257393,
+      "mode": "lexical",
+      "query_id": "rq16",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 38.94864399990183,
+      "mode": "semantic",
+      "query_id": "rq16",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 66.50490899846773,
+      "mode": "hybrid",
+      "query_id": "rq16",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 1,
+      "judged_evidence_positives": 1,
+      "latency_ms": 329.9264029992628,
+      "mode": "hybrid_rerank",
+      "query_id": "rq16",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.25,
+        "ndcg": 0.27727342735504823,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "evidence": {
+        "mrr": 0.25,
+        "ndcg": 0.27727342735504823,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "judged_card_positives": 5,
+      "judged_evidence_positives": 5,
+      "latency_ms": 58.143824000580935,
+      "mode": "lexical",
+      "query_id": "rq17",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.5087403079104241,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.5087403079104241,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "judged_card_positives": 5,
+      "judged_evidence_positives": 5,
+      "latency_ms": 46.89427999983309,
+      "mode": "semantic",
+      "query_id": "rq17",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.4703652827859579,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.4703652827859579,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "judged_card_positives": 5,
+      "judged_evidence_positives": 5,
+      "latency_ms": 77.54675900287111,
+      "mode": "hybrid",
+      "query_id": "rq17",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.5531464700081437,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.5531464700081437,
+        "precision": 0.4,
+        "recall": 0.4
+      },
+      "judged_card_positives": 5,
+      "judged_evidence_positives": 5,
+      "latency_ms": 263.3444380007859,
+      "mode": "hybrid_rerank",
+      "query_id": "rq17",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 94.33990500110667,
+      "mode": "lexical",
+      "query_id": "rq18",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 113.07484900316922,
+      "mode": "semantic",
+      "query_id": "rq18",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 173.1021449995751,
+      "mode": "hybrid",
+      "query_id": "rq18",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "evidence": {
+        "mrr": null,
+        "ndcg": null,
+        "precision": 0.0,
+        "recall": null
+      },
+      "judged_card_positives": 0,
+      "judged_evidence_positives": 0,
+      "latency_ms": 550.3891020016454,
+      "mode": "hybrid_rerank",
+      "query_id": "rq18",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 4,
+      "judged_evidence_positives": 4,
+      "latency_ms": 88.48651600055746,
+      "mode": "lexical",
+      "query_id": "rq19",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.8018579840100388,
+        "precision": 0.6,
+        "recall": 0.75
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.8018579840100388,
+        "precision": 0.6,
+        "recall": 0.75
+      },
+      "judged_card_positives": 4,
+      "judged_evidence_positives": 4,
+      "latency_ms": 88.37956000206759,
+      "mode": "semantic",
+      "query_id": "rq19",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 0.821621226472388,
+        "precision": 0.4,
+        "recall": 0.5
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 0.821621226472388,
+        "precision": 0.4,
+        "recall": 0.5
+      },
+      "judged_card_positives": 4,
+      "judged_evidence_positives": 4,
+      "latency_ms": 109.28288000286557,
+      "mode": "hybrid",
+      "query_id": "rq19",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 4,
+      "judged_evidence_positives": 4,
+      "latency_ms": 472.3816660007287,
+      "mode": "hybrid_rerank",
+      "query_id": "rq19",
+      "returned": 0
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 67.25607699991087,
+      "mode": "lexical",
+      "query_id": "rq20",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "evidence": {
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 73.4776490025979,
+      "mode": "semantic",
+      "query_id": "rq20",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 119.1657720009971,
+      "mode": "hybrid",
+      "query_id": "rq20",
+      "returned": 5
+    },
+    {
+      "card": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "evidence": {
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "judged_card_positives": 2,
+      "judged_evidence_positives": 2,
+      "latency_ms": 382.34059299793444,
+      "mode": "hybrid_rerank",
+      "query_id": "rq20",
+      "returned": 0
+    }
+  ],
+  "pool_sha256": "b546a95092f9d6ca05361ba7c6a298e5565779258d9c6883cb2168963c5cbb83",
+  "positive_query_count": 17,
+  "queries": 20,
+  "release_gate_eligible": false,
+  "review_original_corpus_version": "kb-v46",
+  "review_zip_sha256": "9bcc7cbbe9ec663332a603beecdbcd42726481e80c375cd3b0e8f3668c47dd79",
+  "status": "PROVISIONAL_AI_ASSISTED_NOT_HUMAN_APPROVED"
+}

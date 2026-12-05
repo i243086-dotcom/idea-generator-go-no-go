@@ -92,3 +92,10 @@ eligible chunks and only 27 above the unchanged raw-logit cutoff -6; 11 queries 
 This is a fill-rate diagnosis, not Recall/MRR or a basis to lower the cutoff. See
 `docs/evidence/phase2/member1/retrieval-quality-investigation.json`. The separate Kubernetes
 instance has 1,717 cards and its own corpus version; do not mix it into the frozen benchmark.
+
+The coordinator subsequently authorized a **provisional AI-assisted** evaluation on the frozen
+kb-v50 80-run result lists and two-pass AI grades. `scripts/provisional_retrieval_eval.py` validates
+ZIP manifest, exact corpus IDs, queries/filters and ordered results, then applies Member2's metric
+formulas. `docs/evidence/phase2/member1/PROVISIONAL_RETRIEVAL_EVALUATION.md` gives actual comparison
+tables, per-query artifacts and observed latency. Its reference JSON deliberately has no approved
+floors or human identity and is ineligible for the mandatory `--release` baseline gate.
