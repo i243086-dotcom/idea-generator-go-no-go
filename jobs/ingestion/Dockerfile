@@ -9,6 +9,7 @@ RUN python scripts/prepare_rag_models.py --output /models
 
 FROM python:3.12.10-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 RAG_MODEL_DIR=/opt/models
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false
 WORKDIR /app
 RUN groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 --no-create-home app \
     && mkdir -p /var/lib/ingestion && chown 10001:10001 /var/lib/ingestion

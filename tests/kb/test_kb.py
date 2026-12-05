@@ -117,12 +117,20 @@ def test_real_embeddings_idempotent_and_canonical_citation_ids(populated):
     assert repeated.corpus_version == original.corpus_version
     duplicate = card(
         "syndicated",
-        records[0].card.text,
+        "A separately written source description of the same homework planning product",
         "hackernews",
         "http://www.planner.example.invalid/?utm_source=mirror",
     )
     report = ingest(IngestRequest(run_id="synthetic_cross_source", cards=[duplicate]), db, models)
     assert report.duplicates == 1 and report.added == 0
+    alias_repeat = ingest(
+        IngestRequest(run_id="synthetic_alias_repeat", cards=[duplicate]), db, models
+    )
+    assert alias_repeat.updated == 0 and alias_repeat.duplicates == 1
+    primary_repeat = ingest(
+        IngestRequest(run_id="synthetic_primary_repeat", cards=records), db, models
+    )
+    assert primary_repeat.updated == 0 and primary_repeat.duplicates == 3
     text = records[0].card.text
     expected = "synthetic_planner#c" + hashlib.sha256(text.encode()).hexdigest()[:20]
     with db.connect() as connection:

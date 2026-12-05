@@ -102,10 +102,19 @@ def ingest(request: IngestRequest, engine: Engine, models: Models) -> IngestionR
                     ),
                     {"source": provenance.source, "source_id": provenance.source_id},
                 ).scalar_one_or_none()
-                collision = db.execute(
-                    text("SELECT id FROM kb.cards WHERE canonical_url=:url OR content_hash=:hash"),
-                    {"url": url, "hash": content_hash},
-                ).scalar_one_or_none()
+                collisions = (
+                    db.execute(
+                        text(
+                            "SELECT id FROM kb.cards WHERE canonical_url=:url OR content_hash=:hash"
+                        ),
+                        {"url": url, "hash": content_hash},
+                    )
+                    .scalars()
+                    .all()
+                )
+                if len(collisions) > 1:
+                    raise ValueError("conflicting_duplicate_identifiers")
+                collision = collisions[0] if collisions else None
                 if not collision and not identity:
                     current = tokens(body)
                     collision = next(
@@ -118,16 +127,23 @@ def ingest(request: IngestRequest, engine: Engine, models: Models) -> IngestionR
                         None,
                     )
                 target = identity or collision or card.id
+                primary = (
+                    db.execute(
+                        text("SELECT source,source_id,content_hash FROM kb.cards WHERE id=:id"),
+                        {"id": identity},
+                    ).one()
+                    if identity
+                    else None
+                )
+                alias = bool(
+                    primary
+                    and (primary[0], primary[1]) != (provenance.source, provenance.source_id)
+                )
                 if (
-                    collision
+                    alias
+                    or collision
                     and collision != identity
-                    or (
-                        identity
-                        and db.execute(
-                            text("SELECT content_hash FROM kb.cards WHERE id=:id"), {"id": identity}
-                        ).scalar_one()
-                        == content_hash
-                    )
+                    or (identity and primary and primary[2] == content_hash)
                 ):
                     counts["duplicates"] += 1
                     db.execute(
