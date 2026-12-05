@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import os
@@ -9,7 +10,7 @@ import re
 import sqlite3
 import time
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager, suppress
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -21,13 +22,35 @@ from fastapi import Depends, FastAPI, Request
 
 from schemas import FetchRequest, FetchResponse, TraceRecord
 from services.common.http import ServiceError, install_errors
+from services.common.sqlite_health import writable
 from services.tools import security
 from services.tools.robots import allowed as robots_allowed
 
 TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN", "")
 STORE = Path(os.environ.get("TOOLS_STORE", ".runtime/tools/state.sqlite3"))
 UA = "IdeaGeneratorAcademic/2.0 (+https://github.com/i243086-dotcom/idea-generator-go-no-go)"
-app = FastAPI(title="M5 controlled tools", docs_url=None, redoc_url=None)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> Any:
+    async def drain() -> None:
+        while True:
+            try:
+                await asyncio.to_thread(flush_traces)
+            except (OSError, sqlite3.Error):
+                pass  # Durable outbox is retained; storage readiness reports errors.
+            await asyncio.sleep(5)
+
+    worker = asyncio.create_task(drain())
+    try:
+        yield
+    finally:
+        worker.cancel()
+        with suppress(asyncio.CancelledError):
+            await worker
+
+
+app = FastAPI(title="M5 controlled tools", docs_url=None, redoc_url=None, lifespan=lifespan)
 install_errors(app)
 
 
@@ -39,7 +62,8 @@ def connection() -> Iterator[sqlite3.Connection]:
     db.executescript("""CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, expires REAL, data TEXT);
       CREATE TABLE IF NOT EXISTS rate (source TEXT PRIMARY KEY, next_request REAL);
       CREATE TABLE IF NOT EXISTS outbox (key TEXT PRIMARY KEY, data TEXT);
-      CREATE TABLE IF NOT EXISTS seen (key TEXT PRIMARY KEY);""")
+      CREATE TABLE IF NOT EXISTS seen (key TEXT PRIMARY KEY);
+      CREATE TABLE IF NOT EXISTS step_fingerprints (key TEXT PRIMARY KEY,hash TEXT NOT NULL);""")
     try:
         with db:
             yield db
@@ -250,6 +274,23 @@ def fetch(item: FetchRequest) -> FetchResponse:
     failure = None
     try:
         url, headers, body, interval = connector(item)
+        identity = item.run_id + ":" + str(item.step_id)
+        fingerprint = hashlib.sha256(
+            json.dumps(item.model_dump(mode="json"), sort_keys=True).encode()
+        ).hexdigest()
+        with connection() as db:
+            db.execute(
+                "INSERT OR IGNORE INTO step_fingerprints VALUES(?,?)", (identity, fingerprint)
+            )
+            if (
+                db.execute(
+                    "SELECT hash FROM step_fingerprints WHERE key=?", (identity,)
+                ).fetchone()[0]
+                != fingerprint
+            ):
+                raise ServiceError(
+                    409, "tool_step_conflict", "Tool step identity already has different input"
+                )
         security.validate_url(url)
         key = hashlib.sha256((url + str(body)).encode()).hexdigest()
         cached = get_cache(key)
@@ -353,6 +394,7 @@ def ready() -> dict[str, str]:
     try:
         if len(TOKEN) < 32:
             raise ValueError("Unconfigured authentication")
+        writable(STORE)
         with connection() as db:
             if db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise ValueError("Storage integrity")

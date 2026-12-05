@@ -20,6 +20,7 @@ from fastapi import Depends, FastAPI, Request
 
 from schemas import GapRecord, MonthlyCount, NicheResult, TrendResponse
 from services.common.http import ServiceError, install_errors
+from services.common.sqlite_health import writable
 
 TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN", "")
 KB_URL = os.environ.get("KB_URL", "http://kb:8000").rstrip("/")
@@ -286,10 +287,10 @@ def ready() -> dict[str, str]:
     if len(TOKEN) < 32:
         raise ServiceError(503, "analyst_not_ready", "Authentication unavailable", True)
     try:
-        STORE.parent.mkdir(parents=True, exist_ok=True)
+        writable(STORE)
         with httpx.Client(timeout=5, trust_env=False) as http:
             http.get(KB_URL + "/ready").raise_for_status()
-    except (OSError, httpx.HTTPError):
+    except (OSError, sqlite3.Error, ValueError, httpx.HTTPError):
         raise ServiceError(
             503, "analyst_not_ready", "Knowledge-base dependency unavailable", True
         ) from None

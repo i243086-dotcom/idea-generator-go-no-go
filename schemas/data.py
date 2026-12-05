@@ -193,7 +193,7 @@ class SearchResponse(Contract):
     latency_ms: Nonnegative
     embedding_version: ShortText
     reranker_version: ShortText
-    retrieval_version: ShortText = "hybrid-rrf-v1"
+    retrieval_version: ShortText = "hybrid-rrf-v2"
     insufficient_reason: Text | None = None
 
 

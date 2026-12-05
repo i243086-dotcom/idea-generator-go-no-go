@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -111,7 +112,7 @@ def candidates(request: SearchRequest) -> list[dict[str, Any]]:
     selected = "ch.evidence_id,ch.card_id,ch.quote,c.source,c.data,c.provenance,c.published_at,c.niche_tags"
     lexical = []
     semantic = []
-    params["query"] = request.query
+    params["query"] = " OR ".join(re.findall(r"\w+", request.query)[:40])
     with database().connect() as db:
         if request.mode != "semantic":
             lexical = [
@@ -179,7 +180,7 @@ def search(request: SearchRequest) -> SearchResponse:
         "corpus": corpus.corpus_version,
         "embedding": models.version("embedding"),
         "reranker": models.version("reranker"),
-        "retrieval": "hybrid-rrf-v1",
+        "retrieval": "hybrid-rrf-v2",
     }
     key = (
         "retrieval:p2:" + hashlib.sha256(json.dumps(key_data, sort_keys=True).encode()).hexdigest()

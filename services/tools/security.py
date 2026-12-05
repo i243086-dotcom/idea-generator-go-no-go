@@ -56,7 +56,10 @@ def validate_url(url: str) -> tuple[str, str]:
 
 def public_addresses(host: str) -> list[str]:
     records = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
-    addresses = sorted({str(item[4][0]) for item in records})
+    addresses = sorted(
+        {str(item[4][0]) for item in records},
+        key=lambda value: (ipaddress.ip_address(value).version != 4, value),
+    )
     if not addresses or any(not ipaddress.ip_address(address).is_global for address in addresses):
         raise ServiceError(403, "unsafe_dns", "Source DNS resolved to a non-public address")
     return addresses
@@ -106,12 +109,18 @@ def request(
                 continue
             if metadata.get("content-encoding", "identity").lower() != "identity":
                 raise ServiceError(502, "compressed_source", "Unexpected encoded source response")
-            if int(metadata.get("content-length", "0")) > max_bytes:
+            try:
+                declared_length=int(metadata.get('content-length','0'))
+            except ValueError:
+                raise ServiceError(502,'invalid_source_headers','Source sent an invalid content length',True) from None
+            if declared_length > max_bytes:
                 raise ServiceError(502, "source_too_large", "Source response exceeds allowed size")
             data = response.read(max_bytes + 1)
             if len(data) > max_bytes:
                 raise ServiceError(502, "source_too_large", "Source response exceeds allowed size")
             return status, metadata, data
+        except http.client.HTTPException:
+            raise ServiceError(502,'source_transport_error','Source HTTP transport failed',True) from None
         finally:
             connection.close()
     raise ServiceError(403, "unsafe_redirect", "Source redirect limit exceeded")

@@ -23,6 +23,7 @@ from schemas import (
     SourceProvenance,
 )
 from services.common.http import ServiceError, install_errors
+from services.common.sqlite_health import writable
 
 TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN", "")
 TOOLS_URL = os.environ.get("TOOLS_URL", "http://tools:8000").rstrip("/")
@@ -249,7 +250,11 @@ def scout(item: ScoutRequest) -> ScoutResult:
             )
         else:
             response = fetch(
-                http, item, "producthunt_posts", {"after": item.cursor, "limit": min(item.limit,20)}, 0
+                http,
+                item,
+                "producthunt_posts",
+                {"after": item.cursor, "limit": min(item.limit, 20)},
+                0,
             )
             try:
                 posts = cast(dict[str, Any], response.data)["data"]["posts"]
@@ -293,10 +298,10 @@ def ready() -> dict[str, str]:
     if len(TOKEN) < 32:
         raise ServiceError(503, "scouts_not_ready", "Authentication unavailable", True)
     try:
-        STORE.parent.mkdir(parents=True, exist_ok=True)
+        writable(STORE)
         with httpx.Client(timeout=5, trust_env=False) as http:
             http.get(TOOLS_URL + "/ready").raise_for_status()
-    except (OSError, httpx.HTTPError):
+    except (OSError, sqlite3.Error, ValueError, httpx.HTTPError):
         raise ServiceError(
             503, "scouts_not_ready", "Tool dependency/storage unavailable", True
         ) from None

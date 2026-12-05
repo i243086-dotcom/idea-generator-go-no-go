@@ -1,0 +1,107 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "CronJob",
+  "metadata": {
+    "name": "scout-producthunt",
+    "namespace": "idea-validator"
+  },
+  "spec": {
+    "schedule": "20 2 * * *",
+    "timeZone": "Etc/UTC",
+    "concurrencyPolicy": "Forbid",
+    "successfulJobsHistoryLimit": 2,
+    "failedJobsHistoryLimit": 2,
+    "jobTemplate": {
+      "spec": {
+        "backoffLimit": 0,
+        "activeDeadlineSeconds": 600,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "ingestion"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "restartPolicy": "Never",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "fsGroup": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "ingestion",
+                "image": "idea-ingestion:p2-dev",
+                "imagePullPolicy": "Never",
+                "args": [
+                  "--source",
+                  "producthunt",
+                  "--max-batches",
+                  "1",
+                  "--limit",
+                  "20"
+                ],
+                "env": [
+                  {
+                    "name": "INTERNAL_SERVICE_TOKEN",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "app-secrets",
+                        "key": "INTERNAL_SERVICE_TOKEN"
+                      }
+                    }
+                  },
+                  {
+                    "name": "KB_URL",
+                    "value": "http://kb:8000"
+                  },
+                  {
+                    "name": "SCOUTS_URL",
+                    "value": "http://scouts:8000"
+                  }
+                ],
+                "volumeMounts": [
+                  {
+                    "name": "data",
+                    "mountPath": "/var/lib/ingestion"
+                  }
+                ],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "cpu": "1000m",
+                    "memory": "768Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "data",
+                "persistentVolumeClaim": {
+                  "claimName": "ingestion-data"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

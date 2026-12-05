@@ -303,7 +303,7 @@
       "type": "array"
     },
     "retrieval_version": {
-      "default": "hybrid-rrf-v1",
+      "default": "hybrid-rrf-v2",
       "maxLength": 256,
       "minLength": 1,
       "title": "Retrieval Version",

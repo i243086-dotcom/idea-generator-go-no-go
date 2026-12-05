@@ -45,7 +45,9 @@ async def step(
     failure = None
     result = None
     try:
-        journal.emit(run.run_id, "tool_call", {"tool": tool, "step_id": number}, key="tool:"+str(number))
+        journal.emit(
+            run.run_id, "tool_call", {"tool": tool, "step_id": number}, key="tool:" + str(number)
+        )
         response = await orchestration.call(
             http, "POST", url, json=payload.model_dump(mode="json"), retry_safe=True
         )
@@ -95,7 +97,11 @@ async def step(
             cache_hit=bool(isinstance(result, SearchResponse) and result.cache_hit),
             error=failure,
             ts=datetime.now(timezone.utc),
-            versions={"retrieval": "hybrid-rrf-v1"},
+            versions={
+                "retrieval": result.retrieval_version
+                if isinstance(result, SearchResponse)
+                else "bounded-tools-v1"
+            },
         )
         if result is not None:
             journal.save_tool_result(trace, result.model_dump_json())
