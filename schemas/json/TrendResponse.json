@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "GapRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "interpretation": {
+          "enum": [
+            "observed_request",
+            "coverage_gap"
+          ],
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "limitation": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Limitation",
+          "type": "string"
+        },
+        "source_urls": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Source Urls",
+          "type": "array"
+        }
+      },
+      "required": [
+        "description",
+        "evidence_ids",
+        "source_urls",
+        "interpretation",
+        "limitation"
+      ],
+      "title": "GapRecord",
+      "type": "object"
+    },
+    "MonthlyCount": {
+      "additionalProperties": false,
+      "properties": {
+        "launches": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Launches"
+        },
+        "mentions": {
+          "minimum": 0,
+          "title": "Mentions",
+          "type": "integer"
+        },
+        "month": {
+          "pattern": "^\\d{4}-\\d{2}$",
+          "title": "Month",
+          "type": "string"
+        }
+      },
+      "required": [
+        "month",
+        "mentions",
+        "launches"
+      ],
+      "title": "MonthlyCount",
+      "type": "object"
+    },
+    "NicheResult": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "ge": 0,
+          "le": 1,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/GapRecord"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "member_card_ids": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "type": "string"
+          },
+          "maxItems": 10000,
+          "title": "Member Card Ids",
+          "type": "array"
+        },
+        "monthly": {
+          "items": {
+            "$ref": "#/$defs/MonthlyCount"
+          },
+          "title": "Monthly",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        },
+        "trend": {
+          "enum": [
+            "rising",
+            "flat",
+            "saturated",
+            "insufficient_data"
+          ],
+          "title": "Trend",
+          "type": "string"
+        },
+        "trend_slope": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trend Slope"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "size",
+        "monthly",
+        "trend",
+        "trend_slope",
+        "confidence",
+        "evidence_ids",
+        "gaps",
+        "limitations"
+      ],
+      "title": "NicheResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "algorithm_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Algorithm Version",
+      "type": "string"
+    },
+    "corpus_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "niches": {
+      "items": {
+        "$ref": "#/$defs/NicheResult"
+      },
+      "title": "Niches",
+      "type": "array"
+    }
+  },
+  "required": [
+    "corpus_version",
+    "algorithm_version",
+    "niches",
+    "generated_at"
+  ],
+  "title": "TrendResponse",
+  "type": "object"
+}

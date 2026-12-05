@@ -1,0 +1,13 @@
+{
+  "version": "retrieval-fixture-v1",
+  "scope": "Three explicitly synthetic regression queries; not the human 1500-card benchmark",
+  "k": 1,
+  "query_count": 3,
+  "minimums": {
+    "lexical": {"card_recall": 1.0, "card_mrr": 1.0},
+    "semantic": {"card_recall": 1.0, "card_mrr": 1.0},
+    "hybrid": {"card_recall": 1.0, "card_mrr": 1.0},
+    "reranked": {"card_recall": 1.0, "card_mrr": 1.0}
+  },
+  "review": "Code thresholds proposed for personal PR review; no human full-corpus baseline approval claimed"
+}

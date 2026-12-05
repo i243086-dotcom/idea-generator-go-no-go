@@ -126,3 +126,15 @@ The compatibility domain classes remain only for preserved tests. Unknown/missin
 abstentions; M11 alone determines the thin workflow's INSUFFICIENT_EVIDENCE result. What-if is a
 hypothetical score-change calculation, not a claim of new evidence or actual model rescoring.
 See decisions 004/005 and the completion handoff for persistence and single-node limitations.
+
+## Implemented Phase2 additive contracts
+
+Canonical definitions: schemas/data.py, re-exported schemas/__init__.py, generated schemas/json.
+See P2_RETRIEVAL.md. Authenticated M5 POST/fetch uses named connector operations only; no unrestricted URL.
+M4 POST/scout -> ScoutResult. M6 POST/ingest -> IngestionRun, POST/search -> SearchResponse,
+GET/stats -> CorpusStats, GET/internal/inventory -> CorpusInventory, GET/internal/cards paginated,
+POST/internal/niches -> version-checked NicheIndexRequest. M7 GET/niches -> TrendResponse.
+M3 GET/internal/runs/{id}/evidence checks M2 ownership and returns its durable SearchResponse;
+M1 GET/runs/{id}/evidence verifies browser authentication and forwards trusted user identity internally.
+RedisTTL300 version-aware keys are not authoritative. Public evidence is actual stored untrusted text;
+retrieval scores are never scoring-dimension values. All six Phase2 dimensions legitimately abstain.

@@ -1,0 +1,12 @@
+{
+  "service": "ui",
+  "image": "idea-ui:4293687",
+  "scope": "isolated startup",
+  "readiness_scope": "dependencies deliberately unavailable",
+  "probe_transport": "real HTTP on container loopback",
+  "health_status": 200,
+  "uid": "101",
+  "ready_status": 200,
+  "result": "passed startup; readiness dependency integration not asserted",
+  "logs": "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration\n/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh\n10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)\n/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh\n/docker-entrypoint.sh: Configuration complete; ready for start up\n2026/12/05 12:03:37 [notice] 1#1: using the \"epoll\" event method\n2026/12/05 12:03:37 [notice] 1#1: nginx/1.28.2\n2026/12/05 12:03:37 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) \n2026/12/05 12:03:37 [notice] 1#1: OS: Linux 6.18.58.1-microsoft-standard-WSL2\n2026/12/05 12:03:37 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576\n2026/12/05 12:03:37 [notice] 1#1: start worker processes\n2026/12/05 12:03:37 [notice] 1#1: start worker process 21\n2026/12/05 12:03:37 [notice] 1#1: start worker process 22\n2026/12/05 12:03:37 [notice] 1#1: start worker process 23\n2026/12/05 12:03:37 [notice] 1#1: start worker process 24\n2026/12/05 12:03:37 [notice] 1#1: start worker process 25\n2026/12/05 12:03:37 [notice] 1#1: start worker process 26\n2026/12/05 12:03:37 [notice] 1#1: start worker process 27\n2026/12/05 12:03:37 [notice] 1#1: start worker process 28\n"
+}
