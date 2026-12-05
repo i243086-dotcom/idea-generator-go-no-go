@@ -1,11 +1,13 @@
 """Actual PostgreSQL/vector/model integration on an owned disposable DB; fixtures synthetic."""
 
 import hashlib
+import json
 import os
 import subprocess
 import sys
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 
 import psycopg
 import pytest
@@ -280,3 +282,79 @@ def test_auth_readiness_and_niche_indexing(client):
         ).status_code
         == 409
     )
+
+
+def test_versioned_fixture_metric_gate_with_real_models_and_reviewed_harness(client):
+    """Actual model/DB fixture metrics, explicitly separate from the pending human benchmark."""
+    from eval.retrieval.harness import Corpus, Dataset, Retrieved, evaluate
+
+    thresholds = json.loads(Path("config/retrieval-fixture-thresholds-v1.json").read_text())
+    corpus = Corpus.model_validate(client.get("/internal/inventory").json())
+    examples = [
+        ("planner", "organize student homework and study deadlines"),
+        ("backup", "restore postgres data after a database failure"),
+        ("accessibility", "check keyboard navigation for people using a screen reader"),
+    ]
+    dataset = Dataset.model_validate(
+        {
+            "format_version": "retrieval-eval-v1",
+            "dataset_version": thresholds["version"],
+            "corpus_version": corpus.corpus_version,
+            "provenance": "synthetic_test_only",
+            "queries": [
+                {
+                    "query_id": key,
+                    "query": query,
+                    "category": "synthetic_regression",
+                    "expected_card_ids": ["synthetic_" + key],
+                    "expected_evidence_ids": [],
+                    "judgments": [
+                        {
+                            "target": "card",
+                            "id": "synthetic_" + key,
+                            "relevance": 3,
+                            "notes": "Exact described capability in explicitly synthetic fixture",
+                        }
+                    ],
+                    "judgment_notes": "Automated fixture ground truth; not human relevance judgments",
+                    "author": "AI-authored synthetic test fixture",
+                    "reviewer": "Automated fixture assertions; no human benchmark review",
+                    "verification_status": "verified",
+                }
+                for key, query in examples
+            ],
+        }
+    )
+
+    def adapter(query, mode, k):
+        response = client.post(
+            "/search",
+            json={
+                "query": query.query,
+                "top_k": k,
+                "mode": "hybrid_rerank" if mode == "reranked" else mode,
+            },
+        )
+        assert response.status_code == 200
+        body = response.json()
+        return Retrieved.model_validate(
+            {
+                "corpus_version": body["corpus"]["corpus_version"],
+                "hits": [
+                    {
+                        "card_id": item["evidence"]["card_id"],
+                        "evidence_id": item["evidence"]["evidence_id"],
+                    }
+                    for item in body["results"]
+                ],
+            }
+        )
+
+    report = evaluate(dataset, corpus, adapter, list(thresholds["minimums"]), thresholds["k"])
+    artifact = Path(".runtime/ci/retrieval-fixture-metrics.json")
+    artifact.parent.mkdir(parents=True, exist_ok=True)
+    artifact.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    assert report["query_count"] == thresholds["query_count"]
+    for mode, minimums in thresholds["minimums"].items():
+        for metric, floor in minimums.items():
+            assert report["aggregate"][mode][metric] >= floor, (mode, metric, report)

@@ -430,7 +430,7 @@
           "if": "${{ always() }}",
           "with": {
             "name": "retrieval-fixture-results",
-            "path": ".runtime/ci/retrieval-fixture.xml",
+            "path": ".runtime/ci/retrieval-fixture.xml\n.runtime/ci/retrieval-fixture-metrics.json",
             "include-hidden-files": true
           }
         }

@@ -19,6 +19,7 @@ CI_SCRIPTS = {
     "retrieval_adapter.py",
     "deploy_p2.py",
     "init_p2_env.py",
+    "test_local.py",
 }
 
 
