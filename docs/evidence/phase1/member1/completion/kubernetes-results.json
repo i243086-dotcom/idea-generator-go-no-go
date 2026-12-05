@@ -1,14 +1,27 @@
 {
+
   "mode": "kubernetes",
+
   "transport": "Actual deployment HTTP; no doubles",
+
   "result": "PASS",
+
   "registration_login_profile_versions": "PASS",
+
   "actual_m2_m3_m11_m13_workflow": "PASS",
+
   "verdict": "INSUFFICIENT_EVIDENCE",
+
   "numerical_score": null,
+
   "sse_event_count": 4,
+
   "trace_count": 1,
+
   "decision_latency_ms": 533.04,
+
   "idempotency_authentication_ownership": "PASS",
+
   "profile_run_verdict_trace_and_sse_survive_restart": "PASS"
+
 }

@@ -72,4 +72,4 @@ settings screenshot, the administrator can open Settings → Branches → main �
 
 Save in this directory with the captions above and keep secrets/private account details out of frame.
 No human action remains to enable protection; these authenticated UI captures are the remaining
-assignment-evidence action. Local handoff/documentation changes have not been published.
+assignment-evidence action. These preserved documentation/evidence files are now included in successor PR10; no configuration change was needed during completion.

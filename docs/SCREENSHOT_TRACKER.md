@@ -50,3 +50,5 @@ eight-pod subset with durable volumes/default-deny policies.” Never show Secre
 For successor CI: open its actual successful Actions run after it finishes and capture the checks
 to screenshots/successor-actions.png, caption “Expanded six-service Phase1 CI at the recorded SHA.”
 No terminal/CI screenshot is claimed until actually captured.
+
+CAPTURED and visually inspected: completion/screenshots/successor-actions.png, actual successful public run47409970866 at a1ae518, six-image matrix and aggregate visible. This supersedes the pending CI capture instruction above; authenticated settings/terminal captures remain human actions where listed.

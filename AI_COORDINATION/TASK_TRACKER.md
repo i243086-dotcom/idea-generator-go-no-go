@@ -36,7 +36,7 @@ Verified repository facts: PR #2 merged as f6d4537 and PR #3 merged as b08e944; 
 
 | Task ID | Owner | Dependencies | Status | Branch | Issue | PR |
 |---|---|---|---|---|---|---|
-| P1-COMPLETION | Member1 (explicit coordinator takeover) | Member2 stopped c458b10; PR8 peer-approved/merged a2fbb63; main integrated | VERIFIED (local implementation/integration; human review pending) | feat/p1-completion | [9](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/9) | Publication recorded in completion handoff |
+| P1-COMPLETION | Member1 (explicit coordinator takeover) | Member2 stopped c458b10; PR8 peer-approved/merged a2fbb63; main integrated | VERIFIED (local implementation/integration; human review pending) | feat/p1-completion | [9](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/9) | [10](https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/10) —15 checks pass at a1ae518; later docs tip checked separately |
 | P1-CI-CORRECTION | Member1 | PR5 merged | VERIFIED (peer-approved/merged PR8) | fix/p1-ci-coverage |7|8|
 | P1-BRANCH-PROTECTION | Member1, administrator authorized | PR8 merged | VERIFIED (API) | Preserved in successor | Not separately created | Successor includes sanitized evidence |
 

@@ -2,7 +2,7 @@
 
 Consolidated Phase1 draft. Current verified results and attribution are in [the completion fragment](fragments/P1-COMPLETION.md). Human review/final PDF consolidation remain pending; original member fragments are historical contributions.
 
-CS4032; Syed Ayaan Haider 24i-3086 and Shaheer Shoaib 24i-3064. Draft only, 4 December 2026 (Asia/Karachi). Final PDF must be at most 10 pages excluding screenshots. Exactly the eight required report sections follow; all unmeasured content is pending.
+CS4032; Syed Ayaan Haider 24i-3086 and Shaheer Shoaib 24i-3064. Draft only, 5 December 2026 (Asia/Karachi). Final PDF must be at most 10 pages excluding screenshots. Exactly the eight required report sections follow; all unmeasured content is pending.
 
 ## 1. summary and changes from the architecture above
 

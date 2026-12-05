@@ -1,0 +1,7 @@
+{
+  "configured_secret_value_matches": [],
+  "disallowed_visible_files": [],
+  "private_key_headers_found": false,
+  "original_requirements": "locally accessible/ignored; foundation checked",
+  "scope": "Git-visible project files; heuristic/configured-secret scan, not a full security audit"
+}

@@ -31,3 +31,15 @@ the current corrected implementation. Full private command ledgers remain .runti
 
 Reproduction commands: COMMANDS.md. Final PR/latest online CI are recorded in the completion handoff.
 Human review is required; no agent approval/merge or Phase 2 work.
+
+Published successor PR10; all15 checks passed at a1ae518 (Actions run47409970866). ci-verified.json and ci-native-results.json come from actual API/artifact readback. Actual green run screenshot is screenshots/successor-actions.png. Later documentation-tip checks are verified separately before the final response.
+
+Post-shutdown continuation,5 December2026: preserved the existing dirty documentation/evidence
+checkpoint and PR10. Started installed Docker Desktop29.9.2, restored existing Compose services
+with IMAGE_TAG783ee38, and allowed the preserved kind cluster to recover. All8 Compose services
+healthy and all8 running project pods Ready. No database, volume, cluster or unrelated container
+was deleted/reset. Repeated actual Compose/Kubernetes workflow+ownership+restart/replay probes
+passed (post-shutdown-*.json); application code unchanged, so prior full suite/build results retained.
+Fixed shareable evidence UTF8/LF encoding after Windows redirection; original outputs untouched.
+Foundation/local originals/whitespace checks passed. Latest documentation-tip CI is verified before
+the final response; human Member2 review/merge remains required. No Phase2.

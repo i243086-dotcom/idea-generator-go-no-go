@@ -1,0 +1,19 @@
+{
+  "unchanged": true,
+  "required_checks": [
+    "docker-verify",
+    "foundation-check",
+    "manifest-check",
+    "python-lint",
+    "python-tests",
+    "python-types",
+    "schema-check",
+    "ui-check"
+  ],
+  "strict": true,
+  "human_approval_count": 1,
+  "dismiss_stale_reviews": true,
+  "enforce_admins": true,
+  "allow_force_pushes": false,
+  "allow_deletions": false
+}

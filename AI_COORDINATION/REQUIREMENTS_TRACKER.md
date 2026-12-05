@@ -1,6 +1,6 @@
 # Requirements tracker
 
-Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both originals were read completely; they are not redistributed. Status values: NOT STARTED, IN PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED. Plans/proposals/placeholders do not satisfy functional requirements. The original table describes the earlier Member1 subset; the superseding scoped completion table below records current verification. Full-project full-module requirements remain IN PROGRESS where later work/integration is required. P0 and P1 artifact acceptance have separate rows.
+Traceability: Project = local Project.md; Guide = local Project_Guide.md. Both originals were read completely; they are not redistributed. Status values: NOT STARTED, IN PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED. Plans/proposals/placeholders do not satisfy functional requirements. The original table describes the earlier Member1 subset; the superseding scoped completion table below records current verification. Full-module requirements remain IN PROGRESS where later work/integration is required. P0 and P1 artifact acceptance have separate rows.
 
 | ID | Source | Owner member | Requirement / acceptance | Status | Evidence required / location |
 |---|---|---|---|---|---|

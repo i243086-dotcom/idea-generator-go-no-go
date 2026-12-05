@@ -51,7 +51,7 @@ All eight running project pods Ready.39 valid Kubernetes resources, server dry-r
 allowed internal calls and denied UI→profile/non-M5internet. No policy disabled or data deleted.
 Historical failed setup Jobs retained. Actual cgroup and Docker snapshots recorded; no capacity/SLO.
 
-Tested application/image revision:783ee38 (full SHA in Git). Later probe/docs changes do not alter
+Tested application/image revision: `783ee380932d0bfb8eddd178c20ea94c4605b9a4`. Later probe/docs changes do not alter
 these images. Reproducible commands and actual results: docs/evidence/phase1/member1/completion/.
 Private baseline/original/full logs: .runtime/p1-completion/. Original review ZIP unchanged in
 .runtime/share/pr6-a3e88e7-review.zip. Two genuine browser screenshots captured/visually inspected.
@@ -73,8 +73,29 @@ semester submission remain future tasks. No Phase2 implementation.
 
 ## Publication and human actions
 
-Successor PR and latest online checks: pending publication in this working update; will be replaced
-with actual URLs/results before final handoff. Request m-shaheer-shoaib's personal review. Keep PR6
+Successor PR: https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/10 .
+Published source/evidence revision: `a1ae5181f508d6f9eb166be8cb3dac531dd030e5`.
+All15 checks SUCCESS at that revision: foundation-check, python-lint, python-types, schema-check,
+python-tests, ui-check, manifest-check, service-inventory, six docker-build jobs and docker-verify.
+Phase1 run: https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866 .
+Foundation run: https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970893 .
+Actual logs confirm184 collected/184 passed,36 typed sources and39 valid resources. Downloaded
+python-test-results includes the actual native HTTP results/logs and184-case XML: zero skips/failures.
+Six startup artifacts retained. Genuine public green CI screenshot captured/visually inspected.
+This later documentation-only commit records those independently tested revisions; its own hash
+is in Git/PR10. Latest tip checks must also complete before review (final API snapshot saved locally).
+Main protection readback matches the prior API-verified configuration, including exactly eight
+required checks, strict up-to-date branches and human/admin protections; no setting was changed. Request m-shaheer-shoaib's personal review. Keep PR6
 open until the human confirms it may be closed as superseded. Human must review/approve/merge the
 successor under the existing eight mandatory checks and up-to-date protection. No self review or
 administrator bypass. Central coordinator decides acceptance and any subsequent phase.
+
+Post-shutdown continuation,5 December2026: preserved the existing dirty documentation/evidence
+checkpoint and PR10. Started installed Docker Desktop29.9.2, restored existing Compose services
+with IMAGE_TAG783ee38, and allowed the preserved kind cluster to recover. All8 Compose services
+healthy and all8 running project pods Ready. No database, volume, cluster or unrelated container
+was deleted/reset. Repeated actual Compose/Kubernetes workflow+ownership+restart/replay probes
+passed (post-shutdown-*.json); application code unchanged, so prior full suite/build results retained.
+Fixed shareable evidence UTF8/LF encoding after Windows redirection; original outputs untouched.
+Foundation/local originals/whitespace checks passed. Latest documentation-tip CI is verified before
+the final response; human Member2 review/merge remains required. No Phase2.

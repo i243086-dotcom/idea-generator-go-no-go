@@ -31,5 +31,4 @@ No credentials or authentication headers are stored. No protection permission/au
 
 Human actions: configuration complete. Capture the authenticated GitHub main-settings UI for the
 assignment using the exact instructions in evidence README; this browser has no logged-in Settings
-session. Local documentation can be published later through the normal reviewed PR workflow.
-Do not bypass review, change PR #6, begin full integration or start Phase 2.
+session. This historical protection task is complete. Its preserved documentation is now included in successor PR10. The coordinator subsequently authorized centralized Phase1 correction/full integration (P1-COMPLETION); no Phase2 or review bypass is authorized.

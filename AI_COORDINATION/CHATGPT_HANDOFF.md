@@ -4,7 +4,7 @@ Last updated: 5 December 2026 (Asia/Karachi).
 Current milestone: authorized centralized Phase 1 completion and real integration; human review pending.
 Overall project status: IN PROGRESS
 
-Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b08e944 is accepted for progression. Member 2 GitHub CLI installation is human-confirmed; its exact laptop version is not verified here. Member 2 Phase 0 report below is preserved as a historical snapshot; its former pending-PR/tool notes are superseded by this correction. P1 task reports: AI_COORDINATION/handoffs/P1-M1.md and P1-M2.md (when supplied). Full integrated P1 behavior is not verified and requires a separate human-authorized continuation.
+Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b08e944 is accepted for progression. Member 2 GitHub CLI installation is human-confirmed; its exact laptop version is not verified here. Member 2 Phase 0 report below is preserved as a historical snapshot; its former pending-PR/tool notes are superseded by this correction. P1 original task reports: AI_COORDINATION/handoffs/P1-M1.md and P1-M2.md. The original pre-integration reports are preserved; the subsequent explicit takeover authorized full integration, now verified in the completion handoff.
 
 ---
 
@@ -12,7 +12,7 @@ Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b0
 
 Current authoritative Phase1 report: [P1-COMPLETION](handoffs/P1-COMPLETION.md). The coordinator authorized takeover after Member2 stopped at c458b10 and authorized full integration. 184 backend/8 UI tests and actual native/Compose/Kubernetes thin workflow/restart checks pass locally. Member2 original commits/report are preserved; PR6 remains open. Earlier paragraphs and both Phase0 reports below are historical snapshots. Latest successor publication/CI is recorded in the completion handoff.
 
-Current Member 1 continuation: shared CI correction only, branch fix/p1-ci-coverage, issue #7.
+Historical Member 1 continuation (superseded by completion above): shared CI correction only, branch fix/p1-ci-coverage, issue #7.
 Detailed separate report: [P1-CI-CORRECTION](handoffs/P1-CI-CORRECTION.md). PR #5 is merged;
 reviewed PR #6 a3e88e7 received CHANGES REQUIRED. Expanded local checks expose its genuine
 lint/type/startup failures; no Member 2 source change or integrated behavior claimed. The private
@@ -138,3 +138,5 @@ historical snapshot; Member 2's independent section remains unchanged.
 - Phase0 accepted. Phase1 mandatory local implementation/integration checks pass; reviewed successor merge/coordinator acceptance pending.
 - The semester project remains incomplete: real corpus/RAG/scoring/training/Discover/advanced Ops/Jenkins/scans/final report and human signatures/submission are later requirements.
 - Current external dependency: human peer review/merge. No requested free-tool installation blocker remains.
+
+Publication: successor PR10 is open with Member2 personal review requested. Source/evidence a1ae518 has all15 checks SUCCESS; actual CI artifacts verify184 backend cases and real native integration. See completion handoff for run URLs, original-test limitations and final review actions. PR6 remains open/unmerged; no self approval or merge.

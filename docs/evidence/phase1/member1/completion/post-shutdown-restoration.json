@@ -1,0 +1,115 @@
+{
+  "verified_at_utc": "2026-12-05T06:58:09.477129+00:00",
+  "restored_existing_docker_desktop": "29.9.2; started installed application, no reinstall/data reset",
+  "image_revision": "783ee380932d0bfb8eddd178c20ea94c4605b9a4",
+  "compose": [
+    {
+      "service": "agentops",
+      "state": "running",
+      "health": "healthy",
+      "image": "idea-agentops:783ee38"
+    },
+    {
+      "service": "gateway",
+      "state": "running",
+      "health": "healthy",
+      "image": "idea-gateway:783ee38"
+    },
+    {
+      "service": "orchestrator",
+      "state": "running",
+      "health": "healthy",
+      "image": "idea-orchestrator:783ee38"
+    },
+    {
+      "service": "postgres",
+      "state": "running",
+      "health": "healthy",
+      "image": "pgvector/pgvector:0.8.0-pg17"
+    },
+    {
+      "service": "profile",
+      "state": "running",
+      "health": "healthy",
+      "image": "idea-profile:783ee38"
+    },
+    {
+      "service": "redis",
+      "state": "running",
+      "health": "healthy",
+      "image": "redis:7.4.3-alpine"
+    },
+    {
+      "service": "ui",
+      "state": "running",
+      "health": "healthy",
+      "image": "idea-ui:783ee38"
+    },
+    {
+      "service": "verdict",
+      "state": "running",
+      "health": "healthy",
+      "image": "idea-verdict:783ee38"
+    }
+  ],
+  "kubernetes": [
+    {
+      "pod": "agentops-6b48f5c4c6-2zs6d",
+      "ready": true,
+      "images": [
+        "idea-agentops:783ee38"
+      ]
+    },
+    {
+      "pod": "gateway-746989966d-pjcm9",
+      "ready": true,
+      "images": [
+        "idea-gateway:783ee38"
+      ]
+    },
+    {
+      "pod": "orchestrator-7c8959657b-j7sl5",
+      "ready": true,
+      "images": [
+        "idea-orchestrator:783ee38"
+      ]
+    },
+    {
+      "pod": "postgres-0",
+      "ready": true,
+      "images": [
+        "pgvector/pgvector:0.8.0-pg17"
+      ]
+    },
+    {
+      "pod": "profile-744d999855-xlcn9",
+      "ready": true,
+      "images": [
+        "idea-profile:783ee38"
+      ]
+    },
+    {
+      "pod": "redis-58b75cfc57-kgtbs",
+      "ready": true,
+      "images": [
+        "redis:7.4.3-alpine"
+      ]
+    },
+    {
+      "pod": "ui-76cff66cf6-jn24w",
+      "ready": true,
+      "images": [
+        "idea-ui:783ee38"
+      ]
+    },
+    {
+      "pod": "verdict-769d566dc4-n84k7",
+      "ready": true,
+      "images": [
+        "idea-verdict:783ee38"
+      ]
+    }
+  ],
+  "data_preservation": "Existing named volumes/PVCs and configuration retained; no down -v, cluster recreation or volume deletion",
+  "scope": "Only project containers restored; unrelated stopped containers were not started"
+}

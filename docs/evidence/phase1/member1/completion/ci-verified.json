@@ -1,0 +1,83 @@
+{
+  "source_revision": "a1ae5181f508d6f9eb166be8cb3dac531dd030e5",
+  "phase1_run": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866",
+  "phase1_jobs": [
+    {
+      "name": "python-lint",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310537999"
+    },
+    {
+      "name": "python-tests",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310538474"
+    },
+    {
+      "name": "schema-check",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310538497"
+    },
+    {
+      "name": "service-inventory",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310538511"
+    },
+    {
+      "name": "manifest-check",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310538544"
+    },
+    {
+      "name": "ui-check",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310538575"
+    },
+    {
+      "name": "python-types",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310538658"
+    },
+    {
+      "name": "docker-build (verdict)",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310615938"
+    },
+    {
+      "name": "docker-build (gateway)",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310615945"
+    },
+    {
+      "name": "docker-build (orchestrator)",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310615993"
+    },
+    {
+      "name": "docker-build (agentops)",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310615997"
+    },
+    {
+      "name": "docker-build (ui)",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310616005"
+    },
+    {
+      "name": "docker-build (profile)",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145310616023"
+    },
+    {
+      "name": "docker-verify",
+      "conclusion": "success",
+      "url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47409970866/job/145311056087"
+    }
+  ],
+  "foundation": "SUCCESS run47409970893",
+  "collected": 184,
+  "passed": 184,
+  "failed": 0,
+  "skipped": 0,
+  "typed_sources": 36,
+  "valid_manifests": 39
+}
