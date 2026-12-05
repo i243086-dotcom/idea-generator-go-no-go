@@ -1,0 +1,5 @@
+# Member 2 — retrieval query preparation
+
+Prepared 20 AI-assisted search-query drafts across problem (4), niche (3), competitor (3), customer segment (3), date filtering (3), source filtering (2) and ambiguous/low-evidence intent (2). Each draft records intent, prospective relevance criteria, filters and specific judgment guidance. Complete review set is eval/retrieval/QUERY_REVIEW.md. All human review, corpus versions and relevance labels remain pending; no handwritten benchmark or actual quality result is claimed.
+
+Reused existing evaluator/worksheet conventions without weakening verified Dataset validation. Draft validator intentionally rejects fabricated labels or approval states and prevents draft ingestion as a completed evaluation set. Actual verification: 22 evaluator/preparation tests passed; Ruff, strict mypy (7 files), schema exports, foundation and whitespace checks pass. Read-only canonical-contract inspection informs documented reranked/hybrid_rerank and date-filter mappings; Member 1 core services/deployment untouched. Genuine corpus retrieval, human inspection/judgment verification and baseline approval remain subsequent corpus-dependent steps.
