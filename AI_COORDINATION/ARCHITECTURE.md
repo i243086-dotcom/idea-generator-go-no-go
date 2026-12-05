@@ -125,3 +125,15 @@ resource snapshots are measured smoke observations, not throughput/latency capac
 
 Phase1 public challenge/what-if/history/Discover, budget approvals, real corpus/scorers/training,
 advanced AgenticOps, Jenkins/scans/HPA remain later work. Details/evidence in completion handoff.
+
+## Authorized Phase2 implementation (5 December2026)
+
+Member1 primary M4/M5/M6/M6i/M7 and M3/API/UI/platform integration; Member2 independent eval/retrieval
+and human benchmark review. This explicit coordinator task supersedes historical Phase1-only restrictions.
+Only M5 receives public443 runtime egress and ProductHunt token. M4 uses M5; M6i invokes M4/M6;
+M7 reads/indexes KB via authenticated APIs; M3 retrieves and persists unscored evidence with real traces.
+KB is an additive logical schema with its own Alembic chain and restricted kb_app role; M2 remains authoritative
+for application records. Models downloaded only during explicit build/import, pinned offline at runtime.
+See docs/P2_DATA_RAG.md and schemas/P2_RETRIEVAL.md for exact APIs/algorithms/cache/filter/version semantics.
+The actual repeat exposed and corrected alias overwrite; retained primary identities/content are protected.
+Human-reviewed full-corpus labels/metrics remain required; AI drafts/fixture checks are not that benchmark.

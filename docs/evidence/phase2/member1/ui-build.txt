@@ -1,0 +1,13 @@
+
+> idea-go-no-go-ui@0.1.0 build
+> tsc -b && vite build
+
+vite v6.3.5 building for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.31 kB
+dist/assets/index-Dse1hr4N.css    8.03 kB │ gzip:  2.66 kB
+dist/assets/index-DtLWhn7_.js   204.30 kB │ gzip: 64.36 kB
+✓ built in 4.91s

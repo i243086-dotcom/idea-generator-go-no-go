@@ -86,3 +86,5 @@ No browser-visible internal token; UI always uses the same-origin gateway proxy.
 Operational journal and trace PVCs require local filesystem locking (single-node deployment);
 PostgreSQL remains authoritative and Redis cache only. Details, actual tests/deployments and
 remaining future work: [completion handoff](AI_COORDINATION/handoffs/P1-COMPLETION.md).
+
+Phase2 operations, model pins, source permissions, acquisition and evaluation limitations: [data/RAG guide](docs/P2_DATA_RAG.md). Current task progress and verified versus pending scope: [P2-M1 handoff](AI_COORDINATION/handoffs/P2-M1.md).

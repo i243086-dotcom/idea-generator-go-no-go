@@ -1,0 +1,20 @@
+
+> idea-go-no-go-ui@0.1.0 test
+> vitest run
+
+
+ RUN  v3.1.3 D:/SCD_Project/idea-generator-go-no-go/services/ui
+
+ ✓ src/api.test.ts (2 tests) 34ms
+ ✓ src/EvidencePanel.test.tsx (2 tests) 366ms
+   ✓ actual-result evidence renderer > renders supplied citation/source and treats source markup as text  344ms
+ ✓ src/App.test.tsx (6 tests) 3755ms
+   ✓ student workspace > registers, saves a versioned profile and renders the returned abstention  1929ms
+   ✓ student workspace > handles authentication expiry without leaving a usable session  777ms
+   ✓ student workspace > shows actual service errors and permits retry  758ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  14:15:16
+   Duration  47.02s (transform 512ms, setup 37.89s, collect 4.10s, tests 4.16s, environment 70.81s, prepare 5.54s)
+

@@ -60,6 +60,9 @@ def test_dns_mixed_public_private_is_rejected(monkeypatch):
 
 def test_auth_allowed_fetch_cache_rate_and_poison(client, monkeypatch):
     calls = []
+    # A rate-window test must not depend on how long logging/SQLite takes under build load.
+    clock = [1_800_000_000.0]
+    monkeypatch.setattr(tools.time, "time", lambda: clock[0])
 
     def upstream(url, *args, **kwargs):
         calls.append(url)
@@ -91,8 +94,10 @@ def test_auth_allowed_fetch_cache_rate_and_poison(client, monkeypatch):
     assert cached["cache_hit"] and len(calls) == 2
     limited = client.post("/fetch", json=payload(parameters={"id": 8864}, step_id=12))
     assert limited.status_code == 429
+    clock[0] += 1
+    assert client.post("/fetch", json=payload(parameters={"id": 8864}, step_id=13)).status_code == 200
     assert client.get("/ready").status_code == 200
-    assert client.get("/metrics").json()["pending_traces"] == 3
+    assert client.get("/metrics").json()["pending_traces"] == 4
 
 
 def test_robots_block_body_bounds_and_invalid_parameters(client, monkeypatch):

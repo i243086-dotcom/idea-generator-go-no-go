@@ -1,0 +1,12 @@
+{
+  "service": "agentops",
+  "image": "idea-agentops:4293687",
+  "scope": "isolated startup",
+  "readiness_scope": "dependencies deliberately unavailable",
+  "probe_transport": "real HTTP on container loopback",
+  "health_status": 200,
+  "uid": "10001",
+  "ready_status": 200,
+  "result": "passed startup; readiness dependency integration not asserted",
+  "logs": "INFO:     Started server process [1]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\n"
+}

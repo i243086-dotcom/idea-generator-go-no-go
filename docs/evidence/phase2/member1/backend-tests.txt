@@ -1,0 +1,22 @@
+................................................No new upgrade operations detected.
+........................ [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+...........................................                              [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  <REPO>\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+.venv\Lib\site-packages\_pytest\cacheprovider.py:475
+  <REPO>\.venv\Lib\site-packages\_pytest\cacheprovider.py:475: PytestCacheWarning: could not create cache path <REPO>\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'D:\\SCD_Project\\idea-generator-go-no-go\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+.venv\Lib\site-packages\_pytest\stepwise.py:51
+  <REPO>\.venv\Lib\site-packages\_pytest\stepwise.py:51: PytestCacheWarning: could not create cache path <REPO>\.pytest_cache\v\cache\stepwise: [WinError 5] Access is denied: 'D:\\SCD_Project\\idea-generator-go-no-go\\.pytest_cache\\v\\cache'
+    session.config.cache.set(STEPWISE_CACHE_DIR, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: <REPO>\.runtime\p2\backend-final.xml -
+259 passed, 3 warnings in 297.27s (0:04:57)
+

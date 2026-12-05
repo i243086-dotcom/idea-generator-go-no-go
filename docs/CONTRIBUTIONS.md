@@ -17,3 +17,5 @@ are preserved. Coordinator then transferred remaining Phase1 fixes and integrati
 Member1's Codex session implemented those corrections and actual integration on feat/p1-completion.
 Successor human review remains pending; this does not claim Member2 authored the takeover changes
 or that Member1 originated preserved Member2 code. Hours and signatures remain for the humans.
+
+Phase2 redistribution: Member1's Codex session performs primary implementation/integration with human authorization; Member2's preserved PR13 harness and PR15 query drafts remain independently authored contributions. Human query/judgment review is in progress; no contribution hours or signatures are inferred. Actual changes/results: handoffs/P2-M1.md and member-specific evidence.

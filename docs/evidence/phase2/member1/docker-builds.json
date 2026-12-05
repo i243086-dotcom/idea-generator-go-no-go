@@ -1,0 +1,68 @@
+[
+  {
+    "service": "kb",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 488.52
+  },
+  {
+    "service": "tools",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 93.47
+  },
+  {
+    "service": "scouts",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 8.88
+  },
+  {
+    "service": "analyst",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 151.91
+  },
+  {
+    "service": "profile",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 9.8
+  },
+  {
+    "service": "gateway",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 6.86
+  },
+  {
+    "service": "orchestrator",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 8.26
+  },
+  {
+    "service": "verdict",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 6.02
+  },
+  {
+    "service": "agentops",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 5.91
+  },
+  {
+    "service": "ui",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 132.08
+  },
+  {
+    "service": "ingestion",
+    "tag": "4293687",
+    "exit_code": 0,
+    "seconds": 6.55
+  }
+]
