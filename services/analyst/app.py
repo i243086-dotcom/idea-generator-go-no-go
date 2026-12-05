@@ -30,6 +30,12 @@ install_errors(app)
 STOP = set(
     "the a an and or for with to of in on by from is are your you it its this that at as be into using use new tool open source simple based can data app application project code api self hosted platform".split()
 )
+ALGORITHM_VERSION = "spherical-kmeans-monthly-v2"
+
+
+def snapshot_key(version: str) -> str:
+    # The complete-month analysis depends on calendar time as well as corpus/config.
+    return ALGORITHM_VERSION + ":" + version + ":" + datetime.now(timezone.utc).strftime("%Y-%m")
 
 
 def authorize(request: Request) -> None:
@@ -60,7 +66,7 @@ def analyze(
     if not records:
         return TrendResponse(
             corpus_version=version,
-            algorithm_version="spherical-kmeans-monthly-v1",
+            algorithm_version=ALGORITHM_VERSION,
             niches=[],
             generated_at=datetime.now(timezone.utc),
         )
@@ -106,11 +112,6 @@ def analyze(
             if row["data"]["published_at"]
         ]
         monthly_mentions = Counter(published.strftime("%Y-%m") for _, published in dated)
-        monthly_launches = Counter(
-            published.strftime("%Y-%m")
-            for row, published in dated
-            if row["provenance"]["publication_kind"] == "product_post"
-        )
         first = min((published for _, published in dated), default=today)
         axis = month_axis(first, today)
         # Last six COMPLETE calendar months; never use collection timestamps as publication.
@@ -162,7 +163,7 @@ def analyze(
                     break
         limitations = [
             "Convenience sample, not an exhaustive market census; mentions measure observed source records.",
-            "Repository creation/submission dates are not verified product launches; only Product Hunt announcement posts counted as launches.",
+            "Dates measure source-record creation/submission, including Product Hunt Post.createdAt; they do not establish original product launches. Launch counts are unknown.",
             "Saturated means a dense, non-growing observed sample, not demonstrated market saturation.",
             "No funding, complaints or product gaps are inferred without source evidence.",
         ]
@@ -179,12 +180,7 @@ def analyze(
                     MonthlyCount(
                         month=month,
                         mentions=monthly_mentions[month],
-                        launches=monthly_launches[month]
-                        if any(
-                            row["provenance"]["publication_kind"] == "product_post"
-                            for row in members
-                        )
-                        else None,
+                        launches=None,
                     )
                     for month in axis
                 ],
@@ -202,7 +198,7 @@ def analyze(
         )
     return TrendResponse(
         corpus_version=version,
-        algorithm_version="spherical-kmeans-monthly-v1",
+        algorithm_version=ALGORITHM_VERSION,
         niches=niches,
         generated_at=datetime.now(timezone.utc),
     )
@@ -223,7 +219,7 @@ def niches() -> TrendResponse:
                         "CREATE TABLE IF NOT EXISTS snapshots(version TEXT PRIMARY KEY,data TEXT)"
                     )
                     cached = db.execute(
-                        "SELECT data FROM snapshots WHERE version=?", (version,)
+                        "SELECT data FROM snapshots WHERE version=?", (snapshot_key(version),)
                     ).fetchone()
                     if cached:
                         return TrendResponse.model_validate_json(cached[0])
@@ -263,7 +259,7 @@ def niches() -> TrendResponse:
                     result.corpus_version = response.json()["corpus_version"]
                     db.execute(
                         "INSERT OR REPLACE INTO snapshots VALUES(?,?)",
-                        (result.corpus_version, result.model_dump_json()),
+                        (snapshot_key(result.corpus_version), result.model_dump_json()),
                     )
                     return result
             finally:
