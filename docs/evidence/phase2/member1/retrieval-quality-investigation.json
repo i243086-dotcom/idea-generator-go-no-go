@@ -1,0 +1,347 @@
+{
+  "scope": "Actual frozen Compose corpus; 20 AI draft queries; no human-approved relevance grades or baseline",
+  "corpus_version": "kb-v50",
+  "corpus": {
+    "cards": 1705,
+    "chunks": 1747,
+    "sources": [
+      {
+        "source": "github",
+        "cards": 985,
+        "undated": 0,
+        "earliest_record_date": "2008-04-11",
+        "latest_record_date": "2026-10-31"
+      },
+      {
+        "source": "hackernews",
+        "cards": 128,
+        "undated": 0,
+        "earliest_record_date": "2026-12-01",
+        "latest_record_date": "2026-12-05"
+      },
+      {
+        "source": "producthunt",
+        "cards": 592,
+        "undated": 0,
+        "earliest_record_date": "2026-12-05",
+        "latest_record_date": "2026-12-05"
+      }
+    ],
+    "years": [
+      {
+        "source": "github",
+        "year": 2008,
+        "cards": 2
+      },
+      {
+        "source": "github",
+        "year": 2009,
+        "cards": 11
+      },
+      {
+        "source": "github",
+        "year": 2010,
+        "cards": 24
+      },
+      {
+        "source": "github",
+        "year": 2011,
+        "cards": 25
+      },
+      {
+        "source": "github",
+        "year": 2012,
+        "cards": 26
+      },
+      {
+        "source": "github",
+        "year": 2013,
+        "cards": 62
+      },
+      {
+        "source": "github",
+        "year": 2014,
+        "cards": 73
+      },
+      {
+        "source": "github",
+        "year": 2015,
+        "cards": 79
+      },
+      {
+        "source": "github",
+        "year": 2016,
+        "cards": 88
+      },
+      {
+        "source": "github",
+        "year": 2017,
+        "cards": 57
+      },
+      {
+        "source": "github",
+        "year": 2018,
+        "cards": 60
+      },
+      {
+        "source": "github",
+        "year": 2019,
+        "cards": 64
+      },
+      {
+        "source": "github",
+        "year": 2020,
+        "cards": 61
+      },
+      {
+        "source": "github",
+        "year": 2021,
+        "cards": 33
+      },
+      {
+        "source": "github",
+        "year": 2022,
+        "cards": 33
+      },
+      {
+        "source": "github",
+        "year": 2023,
+        "cards": 56
+      },
+      {
+        "source": "github",
+        "year": 2024,
+        "cards": 50
+      },
+      {
+        "source": "github",
+        "year": 2025,
+        "cards": 76
+      },
+      {
+        "source": "github",
+        "year": 2026,
+        "cards": 105
+      },
+      {
+        "source": "hackernews",
+        "year": 2026,
+        "cards": 128
+      },
+      {
+        "source": "producthunt",
+        "year": 2026,
+        "cards": 592
+      }
+    ]
+  },
+  "query_review_zip": {
+    "sha256": "9bcc7cbbe9ec663332a603beecdbcd42726481e80c375cd3b0e8f3668c47dd79",
+    "manifest_ok": true,
+    "queries": 20,
+    "pooled_candidate_pairs": 236,
+    "human_verified_grades": 0,
+    "ai_technical_grade_distribution": {
+      "0": 200,
+      "1": 29,
+      "2": 6,
+      "3": 1
+    },
+    "original_candidate_ids_identical": true
+  },
+  "v46_to_v50": {
+    "all_80_ordered_mode_lists_identical": true,
+    "pooled_pairs_identical": true,
+    "all_reviewed_ids_in_v50": true,
+    "changes": "Five fetched_at observations only; no content/publication-date/ID changes"
+  },
+  "ranking": {
+    "fixed_raw_logit_floor": -6,
+    "eligible_hybrid_chunks": 748,
+    "chunks_above_floor": 27,
+    "top5_unique_results": 22,
+    "possible_top5_slots": 100,
+    "queries_with_zero_reranked_results": 11,
+    "exact_ranked_card_list_mismatches_with_review_pool": 0,
+    "per_query": [
+      {
+        "id": "rq01",
+        "eligible": 40,
+        "above_floor": 2,
+        "returned": 2,
+        "max_raw_logit": -3.368
+      },
+      {
+        "id": "rq02",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -7.435
+      },
+      {
+        "id": "rq03",
+        "eligible": 40,
+        "above_floor": 4,
+        "returned": 4,
+        "max_raw_logit": 2.156
+      },
+      {
+        "id": "rq04",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -7.58
+      },
+      {
+        "id": "rq05",
+        "eligible": 40,
+        "above_floor": 2,
+        "returned": 2,
+        "max_raw_logit": -3.916
+      },
+      {
+        "id": "rq06",
+        "eligible": 40,
+        "above_floor": 1,
+        "returned": 1,
+        "max_raw_logit": -3.752
+      },
+      {
+        "id": "rq07",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -7.449
+      },
+      {
+        "id": "rq08",
+        "eligible": 40,
+        "above_floor": 1,
+        "returned": 1,
+        "max_raw_logit": -5.771
+      },
+      {
+        "id": "rq09",
+        "eligible": 40,
+        "above_floor": 1,
+        "returned": 1,
+        "max_raw_logit": -4.794
+      },
+      {
+        "id": "rq10",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -6.287
+      },
+      {
+        "id": "rq11",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -8.585
+      },
+      {
+        "id": "rq12",
+        "eligible": 40,
+        "above_floor": 5,
+        "returned": 5,
+        "max_raw_logit": -2.217
+      },
+      {
+        "id": "rq13",
+        "eligible": 40,
+        "above_floor": 1,
+        "returned": 1,
+        "max_raw_logit": -5.768
+      },
+      {
+        "id": "rq14",
+        "eligible": 19,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -9.671
+      },
+      {
+        "id": "rq15",
+        "eligible": 9,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -10.199
+      },
+      {
+        "id": "rq16",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -6.23
+      },
+      {
+        "id": "rq17",
+        "eligible": 40,
+        "above_floor": 10,
+        "returned": 5,
+        "max_raw_logit": -0.262
+      },
+      {
+        "id": "rq18",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -8.262
+      },
+      {
+        "id": "rq19",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -8.467
+      },
+      {
+        "id": "rq20",
+        "eligible": 40,
+        "above_floor": 0,
+        "returned": 0,
+        "max_raw_logit": -7.752
+      }
+    ],
+    "interpretation": "Raw reranker logits are not calibrated probabilities. The fixed cutoff explains sparse results; no threshold change is justified without human qrels."
+  },
+  "producthunt_date_provenance": {
+    "official_schema": "https://api-v2-docs.producthunt.com/object/post/",
+    "createdAt_meaning": "Post creation timestamp, not independently verified product launch",
+    "featuredAt_meaning": "Featured timestamp if available",
+    "live_m5_sample_posts": 20,
+    "created_at_2026_12_05_08_01_utc": 20,
+    "featured_at_null": 20,
+    "all_corpus_producthunt_source_record_dates_2026_12_05": 592,
+    "correction": "M7 launches unknown and UI says source record date; no corpus date changed"
+  },
+  "latency_ms": {
+    "lexical": {
+      "mean": 78.48,
+      "p95": 100.916,
+      "hits": 100,
+      "cache_hits": 0
+    },
+    "semantic": {
+      "mean": 77.007,
+      "p95": 117.534,
+      "hits": 96,
+      "cache_hits": 0
+    },
+    "hybrid": {
+      "mean": 121.351,
+      "p95": 258.437,
+      "hits": 100,
+      "cache_hits": 0
+    },
+    "hybrid_rerank": {
+      "mean": 412.778,
+      "p95": 629.084,
+      "hits": 22,
+      "cache_hits": 0
+    }
+  },
+  "quality_metrics": "NOT COMPUTED: AI grades are not human judgments; original queries are AI drafts, not confirmed handwritten"
+}

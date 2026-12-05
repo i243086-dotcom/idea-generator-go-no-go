@@ -1,0 +1,119 @@
+{
+  "head": "7dad3742de6df95a938c169448b580ba79731bbe",
+  "checks": [
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751910075",
+      "name": "docker-verify",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485597",
+      "name": "docker-build (scouts)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485355",
+      "name": "job-build (ingestion)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485565",
+      "name": "docker-build (tools)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485503",
+      "name": "docker-build (analyst)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485559",
+      "name": "docker-build (orchestrator)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485540",
+      "name": "docker-build (kb)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485585",
+      "name": "docker-build (verdict)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485633",
+      "name": "docker-build (ui)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485498",
+      "name": "docker-build (agentops)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485538",
+      "name": "docker-build (profile)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751485535",
+      "name": "docker-build (gateway)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449748",
+      "name": "manifest-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449618",
+      "name": "python-types",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449495",
+      "name": "retrieval-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969442/job/145751449000",
+      "name": "foundation-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449586",
+      "name": "service-inventory",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449615",
+      "name": "ui-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449511",
+      "name": "python-tests",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449316",
+      "name": "schema-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47544969446/job/145751449563",
+      "name": "python-lint",
+      "state": "SUCCESS"
+    }
+  ],
+  "check_count": 21,
+  "all_success": true,
+  "backend_junit": {
+    "tests": 270,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "Actual latest implementation/documentation head 7dad374; fixture retrieval-check is synthetic, not human benchmark"
+}

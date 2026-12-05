@@ -1,0 +1,119 @@
+{
+  "head": "73d28a7ba50a0e3652086c1813c818be43a35d75",
+  "run": "47529992982",
+  "checks": [
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145705172155",
+      "name": "docker-verify",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827080",
+      "name": "docker-build (gateway)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827008",
+      "name": "job-build (ingestion)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827242",
+      "name": "docker-build (verdict)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827181",
+      "name": "docker-build (ui)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827145",
+      "name": "docker-build (tools)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827052",
+      "name": "docker-build (scouts)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827096",
+      "name": "docker-build (profile)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827061",
+      "name": "docker-build (orchestrator)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827081",
+      "name": "docker-build (agentops)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827082",
+      "name": "docker-build (kb)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704827078",
+      "name": "docker-build (analyst)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796579",
+      "name": "python-types",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992987/job/145704795902",
+      "name": "foundation-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796609",
+      "name": "retrieval-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796669",
+      "name": "service-inventory",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796594",
+      "name": "manifest-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796599",
+      "name": "ui-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796627",
+      "name": "python-tests",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796384",
+      "name": "schema-check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47529992982/job/145704796611",
+      "name": "python-lint",
+      "state": "SUCCESS"
+    }
+  ],
+  "backend_junit": {
+    "tests": 268,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifact_path": "python-tests.xml",
+  "scope": "Actual checks and downloaded CI JUnit for historical implementation head 73d28a7; not latest-head after subsequent commits. Deployment tests separately evidenced."
+}

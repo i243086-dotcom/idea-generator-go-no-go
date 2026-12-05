@@ -21,3 +21,13 @@ plugins = ["pydantic.mypy"]
 [[tool.mypy.overrides]]
 module = ["redis.*", "pwdlib.*"]
 ignore_missing_imports = true
+
+# Native inference libraries ship no PEP561 markers; strict checking remains on our wrappers.
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*", "tokenizers.*"]
+ignore_missing_imports = true
+
+# Native inference libraries ship no PEP561 markers; strict checking remains on our wrappers.
+[[tool.mypy.overrides]]
+module = ["onnxruntime.*", "tokenizers.*"]
+ignore_missing_imports = true

@@ -1,0 +1,130 @@
+{
+  "run_id": "run_91514af0c998d276abc2bb93c15a5e00",
+  "records": [
+    {
+      "run_id": "run_91514af0c998d276abc2bb93c15a5e00",
+      "step_id": 10,
+      "parent_step": 1,
+      "agent": "orchestrator",
+      "kind": "tool_call",
+      "tool": "search_kb",
+      "input": {
+        "query": "visual code editor for programming",
+        "top_k": 8,
+        "mode": "hybrid_rerank",
+        "filters": {
+          "sources": [],
+          "niches": [],
+          "published_from": null,
+          "published_to": null
+        },
+        "profile_version": 2,
+        "rubric_version": "r1",
+        "run_id": "run_91514af0c998d276abc2bb93c15a5e00"
+      },
+      "output": {
+        "count": 7,
+        "evidence_ids": [
+          "card_github_41881900#c7b890e44606370fb670a",
+          "card_producthunt_1343945#c9758310848e1c698f8c3",
+          "card_github_60630844#c2d32c4062ee38cc82378",
+          "card_github_58836534#c63f55da72cd99f7743da",
+          "card_github_520955562#cc6393c20e118cb57e98d",
+          "card_github_29078997#cc705227f3646564dbaf1",
+          "card_github_1092047360#c11a3c8ee0b302e501c49"
+        ],
+        "corpus_version": "kb-v50"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 731.0130429978017,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-05T14:19:32.502274Z",
+      "versions": {
+        "retrieval": "hybrid-rrf-v2"
+      },
+      "fallback": null,
+      "approval": null
+    },
+    {
+      "run_id": "run_91514af0c998d276abc2bb93c15a5e00",
+      "step_id": 13,
+      "parent_step": 1,
+      "agent": "orchestrator",
+      "kind": "decision",
+      "tool": "retrieval_snapshot",
+      "input": {
+        "timing_scope": "local_checkpoint_preparation_only"
+      },
+      "output": {
+        "count": 7,
+        "evidence_ids": [
+          "card_github_41881900#c7b890e44606370fb670a",
+          "card_producthunt_1343945#c9758310848e1c698f8c3",
+          "card_github_60630844#c2d32c4062ee38cc82378",
+          "card_github_58836534#c63f55da72cd99f7743da",
+          "card_github_520955562#cc6393c20e118cb57e98d",
+          "card_github_29078997#cc705227f3646564dbaf1",
+          "card_github_1092047360#c11a3c8ee0b302e501c49"
+        ]
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.018947001080960035,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-05T14:19:32.531169Z",
+      "versions": null,
+      "fallback": null,
+      "approval": null
+    },
+    {
+      "run_id": "run_91514af0c998d276abc2bb93c15a5e00",
+      "step_id": 1,
+      "parent_step": null,
+      "agent": "orchestrator",
+      "kind": "decision",
+      "tool": null,
+      "input": {
+        "stage": "evidence_validate_unscored",
+        "timing_scope": "running_to_verdict_response",
+        "retry_scope": "calls_before_trace_submission"
+      },
+      "output": {
+        "verdict": "INSUFFICIENT_EVIDENCE"
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 1254.17,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-05T14:19:32.790395Z",
+      "versions": {
+        "engine": "m11@v1",
+        "rubrics": "r1",
+        "profile_weights": "w1"
+      },
+      "fallback": null,
+      "approval": null
+    }
+  ],
+  "metrics_including_preserved_history": {
+    "trace_events": 26,
+    "runs": 12,
+    "model_tokens": 0,
+    "model_cost_usd": 0,
+    "latency_ms_total": 19246.333725004475,
+    "retries_total": 0,
+    "errors": 1
+  }
+}

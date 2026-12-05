@@ -1,1 +1,1 @@
-"""Independent offline jobs."""
+"""Independently deployable offline project jobs."""

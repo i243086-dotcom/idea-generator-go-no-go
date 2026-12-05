@@ -1,0 +1,15 @@
+{
+  "test": "Member2 AI-only preparation dataset with actual release CLI",
+  "exit_code": 2,
+  "quality_gate_status": "invalid",
+  "reason": "No human authorship/verification; preparation format is not approved Dataset",
+  "validation_error_types": {
+    "missing": 2,
+    "literal_error": 21,
+    "string_type": 20,
+    "extra_forbidden": 81
+  },
+  "validation_error_count": 124,
+  "human_verified_grades": 0,
+  "official_quality_metrics": "NOT COMPUTED"
+}

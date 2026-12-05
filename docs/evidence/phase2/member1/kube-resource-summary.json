@@ -1,0 +1,177 @@
+{
+  "measured_at_utc": "2026-12-05T14:23:03.658580+00:00",
+  "scope": "after synthetic Phase 2 validation/restart smoke; not representative full-system load",
+  "ready_pods": 12,
+  "project_pods": 12,
+  "memory_mib": 869.4,
+  "by_service": [
+    {
+      "app": "agentops",
+      "image": "idea-agentops:ca3a54b",
+      "ready": true,
+      "memory_mib": 36.4,
+      "requests": {
+        "cpu": "50m",
+        "memory": "96Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    },
+    {
+      "app": "analyst",
+      "image": "idea-analyst:ca3a54b",
+      "ready": true,
+      "memory_mib": 59.8,
+      "requests": {
+        "cpu": "50m",
+        "memory": "96Mi"
+      },
+      "limits": {
+        "cpu": "1",
+        "memory": "384Mi"
+      }
+    },
+    {
+      "app": "gateway",
+      "image": "idea-gateway:ca3a54b",
+      "ready": true,
+      "memory_mib": 44.3,
+      "requests": {
+        "cpu": "50m",
+        "memory": "64Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    },
+    {
+      "app": "kb",
+      "image": "idea-kb:ca3a54b",
+      "ready": true,
+      "memory_mib": 263.2,
+      "requests": {
+        "cpu": "100m",
+        "memory": "320Mi"
+      },
+      "limits": {
+        "cpu": "1",
+        "memory": "768Mi"
+      }
+    },
+    {
+      "app": "orchestrator",
+      "image": "idea-orchestrator:ca3a54b",
+      "ready": true,
+      "memory_mib": 46.4,
+      "requests": {
+        "cpu": "50m",
+        "memory": "96Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    },
+    {
+      "app": "postgres",
+      "image": "pgvector/pgvector:0.8.0-pg17",
+      "ready": true,
+      "memory_mib": 195.6,
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      },
+      "limits": {
+        "cpu": "750m",
+        "memory": "512Mi"
+      }
+    },
+    {
+      "app": "profile",
+      "image": "idea-profile:ca3a54b",
+      "ready": true,
+      "memory_mib": 67.7,
+      "requests": {
+        "cpu": "50m",
+        "memory": "160Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "384Mi"
+      }
+    },
+    {
+      "app": "redis",
+      "image": "redis:7.4.3-alpine",
+      "ready": true,
+      "memory_mib": 16.3,
+      "requests": {
+        "cpu": "25m",
+        "memory": "32Mi"
+      },
+      "limits": {
+        "cpu": "250m",
+        "memory": "128Mi"
+      }
+    },
+    {
+      "app": "scouts",
+      "image": "idea-scouts:ca3a54b",
+      "ready": true,
+      "memory_mib": 46.9,
+      "requests": {
+        "cpu": "50m",
+        "memory": "96Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    },
+    {
+      "app": "tools",
+      "image": "idea-tools:ca3a54b",
+      "ready": true,
+      "memory_mib": 42.5,
+      "requests": {
+        "cpu": "50m",
+        "memory": "96Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    },
+    {
+      "app": "ui",
+      "image": "idea-ui:ca3a54b",
+      "ready": true,
+      "memory_mib": 11.9,
+      "requests": {
+        "cpu": "50m",
+        "memory": "32Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "64Mi"
+      }
+    },
+    {
+      "app": "verdict",
+      "image": "idea-verdict:ca3a54b",
+      "ready": true,
+      "memory_mib": 38.5,
+      "requests": {
+        "cpu": "50m",
+        "memory": "96Mi"
+      },
+      "limits": {
+        "cpu": "500m",
+        "memory": "256Mi"
+      }
+    }
+  ]
+}

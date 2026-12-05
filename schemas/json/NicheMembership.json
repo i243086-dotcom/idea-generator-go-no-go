@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "card_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Card Id",
+      "type": "string"
+    },
+    "niche_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Niche Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "card_id",
+    "niche_id"
+  ],
+  "title": "NicheMembership",
+  "type": "object"
+}

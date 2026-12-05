@@ -1,6 +1,6 @@
 import { compileFromFile } from 'json-schema-to-typescript';
 import { mkdir, writeFile } from 'node:fs/promises';
-const names = ['StudentProfile', 'ProfileUpdate', 'ValidateInput', 'RunStart', 'RunRecord', 'VerdictResult', 'RunEvent', 'LoginResponse'];
+const names = ['StudentProfile', 'ProfileUpdate', 'ValidateInput', 'RunStart', 'RunRecord', 'VerdictResult', 'RunEvent', 'LoginResponse', 'SearchResponse'];
 await mkdir(new URL('../src/generated/', import.meta.url), { recursive: true });
 for (const name of names) {
   const input = new URL(`../../../schemas/json/${name}.json`, import.meta.url);

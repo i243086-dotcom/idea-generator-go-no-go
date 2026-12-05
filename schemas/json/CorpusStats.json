@@ -1,0 +1,76 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "chunks": {
+      "minimum": 0,
+      "title": "Chunks",
+      "type": "integer"
+    },
+    "corpus_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "latest_fetched_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Latest Fetched At"
+    },
+    "missing_publication_dates": {
+      "minimum": 0,
+      "title": "Missing Publication Dates",
+      "type": "integer"
+    },
+    "niche_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Niche Counts",
+      "type": "object"
+    },
+    "source_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "hackernews",
+          "github",
+          "producthunt"
+        ]
+      },
+      "title": "Source Counts",
+      "type": "object"
+    },
+    "stale_cards": {
+      "minimum": 0,
+      "title": "Stale Cards",
+      "type": "integer"
+    },
+    "unique_cards": {
+      "minimum": 0,
+      "title": "Unique Cards",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "corpus_version",
+    "unique_cards",
+    "chunks",
+    "source_counts",
+    "missing_publication_dates",
+    "stale_cards",
+    "latest_fetched_at",
+    "niche_counts"
+  ],
+  "title": "CorpusStats",
+  "type": "object"
+}

@@ -6,6 +6,9 @@ import type { LoginResponse } from './generated/LoginResponse';
 import type { RunStart } from './generated/RunStart';
 import type { RunRecord } from './generated/RunRecord';
 import { VerdictCard } from './VerdictCard';
+import { EvidencePanel } from './EvidencePanel';
+import type { SearchResponse } from './generated/SearchResponse';
+import { progressMessage } from './progress';
 
 const emptyProfile: ProfileUpdate = { skills: [], interests: [], hours_per_week: 10, weeks_available: 12, team_size: 1, compute: 'laptop', goal: 'course_project', expected_version: 0 };
 const split = (text: string) => text.split(',').map((item) => item.trim()).filter(Boolean);
@@ -23,6 +26,8 @@ export default function App() {
   const [title, setTitle] = useState(''); const [ideaText, setIdeaText] = useState('');
   const [run, setRun] = useState<RunRecord | null>(null);
   const [events, setEvents] = useState<{ name: string; detail: string }[]>([]);
+  const [retrieval, setRetrieval] = useState<SearchResponse | null>(null);
+  const [retrievalError, setRetrievalError] = useState('');
   const [streaming, setStreaming] = useState(false);
   const streamController = useRef<AbortController | null>(null);
   const lastEventId = useRef('');
@@ -82,7 +87,11 @@ export default function App() {
       const response = await fetch(`/api/runs/${encodeURIComponent(id)}/events`, { headers: { Authorization: `Bearer ${accessToken}`, ...(lastEventId.current ? { 'Last-Event-ID': lastEventId.current } : {}) }, signal: controller.signal });
       if (!response.ok) { const body = await response.json().catch(() => ({})); throw new ApiError(response.status, body.error?.message ?? 'Live progress is unavailable. Refresh the run status.'); }
       await consumeEvents(response, (name, data) => {
-        setEvents((previous) => [...previous.slice(-19), { name: name.replaceAll('_', ' '), detail: typeof data === 'object' ? JSON.stringify(data) : String(data) }]);
+        if (name === 'evidence_ready') {
+          void api<SearchResponse>(`/runs/${encodeURIComponent(id)}/evidence`, accessToken)
+            .then(setRetrieval).catch(() => setRetrievalError('Evidence could not be loaded.'));
+        }
+        setEvents((previous) => [...previous.slice(-19), { name: name.replaceAll('_', ' '), detail: progressMessage(name, data) }]);
         if (['done', 'error', 'state', 'completed', 'verdict_ready'].includes(name)) void refresh(id, accessToken).catch(report);
       }, (id) => { lastEventId.current = id; });
       if (!controller.signal.aborted) await refresh(id, accessToken);
@@ -98,12 +107,12 @@ export default function App() {
     if (signature !== submission.current.signature) submission.current = { signature, key: crypto.randomUUID() };
     try {
       const started = await api<RunStart>('/validate', token, { method: 'POST', headers: { 'Idempotency-Key': submission.current.key }, body: signature });
-      lastEventId.current = ''; setEvents([]); await refresh(started.run_id);
+      lastEventId.current = ''; setEvents([]); setRetrieval(null); setRetrievalError(''); await refresh(started.run_id);
       void watch(started.run_id);
     } catch (cause) { report(cause); } finally { setBusy(''); }
   }
 
-  function logout() { streamController.current?.abort(); setToken(''); setMode('login'); setProfile(null); setPassword(''); setRun(null); setError(''); setNotice(''); setEvents([]); }
+  function logout() { streamController.current?.abort(); setToken(''); setMode('login'); setProfile(null); setPassword(''); setRun(null); setError(''); setNotice(''); setEvents([]); setRetrieval(null); setRetrievalError(''); }
 
   return <div className="app-shell">
     <header className="topbar"><a className="brand" href="/" aria-label="Idea Lab home"><span className="brand-icon">i</span><span>idea<span className="brand-light">lab</span><small>GO / NO-GO</small></span></a><div className="topbar-right"><span className="workspace-tag">Student workspace</span>{token && <button className="text-button" onClick={logout}>Log out</button>}</div></header>
@@ -116,6 +125,8 @@ export default function App() {
         <div className="main-panel"><section className="card idea-card"><div className="section-top"><span className="eyebrow">PUT AN IDEA ON THE TABLE</span><span className="pill subtle">Validate</span></div><h2>What would you build?</h2><p className="muted">Describe the problem, who it affects and your proposed solution.</p><form onSubmit={validate}><label>Idea title <span className="optional">(optional)</span><input value={title} maxLength={256} placeholder="A short name for your idea" onChange={(event) => setTitle(event.target.value)}/></label><label>Your idea<textarea value={ideaText} required maxLength={10000} rows={5} placeholder="I want to help..." onChange={(event) => setIdeaText(event.target.value)}/></label><div className="idea-footer"><small>{profile ? `Uses saved profile v${profile.profile_version}.` : 'Save your profile before starting.'}</small><button className="primary" disabled={!profile || !!busy || streaming}>{busy === 'validate' ? 'Starting run...' : 'Validate idea'}</button></div></form></section>
           {run && <section className="card progress-card" aria-labelledby="progress-title"><div className="section-top"><span className="eyebrow">RUN PROGRESS</span><span className="pill">{run.state.replaceAll('_', ' ')}</span></div><h2 id="progress-title">{run.title}</h2><p className="muted">{streaming ? 'Connected to live progress.' : terminal(run.state) ? 'Run has reached a terminal state.' : 'Refresh or reconnect for the latest status.'}</p>{run.error && <p role="alert" className="error-text">{run.error.message}</p>}{events.length > 0 && <ol className="event-list">{events.map((event, index) => <li key={index}><strong>{event.name}</strong><p>{event.detail}</p></li>)}</ol>}<div className="button-row"><button className="secondary" onClick={() => void refresh(run.run_id).catch(report)}>Refresh status</button>{!streaming && !terminal(run.state) && <button className="secondary" onClick={() => void watch(run.run_id)}>Reconnect progress</button>}</div><small>Run {run.run_id}</small></section>}
           {run?.result && <VerdictCard result={run.result}/>}
+          {retrievalError && <p role="status">{retrievalError}</p>}
+          {retrieval && <EvidencePanel retrieval={retrieval}/>}
           {!run && <div className="empty-state"><span className="empty-symbol" aria-hidden="true">+</span><h3>A clear decision starts with a question.</h3><p>Your run status and returned verdict will appear here.</p></div>}
         </div>
       </div>}

@@ -1,7 +1,5 @@
-# M4: scouts
+# scouts
 
-Owner: Member 1.
+M4: authenticated bounded source adapters through M5 only; durable checkpoints, pagination and canonical provenance.
 
-Scheduled and on-demand scouts; all external requests delegated to M5.
-
-Phase 0 boundary placeholder only; no executable module, tests or image exists. Implement only after an explicit coordinator task and contract review. Each module must retain an independent image/deployment; jobs use their own images. Every long-running service requires /health and /ready. M1 UI lives in services/ui; gateway in services/gateway.
+Independent non-root image, /health and dependency/storage-aware /ready. See [operations](../../docs/P2_DATA_RAG.md), canonical schemas and actual Phase2 evidence. Runtime authentication uses private INTERNAL_SERVICE_TOKEN; never expose it to the browser.

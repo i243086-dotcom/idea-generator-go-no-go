@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cache_hit": {
+      "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "content_trust": {
+      "const": "untrusted_source_data",
+      "default": "untrusted_source_data",
+      "title": "Content Trust",
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/JsonValue"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "latency_ms": {
+      "ge": 0,
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "retries": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Retries",
+      "type": "integer"
+    },
+    "sanitized_fields": {
+      "minimum": 0,
+      "title": "Sanitized Fields",
+      "type": "integer"
+    },
+    "source": {
+      "enum": [
+        "hackernews",
+        "github",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "url": {
+      "maxLength": 4096,
+      "minLength": 8,
+      "pattern": "^https://",
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source",
+    "url",
+    "data",
+    "fetched_at",
+    "cache_hit",
+    "retries",
+    "latency_ms",
+    "sanitized_fields"
+  ],
+  "title": "FetchResponse",
+  "type": "object"
+}

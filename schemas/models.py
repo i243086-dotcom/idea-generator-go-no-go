@@ -1,4 +1,5 @@
 """Canonical Phase 1 v1 contracts. No engine or service implementation lives here."""
+
 from __future__ import annotations
 
 from datetime import date, timezone
@@ -19,16 +20,29 @@ from pydantic import (
     model_validator,
 )
 
-Dimension = Literal["demand_pain", "competition", "differentiation", "feasibility", "risk", "learning"]
-DIMENSIONS: tuple[Dimension, ...] = ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning")
+Dimension = Literal[
+    "demand_pain", "competition", "differentiation", "feasibility", "risk", "learning"
+]
+DIMENSIONS: tuple[Dimension, ...] = (
+    "demand_pain",
+    "competition",
+    "differentiation",
+    "feasibility",
+    "risk",
+    "learning",
+)
 Goal = Literal["startup", "portfolio", "course_project"]
 Compute = Literal["laptop", "free_gpu", "paid"]
 Verdict = Literal["GO", "PIVOT", "NO-GO", "INSUFFICIENT_EVIDENCE"]
-RunState = Literal["queued", "running", "awaiting_answer", "awaiting_approval", "completed", "failed", "cancelled"]
+RunState = Literal[
+    "queued", "running", "awaiting_answer", "awaiting_approval", "completed", "failed", "cancelled"
+]
 GateName = Literal["evidence", "feasibility", "risk", "duplicate"]
 GateStatus = Literal["pass", "fail", "unknown"]
 GATES = ("evidence", "feasibility", "risk", "duplicate")
-OpaqueID = Annotated[str, StringConstraints(min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_.:-]+$")]
+OpaqueID = Annotated[
+    str, StringConstraints(min_length=1, max_length=128, pattern=r"^[A-Za-z0-9_.:-]+$")
+]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10000)]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=256)]
 Version = Annotated[int, Field(strict=True, ge=1)]
@@ -170,7 +184,9 @@ class Thresholds(Contract):
 
 
 def check_weights(weights: dict[Dimension, float]) -> None:
-    if set(weights) != set(DIMENSIONS) or not isclose(sum(weights.values()), 100, abs_tol=1e-8, rel_tol=0):
+    if set(weights) != set(DIMENSIONS) or not isclose(
+        sum(weights.values()), 100, abs_tol=1e-8, rel_tol=0
+    ):
         raise ValueError("six named weights must sum to 100")
 
 
@@ -206,7 +222,10 @@ class VerdictRequest(Contract):
     def verified_context(self) -> Self:
         check_dimensions(self.scores)
         evidence = {item.evidence_id for item in self.gate_facts.evidence}
-        if any(isinstance(item, DimensionScore) and not set(item.evidence_ids) <= evidence for item in self.scores):
+        if any(
+            isinstance(item, DimensionScore) and not set(item.evidence_ids) <= evidence
+            for item in self.scores
+        ):
             raise ValueError("numeric score cites an ID absent from verified evidence context")
         return self
 
@@ -275,7 +294,10 @@ class VerdictResult(Contract):
         if set(self.gates) != set(GATES) or set(self.gate_reasons) != set(GATES):
             raise ValueError("all four gate states/reasons required")
         incomplete = any(isinstance(item, DimensionAbstention) for item in self.scores)
-        if incomplete and any(value is not None for value in (self.score, self.confidence, self.weakest_dimension, self.stability)):
+        if incomplete and any(
+            value is not None
+            for value in (self.score, self.confidence, self.weakest_dimension, self.stability)
+        ):
             raise ValueError("incomplete input cannot fabricate aggregate values or stability")
         if incomplete and (self.sensitivity.runs or self.sensitivity.flipped):
             raise ValueError("incomplete inputs have no sensitivity runs")
@@ -375,9 +397,15 @@ class RunRecord(RunStart):
     def consistent_record(self) -> Self:
         if self.profile.user_id != self.user_id:
             raise ValueError("snapshot user mismatch")
-        if self.result is not None and (self.result.idea_id, self.result.version, self.result.run_id) != (self.idea_id, self.version, self.run_id):
+        if self.result is not None and (
+            self.result.idea_id,
+            self.result.version,
+            self.result.run_id,
+        ) != (self.idea_id, self.version, self.run_id):
             raise ValueError("result identity mismatch")
-        if (self.state == "completed") != (self.result is not None) or (self.state == "failed") != (self.error is not None):
+        if (self.state == "completed") != (self.result is not None) or (self.state == "failed") != (
+            self.error is not None
+        ):
             raise ValueError("terminal state requires matching payload")
         if self.updated_at < self.created_at:
             raise ValueError("run update precedes creation")

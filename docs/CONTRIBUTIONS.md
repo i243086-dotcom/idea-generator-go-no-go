@@ -17,3 +17,12 @@ are preserved. Coordinator then transferred remaining Phase1 fixes and integrati
 Member1's Codex session implemented those corrections and actual integration on feat/p1-completion.
 Successor human review remains pending; this does not claim Member2 authored the takeover changes
 or that Member1 originated preserved Member2 code. Hours and signatures remain for the humans.
+
+Phase2 redistribution: Member1's Codex session performs primary implementation/integration with human authorization; Member2's preserved PR13 harness and PR15 query drafts remain independently authored contributions. Human query/judgment review is in progress; no contribution hours or signatures are inferred. Actual changes/results: handoffs/P2-M1.md and member-specific evidence.
+
+Current correction: Phase1 successor PR10 was human-reviewed and merged; the older "review pending"
+line above is historical. Member2's final retrieval ZIP is an AI-only second pass with no recorded
+human authorship or judgments. Member1 is responsible for Phase2 implementation and integration on
+PR16, Member2 for independently owned evaluation code/drafts and eventual genuine human review.
+No work is attributed to a human merely because an agent or another human reported it; both members
+must enter actual hours and sign the final contribution table themselves.
