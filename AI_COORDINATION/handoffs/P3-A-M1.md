@@ -8,6 +8,7 @@ Date: 2026-12-05. Issue/PR: [PR #18](https://github.com/i243086-dotcom/idea-gene
 - Local merge commit `194f0849b3460b32b53e6db4b80dc244b1781c85` preserves both parents and all Member 2 commits. The sole add/add conflict was `jobs/__init__.py`; retained main's descriptive package docstring. No M10 implementation was rewritten.
 - PR #18 remains for Member 1's personal review; its latest published head and CI status must be read from GitHub after push. The original Phase 2 human retrieval release gate remains outstanding and was not represented as passed.
 - First synchronized CI run at head `06653a2` exposed a genuine pre-existing job-image contract gap: the shared `job-build (finetune)` check invokes `--check`, but `jobs.finetune.train` required dataset/output and exited 2. The `docker-verify` aggregate therefore failed. Stage A follow-up adds a genuine non-GPU `--check` that verifies installed training dependency imports and canonical schema packaging without claiming GPU/training. Preserve the first failed Actions run as evidence; recheck the latest head before review.
+- The next run at `4090b06` reached the new import check and exposed a separate real dependency mismatch: unpinned PyArrow 26 required NumPy 2 while M10t pins NumPy 1.26.4. The training manifest now pins PyArrow 19.0.1, which has a Python 3.11 wheel and is compatible with NumPy 1.x. The failure was not hidden; CI must verify the pin before review.
 
 ## Offline corpus and dataset
 
