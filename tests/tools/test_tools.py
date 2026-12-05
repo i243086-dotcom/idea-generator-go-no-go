@@ -200,3 +200,21 @@ def test_provider_cooldown_blocks_requests_until_all_retry_hints_expire(
 
 def test_nonfinite_retry_header_does_not_corrupt_persistent_cooldown():
     assert tools.retry_after("inf") == tools.retry_after("nan") == 60
+
+
+def test_long_valid_repository_query_returns_canonical_url(client, monkeypatch):
+    def upstream(url, *args, **kwargs):
+        if url.endswith("/robots.txt"):
+            return 404, {}, b""
+        assert len(url) > 256
+        return 200, {}, b'{"items":[]}'
+
+    monkeypatch.setattr(security, "request", upstream)
+    response = client.post(
+        "/fetch",
+        json=payload(
+            source="github", operation="github_search", parameters={"query": "repository " * 18}
+        ),
+    )
+    assert response.status_code == 200, response.text
+    assert len(response.json()["url"]) > 256

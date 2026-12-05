@@ -45,7 +45,8 @@ class FetchRequest(Contract):
 
 class FetchResponse(Contract):
     source: Source
-    url: ShortText
+    # A valid bounded GitHub query plus enforced filters can exceed ShortText's256 chars.
+    url: Annotated[str, StringConstraints(min_length=8, max_length=4096, pattern=r"^https://")]
     data: JsonValue
     fetched_at: Timestamp
     cache_hit: bool
