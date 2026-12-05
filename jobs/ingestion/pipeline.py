@@ -129,7 +129,9 @@ def ingest(request: IngestRequest, engine: Engine, models: Models) -> IngestionR
                 target = identity or collision or card.id
                 primary = (
                     db.execute(
-                        text("SELECT source,source_id,content_hash FROM kb.cards WHERE id=:id"),
+                        text(
+                            "SELECT source,source_id,content_hash,fetched_at FROM kb.cards WHERE id=:id"
+                        ),
                         {"id": identity},
                     ).one()
                     if identity
@@ -144,11 +146,32 @@ def ingest(request: IngestRequest, engine: Engine, models: Models) -> IngestionR
                     or collision
                     and collision != identity
                     or (identity and primary and primary[2] == content_hash)
+                    or (primary and primary[3] > card.fetched_at)
                 ):
                     counts["duplicates"] += 1
+                    if primary and not alias and primary[2] == content_hash:
+                        # An unchanged primary observed again is fresh evidence. Preserve chunks,
+                        # derived niche tags and content, and never move freshness backwards.
+                        refreshed = db.execute(
+                            text("""UPDATE kb.cards SET fetched_at=:fetched,
+                              data=jsonb_set(data,'{fetched_at}',to_jsonb(CAST(:fetched AS timestamptz))),
+                              provenance=CAST(:provenance AS jsonb)
+                              WHERE id=:id AND fetched_at<:fetched"""),
+                            {
+                                "id": target,
+                                "fetched": card.fetched_at,
+                                "provenance": provenance.model_dump_json(),
+                            },
+                        ).rowcount
+                        if refreshed:
+                            counts["duplicates"] -= 1
+                            counts["updated"] += 1  # Metadata only; no new card/chunk/embedding.
                     db.execute(
                         text(
-                            "INSERT INTO kb.card_sources VALUES(:source,:source_id,:id,CAST(:data AS jsonb)) ON CONFLICT(source,source_id) DO UPDATE SET provenance=excluded.provenance"
+                            """INSERT INTO kb.card_sources VALUES(:source,:source_id,:id,CAST(:data AS jsonb))
+                            ON CONFLICT(source,source_id) DO UPDATE SET provenance=excluded.provenance
+                            WHERE (excluded.provenance->>'fetched_at')::timestamptz >=
+                              (card_sources.provenance->>'fetched_at')::timestamptz"""
                         ),
                         {
                             "source": provenance.source,

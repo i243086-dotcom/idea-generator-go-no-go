@@ -148,6 +148,47 @@ def test_real_embeddings_idempotent_and_canonical_citation_ids(populated):
     assert chunks("bounded text") == ["bounded text"]
 
 
+def test_primary_freshness_advances_without_reembedding_or_stale_overwrite(database, monkeypatch):
+    models = Models()
+    record = card("freshness", "Metered financial transaction reconciliation ledger automation")
+    earlier = datetime(2025, 1, 1, tzinfo=timezone.utc)
+    later = datetime(2025, 1, 2, tzinfo=timezone.utc)
+    record.card.fetched_at = record.provenance.fetched_at = earlier
+    initial = ingest(IngestRequest(run_id="freshness_initial", cards=[record]), database, models)
+    with database.connect() as db:
+        chunks_before = db.execute(
+            sql_text("SELECT evidence_id FROM kb.chunks WHERE card_id='synthetic_freshness'")
+        ).all()
+
+    def no_embedding(*args):
+        raise AssertionError("An unchanged observation must not generate embeddings")
+
+    monkeypatch.setattr(models, "embed", no_embedding)
+    refreshed = record.model_copy(deep=True)
+    refreshed.card.fetched_at = refreshed.provenance.fetched_at = later
+    report = ingest(IngestRequest(run_id="freshness_observed", cards=[refreshed]), database, models)
+    assert report.updated == 1 and report.chunks_added == report.added == 0
+    assert report.corpus_version != initial.corpus_version
+    repeat = ingest(IngestRequest(run_id="freshness_repeat", cards=[refreshed]), database, models)
+    assert repeat.updated == 0 and repeat.corpus_version == report.corpus_version
+    record.card.text = "Stale source text must not replace the newer observed primary record"
+    stale = ingest(IngestRequest(run_id="freshness_stale", cards=[record]), database, models)
+    assert stale.updated == 0
+    with database.connect() as db:
+        assert (
+            db.execute(
+                sql_text("SELECT fetched_at FROM kb.cards WHERE id='synthetic_freshness'")
+            ).scalar_one()
+            == later
+        )
+        assert (
+            db.execute(
+                sql_text("SELECT evidence_id FROM kb.chunks WHERE card_id='synthetic_freshness'")
+            ).all()
+            == chunks_before
+        )
+
+
 @pytest.fixture
 def client(populated, monkeypatch):
     db, models, _ = populated
