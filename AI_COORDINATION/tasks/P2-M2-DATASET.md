@@ -1,0 +1,7 @@
+# P2-M2 retrieval query dataset preparation
+
+Coordinator authorized Member 2, Shaheer Shoaib 24i-3064, on 2026-12-05 after Member 1 personally reviewed/merged PR #13. Issue #14; branch feat/p2-retrieval-dataset from latest merged main. Reuse harness and worksheet; preserve Member 1 ongoing work and all contributions.
+
+Prepare >=20 realistic AI-assisted query drafts: 4 problem, 3 niche, 3 competitor, 3 customer-segment, 3 date-filtered, 2 source-filtered, 2 ambiguous/low-evidence. Present full set for actual human review/refinement. Include unique ID, query, category, filters, intent, relevant characteristics, judgment guidance and honest pending human/corpus fields. Never label unreviewed generated content handwritten; no fabricated IDs, versions, judgments or metrics.
+
+If actual corpus and canonical search are available, retrieve four modes, pool/deduplicate, inspect genuine evidence, propose reasoned judgments for actual human verification, then score and propose measured baseline for approval. Otherwise finish all independent preparation and exact integration steps. Validate preparation and run relevant pytest/Ruff/mypy/foundation. Update separate P2-M2-DATASET handoff, report fragment, evidence, AI usage and contribution records. Commit/push focused PR targeting main, request Member 1 personal review. Do not modify core services, canonical schemas, CI/deployment, interfere with Member 1, approve/merge own PR or begin Phase 3. Stop after assignment.
