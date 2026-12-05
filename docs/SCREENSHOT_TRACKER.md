@@ -24,7 +24,7 @@ Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Pha
 | SS-18 | 2 | PENDING | 18-trace.png | Actual completed run trace viewer | Trace links agent and tool steps under one run. |
 | SS-19 | 2 | PENDING | 19-dashboard.png | Running AgenticOps dashboard populated with actual metrics | Dashboard shows measured agent operations. |
 | SS-20 | 2 | PENDING | 20-drift-report.png | Actual post-ingestion drift report | Drift report measures freshness, coverage and verdict shift. |
-| SS-21 | 1 | PENDING HUMAN RELEASE REVIEW | 21-retrieval-result.png | Actual approved full-corpus evaluation output on >=20 human-authored/verified queries; provisional AI table cannot satisfy this frame | Human-verified measured hybrid retrieval evaluation. |
+| SS-21 | 1 | PENDING | 21-retrieval-result.png | Actual approved full-corpus evaluation output on >=20 human-authored/verified queries; provisional AI table cannot satisfy this frame | Human-verified measured hybrid retrieval evaluation. |
 | SS-22 | 2 | PENDING | 22-finetuning-comparison.png | Actual held-out base/fine-tuned/hosted comparison output | Measured scoring model comparison. |
 
 ## Genuine Phase 0 GitHub backlog now available
