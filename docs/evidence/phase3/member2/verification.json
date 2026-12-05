@@ -1,0 +1,89 @@
+{
+  "executed_at": "2026-12-05T16:15:14.415539+00:00",
+  "base_commit": "88a3482d9a18964c00fb416dc40be71cfa73e019",
+  "scope": "working tree implementation; synthetic tests, not GPU/model/hosted integration",
+  "results": {
+    "pytest": {
+      "command": [
+        "C:\\Users\\shahe\\OneDrive\\Desktop\\SCD Project\\idea-generator-go-no-go\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs"
+      ],
+      "exit_code": 0,
+      "log": "pytest.txt"
+    },
+    "owned-lint": {
+      "command": [
+        "C:\\Users\\shahe\\OneDrive\\Desktop\\SCD Project\\idea-generator-go-no-go\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "services/scorer",
+        "jobs/finetune"
+      ],
+      "exit_code": 0,
+      "log": "owned-lint.txt"
+    },
+    "scope-lint": {
+      "command": [
+        "C:\\Users\\shahe\\OneDrive\\Desktop\\SCD Project\\idea-generator-go-no-go\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.ci_scope",
+        "lint"
+      ],
+      "exit_code": 0,
+      "log": "scope-lint.txt"
+    },
+    "scope-types": {
+      "command": [
+        "C:\\Users\\shahe\\OneDrive\\Desktop\\SCD Project\\idea-generator-go-no-go\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.ci_scope",
+        "types"
+      ],
+      "exit_code": 0,
+      "log": "scope-types.txt"
+    },
+    "owned-types": {
+      "command": [
+        "C:\\Users\\shahe\\OneDrive\\Desktop\\SCD Project\\idea-generator-go-no-go\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "services/scorer",
+        "jobs/finetune"
+      ],
+      "exit_code": 0,
+      "log": "owned-types.txt"
+    },
+    "schema": {
+      "command": [
+        "C:\\Users\\shahe\\OneDrive\\Desktop\\SCD Project\\idea-generator-go-no-go\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.export_schemas",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "schema.txt"
+    },
+    "foundation": {
+      "command": [
+        "C:\\Users\\shahe\\OneDrive\\Desktop\\SCD Project\\idea-generator-go-no-go\\.venv\\Scripts\\python.exe",
+        "-m",
+        "scripts.check_foundation"
+      ],
+      "exit_code": 0,
+      "log": "foundation.txt"
+    },
+    "whitespace": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "whitespace.txt"
+    }
+  }
+}

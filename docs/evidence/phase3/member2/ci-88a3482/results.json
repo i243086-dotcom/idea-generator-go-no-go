@@ -1,0 +1,13 @@
+{
+  "head_sha": "88a3482d9a18964c00fb416dc40be71cfa73e019",
+  "pr_merge_image_sha": "ec472e5c5ad187c027f8d36d1ac172ba35836f39",
+  "run_id": 47539762639,
+  "run_url": "https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47539762639",
+  "backend": {"tests": 259, "failures": 0, "errors": 0, "skipped": 0, "seconds": 13.539},
+  "frontend": {"tests": 8, "failed": 0},
+  "pr_checks_success": 16,
+  "provenance": "Actual gh run status/logs and downloaded python-test-results JUnit artifact; downloaded scorer startup artifact retained separately",
+  "actual_model_inference_verified": false,
+  "actual_gpu_training_verified": false,
+  "actual_hosted_api_verified": false
+}

@@ -1,0 +1,371 @@
+{
+  "$defs": {
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Card Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "platform": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Platform",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "source_group_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Source Group Id",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 2048,
+          "minLength": 8,
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "card_id",
+        "quote",
+        "source",
+        "url",
+        "retrieved_at",
+        "source_group_id",
+        "platform"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "IdeaCard": {
+      "additionalProperties": false,
+      "properties": {
+        "customer": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Customer",
+          "type": "string"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "funding_usd": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Funding Usd"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "niche_tags": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Niche Tags",
+          "type": "array"
+        },
+        "problem": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Problem",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published At"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "stage": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Stage",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 200000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 2048,
+          "minLength": 8,
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "summary",
+        "problem",
+        "customer",
+        "niche_tags",
+        "stage",
+        "funding_usd",
+        "source",
+        "url",
+        "published_at",
+        "fetched_at",
+        "text"
+      ],
+      "title": "IdeaCard",
+      "type": "object"
+    },
+    "IdeaInput": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "idea_id": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Idea Id",
+          "type": "string"
+        },
+        "idea_text": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Idea Text",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/StudentProfile"
+        }
+      },
+      "required": [
+        "idea_id",
+        "idea_text",
+        "profile",
+        "evidence_ids"
+      ],
+      "title": "IdeaInput",
+      "type": "object"
+    },
+    "StudentProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "compute": {
+          "enum": [
+            "laptop",
+            "free_gpu",
+            "paid"
+          ],
+          "title": "Compute",
+          "type": "string"
+        },
+        "goal": {
+          "enum": [
+            "startup",
+            "portfolio",
+            "course_project"
+          ],
+          "title": "Goal",
+          "type": "string"
+        },
+        "hours_per_week": {
+          "maximum": 168,
+          "minimum": 0,
+          "title": "Hours Per Week",
+          "type": "number"
+        },
+        "interests": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Interests",
+          "type": "array"
+        },
+        "profile_version": {
+          "minimum": 1,
+          "title": "Profile Version",
+          "type": "integer"
+        },
+        "skills": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Skills",
+          "type": "array"
+        },
+        "team_size": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Team Size",
+          "type": "integer"
+        },
+        "user_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "User Id",
+          "type": "string"
+        },
+        "weeks_available": {
+          "maximum": 520,
+          "minimum": 1,
+          "title": "Weeks Available",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "skills",
+        "hours_per_week",
+        "weeks_available",
+        "team_size",
+        "compute",
+        "goal",
+        "interests",
+        "user_id",
+        "profile_version"
+      ],
+      "title": "StudentProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cards": {
+      "items": {
+        "$ref": "#/$defs/IdeaCard"
+      },
+      "title": "Cards",
+      "type": "array"
+    },
+    "corpus_version": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "format_version": {
+      "pattern": "^m10-corpus-v1$",
+      "title": "Format Version",
+      "type": "string"
+    },
+    "ideas": {
+      "items": {
+        "$ref": "#/$defs/IdeaInput"
+      },
+      "title": "Ideas",
+      "type": "array"
+    },
+    "source_permissions_confirmed": {
+      "title": "Source Permissions Confirmed",
+      "type": "boolean"
+    },
+    "synthetic_test_only": {
+      "default": false,
+      "title": "Synthetic Test Only",
+      "type": "boolean"
+    },
+    "verdict_tuning_idea_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Verdict Tuning Idea Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format_version",
+    "corpus_version",
+    "source_permissions_confirmed",
+    "cards",
+    "evidence",
+    "ideas"
+  ],
+  "title": "Corpus",
+  "type": "object"
+}

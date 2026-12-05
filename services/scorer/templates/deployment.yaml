@@ -1,0 +1,33 @@
+# Module-owned review template. Resource estimates require target-runtime measurements.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: scorer}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: scorer}}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  template:
+    metadata: {labels: {app: scorer}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001}
+      containers:
+        - name: scorer
+          image: REPLACE_WITH_REVIEWED_M10_IMAGE_DIGEST
+          ports: [{containerPort: 8000}]
+          env:
+            - name: INTERNAL_SERVICE_TOKEN
+              valueFrom: {secretKeyRef: {name: internal-services, key: token}}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          startupProbe: {httpGet: {path: /health, port: 8000}, failureThreshold: 60, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 10}
+          readinessProbe: {httpGet: {path: /ready, port: 8000}, periodSeconds: 10}
+          resources: {requests: {cpu: '1', memory: 2Gi}, limits: {cpu: '2', memory: 4Gi}}
+          volumeMounts: [{name: model, mountPath: /models, readOnly: true}]
+      volumes: [{name: model, persistentVolumeClaim: {claimName: REPLACE_MODEL_PVC}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: scorer}
+spec:
+  selector: {app: scorer}
+  ports: [{port: 8000, targetPort: 8000}]
