@@ -9,6 +9,7 @@ Date: 2026-12-05. Issue/PR: [PR #18](https://github.com/i243086-dotcom/idea-gene
 - PR #18 remains for Member 1's personal review; its latest published head and CI status must be read from GitHub after push. The original Phase 2 human retrieval release gate remains outstanding and was not represented as passed.
 - First synchronized CI run at head `06653a2` exposed a genuine pre-existing job-image contract gap: the shared `job-build (finetune)` check invokes `--check`, but `jobs.finetune.train` required dataset/output and exited 2. The `docker-verify` aggregate therefore failed. Stage A follow-up adds a genuine non-GPU `--check` that verifies installed training dependency imports and canonical schema packaging without claiming GPU/training. Preserve the first failed Actions run as evidence; recheck the latest head before review.
 - The next run at `4090b06` reached the new import check and exposed a separate real dependency mismatch: unpinned PyArrow 26 required NumPy 2 while M10t pins NumPy 1.26.4. The training manifest now pins PyArrow 19.0.1, which has a Python 3.11 wheel and is compatible with NumPy 1.x. The failure was not hidden; CI must verify the pin before review.
+- Tested implementation commit `73615a4df826bf951fa2ffce23c98819f8d259b1`: [Actions run 47551494792](https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47551494792) plus foundation run 47551494787 completed with **23/23 checks successful**, including the required `docker-verify`, actual finetune image build/non-root offline imports, scorer image health, **320 backend tests** and **12 UI tests**. This verifies image packaging and dependency imports, not CUDA execution, model inference, training or deployed M10 readiness.
 
 ## Offline corpus and dataset
 
@@ -17,6 +18,7 @@ Date: 2026-12-05. Issue/PR: [PR #18](https://github.com/i243086-dotcom/idea-gene
 - Output `.runtime/p3/m10-corpus-v1.json` validates against `Corpus`; `.runtime/p3/m10-unlabeled-v1.json` contains **420 actual unlabeled examples** with grouped train/validation/test counts **300/60/60**. All source-permission and training-authorization flags remain **false**. The 60 held-out rows have **zero human-reviewed labels**; all 36 score-anchor cells are missing. The training release gate correctly returns `ready:false`.
 - Local review worksheet `.runtime/p3/m10-idea-review.md` lists every draft and both source links with proposal/source-rights fields explicitly **PENDING**.
 - Full frozen inventory `.runtime/p3/m10-corpus-v1-inventory.json` and companion provenance file are local-only. `m10-corpus-v1.json` is a candidate subset, not an approved training corpus. No source snapshots, KB data, or Phase 2 evaluations were changed.
+- Local SHA256: `m10-corpus-v1.json` `e5647b7371b4ca149d41b923c3999ea47cd9676c6675d81711939ab7d7b60c6d`; `m10-unlabeled-v1.json` `db3fa0f7432e14e596794cfdd4cd668d68fdc0bf3e7f6bc0e59506abe95396b3`; review worksheet `17f41ecf11a0ee329524915f74714639b50f7947ec5cf7defee8d0162db93c42`.
 
 ## Gemini
 
