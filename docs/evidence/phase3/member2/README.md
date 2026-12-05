@@ -2,6 +2,8 @@
 
 Executed5 December2026; implementation88a3482, later notebook/error-report/evidence revision.
 This is independent tooling, not actual fine-tuning or deployed-model quality.
+Terminal logs are UTF-8 with trailing whitespace removed for portable Git checks; raw copies of
+the two affected logs remain ignored under .runtime/p3-raw-evidence/. Error text/results are preserved.
 
 | Check | Actual result | Evidence |
 |---|---|---|
