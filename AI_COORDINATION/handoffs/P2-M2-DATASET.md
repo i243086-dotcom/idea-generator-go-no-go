@@ -4,6 +4,8 @@
 
 Status: PREPARATION COMPLETE, HUMAN QUERY REVIEW AND CORPUS EVALUATION PENDING.
 
+Publication: https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/15 (OPEN); closes #14. Implementation/tested content commit ad0a71eeaed6d62122f14d00697430717c7b34e0. Member 1 personal review requested (`i243086-dotcom`); no review/approval claimed. This later publication-only commit records the PR link; its own hash is in Git. No own approval/merge.
+
 ## Delivered
 
 - `eval/retrieval/queries.ai-draft-v1.json`: 20 explicitly AI-assisted drafts, exact category distribution 4/3/3/3/3/2/2, meaningful student/startup search scenarios, fixed filters, intent, relevance characteristics and specific exclusion/ambiguity guidance.
