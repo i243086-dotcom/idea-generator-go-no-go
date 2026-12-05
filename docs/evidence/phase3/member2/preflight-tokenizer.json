@@ -1,0 +1,12 @@
+{
+  "mode": "tokenizer",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "python": "3.12.10",
+  "transformers": "4.49.0",
+  "training_started": false,
+  "model_type": "qwen2",
+  "prompt_tokens": 36,
+  "assistant_boundary_verified": true,
+  "tokenizer_class": "Qwen2TokenizerFast"
+}

@@ -8,3 +8,5 @@ The human explicitly said Gemini training-label permission was unconfirmed. Scri
 for that use without a documented permission record. No genuine provider request, human labeling,
 GPU training, successful adapter or performance improvement is claimed. Test-only fixtures are
 explicitly synthetic. Actual verification commands/outcomes are in this directory.
+
+| 2026-12-05 | OpenAI Codex, Member2 follow-up | Prepare exact Colab/corpus/M10-M5/Gemini/human-review instructions and verify safe pre-data checks | Added a standalone no-training preflight and companion generator, verified actual pinned Qwen tokenizer in isolated CPU tooling, diagnosed missing Jinja2 and recorded actual evidence; inspected native Colab login and stopped at Google's account re-verification requirement. Human cloud verification/labels remain pending. | Conserve GPU quota while separating public-base checks from training and removing ambiguous operating steps. |
