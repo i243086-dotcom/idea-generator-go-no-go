@@ -1,17 +1,16 @@
-# Actual frozen corpus inventory for Member2
+# Frozen actual corpus inventory
 
-Version kb-v43:1705 unique cards,1747 chunks; GitHub985,HackerNews128,ProductHunt592.
-All records are actual source acquisitions through M4/M5. This file exports derived identifiers
-and links, not third-party copyrighted source text. Raw API snapshots remain local/private under
-.runtime/p2/source-snapshots; no public redistribution license is inferred. Corpus was clustered
-into8 named groups; historical trend classifications are all insufficient_data (honest sparse
-recent-month coverage), not invented rising/saturated trends.10 source-linked request-language
-observations are candidates for further investigation, not verified unmet market gaps.
+Version **kb-v46**: 1,705 unique cards / 1,747 chunks; GitHub 985, Hacker News 128, Product Hunt 592.
+All cards were acquired through M4/M5. This derived-ID inventory contains no source text or credentials.
+Raw snapshots stay private under `.runtime/p2/source-snapshots/`; public visibility is not a redistribution license.
 
-Canonical API: schemas/P2_RETRIEVAL.md. Member1 live adapter scripts.retrieval_adapter:search maps
-Member2 reranked→hybrid_rerank and date_from/date_to→published_from/published_to, enforcing the
-fixed EVAL_CORPUS_VERSION. Use --corpus docs/evidence/phase2/member1/corpus-inventory.json with
-the independently human-authored dataset and all4 harness modes. Set KB_URL to the actual internal
-service endpoint, INTERNAL_SERVICE_TOKEN privately, EVAL_CORPUS_VERSION=kb-v43. Never put secrets
-in a command argument or dataset. This inventory is actual; human queries/qrels/baseline approval
-are separate Member2 work and are not claimed complete here. No eval/retrieval files modified.
+The original kb-v43 inventory has exactly the same card IDs and evidence-to-card links. An actual repeat
+exposed a duplicate-alias overwrite bug; the genuine original primary record was restored, the pipeline
+fixed, and a full new-run repeat passed with zero added/updated cards. M7 recomputation advanced metadata
+to kb-v46. Preserve historical failure evidence; do not use those transient versions as baselines.
+
+Canonical interface: schemas/P2_RETRIEVAL.md. Live adapter: scripts.retrieval_adapter:search.
+Use --corpus docs/evidence/phase2/member1/corpus-inventory.json, actual KB_URL, private
+INTERNAL_SERVICE_TOKEN and EVAL_CORPUS_VERSION=kb-v46. Member2 owns human queries/qrels.
+Its approved PR13 harness is merged. The 20-query human dataset remains pending; this inventory is not
+a quality result or approved baseline. All four modes must use the same corpus, filters and judgments.
