@@ -5,7 +5,8 @@ Member 2. Deadline: 6 December 2026, Asia/Karachi; confirm the GCR submission cu
 
 Phase 1 was accepted and PR #10 merged. This Phase 2 branch implements real three-source data
 collection and hybrid retrieval, preserving the Phase 1 authentication, profile, validation,
-deterministic verdict, SSE and trace workflow. Phase 2 PR #16 remains draft because the final
+deterministic verdict, SSE and trace workflow. Phase 2 PR #16 is ready for Member 2's technical review;
+it must not be merged as an accepted Phase 2 release because the final
 20-query human-authored and verified relevance benchmark and baseline are pending. Phase 3 scoring
 and fine-tuning have not begun. The active status is in [P2-M1 handoff](AI_COORDINATION/handoffs/P2-M1.md).
 

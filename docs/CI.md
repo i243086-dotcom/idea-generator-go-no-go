@@ -134,6 +134,12 @@ tests. Tested head `7dad374` passed all21 GitHub checks (run47544969446); downlo
 270 backend tests, zero failures/errors/skips. Six analyst cases and12 UI cases passed locally with
 Ruff/mypy/UI lint/types/build. A subsequent handoff-only commit needs its own check readback;
 previous-head success is never called latest-head evidence.
+
+Coordinator-authorized provisional AI-assisted evaluation is separate from the required human
+release gate. `scripts/provisional_retrieval_eval.py` is in the shared Ruff/mypy scope and produces
+observed AI-only metrics with no approved floor. Its tested head `0c1b5a7` passed all21 GitHub
+checks (run47547491537) with downloaded JUnit270/0/0/0. Member2's `--release` evaluator and an
+actual human-approved baseline remain required; CI fixture success does not substitute for them.
 UI12component tests pass. Model artifacts are preloaded only in explicit build/test setup, with pinned hashes.
 
 New retrieval-check executes actual ONNX+PostgreSQL retrieval regression on explicitly synthetic fixtures and

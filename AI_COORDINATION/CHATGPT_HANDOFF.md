@@ -11,7 +11,7 @@ Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b0
 ## MEMBER 1 - CODEX 1
 
 
-Current Member1 task: [P2-M1](handoffs/P2-M1.md), branch feat/p2-data-rag, issue11, draftPR16.
+Current Member1 task: [P2-M1](handoffs/P2-M1.md), branch feat/p2-data-rag, issue11, PR16 ready for Member2 technical review; human release gate pending.
 Phase1 accepted; PR10 merged as e1f392a and preserved Member2 ancestry (PR6 indirectly merged).
 Reviewed harness PR13 and AI-query-draft PR15 are merged/integrated. Genuine1705-card/1747-chunk Compose
 corpus frozen at kb-v50; the kb-v46 worksheet's 236 candidates and all80 ordered four-mode lists remain
@@ -20,7 +20,7 @@ grades/query authorship, so no human quality baseline is claimed. M4/M5/M6/M6i/M
 and Compose/Kube workflow/restart/policy tests pass. Focused Product Hunt date-provenance correction
 was deployed and checked in both runtimes. Full results, PR status and human action are in P2-M1 handoff.
 Tested head `7dad374`: GitHub Actions run47544969446 has21/21 SUCCESS and downloaded JUnit270/0/0/0.
-Draft PR16 requests Member2 review. Human benchmark/query authorship and baseline approval remain pending.
+PR16 requests Member2 review. Human benchmark/query authorship and baseline approval remain pending.
 Coordinator-authorized two-pass AI-only provisional kb-v50 evaluation is now recorded with actual
 20-query/four-mode pooled Recall/MRR/Precision/nDCG and latency in Phase2 evidence. It has no
 approved floor or human reviewer; mandatory human release evaluation remains open.
@@ -165,5 +165,6 @@ Real Compose/Kubernetes workflow and restart persistence passed with1705 genuine
 Kube subsequently collected12 additional genuine ProductHunt cards via a manual run of its CronJob template.
 Mandatory Calico egress boundary passed: M5 allowed, scouts/KB/profile denied, required internal calls allowed.
 KB runtime cannot read M2 users. Human review of20queries/236pooled candidates remains external; Member2
-is preparing/verifying the portable worksheet. DraftPR16 exposes real expanded21checks. Latest status and
+is preparing/verifying the portable worksheet. PR16 now exposes real expanded21checks and is ready
+for technical review; human release acceptance remains pending. Latest status and
 final results must be read from handoffs/P2-M1.md, not historical pre-integration reports.

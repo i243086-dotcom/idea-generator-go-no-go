@@ -11,6 +11,7 @@ credentials, model weights and the unverified human worksheet remain ignored in 
 | `retrieval-quality-investigation.json`, `final-review-integrity.json` | Actual source/date/ranking/latency diagnostics and integrity of Member 2's **AI-only** ZIP; no human qrels or quality baseline. |
 | `evaluator-release-blocked.json` | Actual Member 2 release CLI exited 2 with `quality_gate=invalid` on its AI-only preparation dataset; no passing quality report was emitted. |
 | `PROVISIONAL_RETRIEVAL_EVALUATION.md`, `provisional-ai-retrieval-evaluation.json`, `provisional-ai-reference-v1.json` | Actual four-mode kb-v50 results scored with two-pass AI judgments; comparison table, per-query metrics, latency and an **unapproved** observed reference. Human release gate stays separate. |
+| `github-checks-0c1b5a7.json` | Actual provisional evaluator implementation head: 21/21 GitHub checks SUCCESS and downloaded JUnit 270 tests with zero failures/errors/skips. |
 | `compose-integration-final.json`, `kube-integration-final.json` | Actual authenticated end-to-end M3/M6/M11/M13 workflow, citations, SSE, ownership, replay and restart on separate corpus instances. |
 | `compose-analyst-v2.json`, `kube-analyst-v2.json` | Actual authenticated focused rollout: eight niches, launch counts all unknown, eight insufficient-data classifications. |
 | `kube-networkpolicy.json`, `reproduce_networkpolicy.py` | Actual eight positive/negative Calico probes, including only M5 outside egress and restricted KB DB role. |
