@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "card_ids": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "type": "string"
+      },
+      "maxItems": 100000,
+      "title": "Card Ids",
+      "type": "array"
+    },
+    "corpus_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "evidence_to_card": {
+      "additionalProperties": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.:-]+$",
+        "type": "string"
+      },
+      "maxProperties": 100000,
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "title": "Evidence To Card",
+      "type": "object"
+    }
+  },
+  "required": [
+    "corpus_version",
+    "card_ids",
+    "evidence_to_card"
+  ],
+  "title": "CorpusInventory",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+{
+  "mode": "compose",
+  "transport": "Actual deployment HTTP; no doubles",
+  "result": "PASS",
+  "registration_login_profile_versions": "PASS",
+  "actual_m2_m3_m6_m11_m13_workflow": "PASS",
+  "evidence_count": 7,
+  "corpus_version": "kb-v50",
+  "unique_cards": 1705,
+  "source_counts": {
+    "github": 985,
+    "hackernews": 128,
+    "producthunt": 592
+  },
+  "verdict": "INSUFFICIENT_EVIDENCE",
+  "numerical_score": null,
+  "sse_event_count": 7,
+  "trace_count": 3,
+  "decision_latency_ms": 731.0130429978017,
+  "idempotency_authentication_ownership": "PASS",
+  "profile_run_verdict_trace_evidence_and_sse_survive_restart": "PASS"
+}

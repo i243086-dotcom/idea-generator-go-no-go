@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "added": {
+      "minimum": 0,
+      "title": "Added",
+      "type": "integer"
+    },
+    "chunks_added": {
+      "minimum": 0,
+      "title": "Chunks Added",
+      "type": "integer"
+    },
+    "completed_at": {
+      "format": "date-time",
+      "title": "Completed At",
+      "type": "string"
+    },
+    "corpus_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Corpus Version",
+      "type": "string"
+    },
+    "duplicates": {
+      "minimum": 0,
+      "title": "Duplicates",
+      "type": "integer"
+    },
+    "received": {
+      "minimum": 0,
+      "title": "Received",
+      "type": "integer"
+    },
+    "rejected": {
+      "minimum": 0,
+      "title": "Rejected",
+      "type": "integer"
+    },
+    "rejection_reasons": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Rejection Reasons",
+      "type": "object"
+    },
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "updated": {
+      "minimum": 0,
+      "title": "Updated",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "run_id",
+    "received",
+    "added",
+    "updated",
+    "duplicates",
+    "rejected",
+    "chunks_added",
+    "rejection_reasons",
+    "corpus_version",
+    "completed_at"
+  ],
+  "title": "IngestionRun",
+  "type": "object"
+}

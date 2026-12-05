@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "niches": {
+      "items": {
+        "maxLength": 256,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Niches",
+      "type": "array"
+    },
+    "published_from": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published From"
+    },
+    "published_to": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published To"
+    },
+    "sources": {
+      "items": {
+        "enum": [
+          "hackernews",
+          "github",
+          "producthunt"
+        ],
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "title": "RetrievalFilters",
+  "type": "object"
+}

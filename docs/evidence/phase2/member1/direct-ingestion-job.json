@@ -1,0 +1,13 @@
+{
+  "test": "Actual independent non-root Docker M6i --direct against disposable PostgreSQL",
+  "source_snapshot": "hackernews-000.json",
+  "snapshot_sha256": "9c501cc64cce7f8416c459f9d93df91d3516642b0ce86aae1cfed919214b8721",
+  "input_cards": 100,
+  "result": "PASS",
+  "cards_after_repeat": 100,
+  "chunks": 135,
+  "embedding_dimensions": 384,
+  "reports_identical": true,
+  "new_cards_on_replay": 0,
+  "cleanup": "Only the newly created UUID-named isolated test database removed; application KB untouched"
+}

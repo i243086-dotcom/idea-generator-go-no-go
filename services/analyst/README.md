@@ -1,7 +1,5 @@
-# M7: analyst
+# analyst
 
-Owner: Member 1.
+M7: authenticated deterministic embedding clusters, actual-date monthly counts, sparse-data limitations and source-linked request observations.
 
-Named niches, monthly trends and gaps.
-
-Phase 0 boundary placeholder only; no executable module, tests or image exists. Implement only after an explicit coordinator task and contract review. Each module must retain an independent image/deployment; jobs use their own images. Every long-running service requires /health and /ready. M1 UI lives in services/ui; gateway in services/gateway.
+Independent non-root image, /health and dependency/storage-aware /ready. See [operations](../../docs/P2_DATA_RAG.md), canonical schemas and actual Phase2 evidence. Runtime authentication uses private INTERNAL_SERVICE_TOKEN; never expose it to the browser.

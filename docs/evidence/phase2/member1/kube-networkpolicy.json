@@ -1,0 +1,58 @@
+[
+  {
+    "test": "M5 current external TCP to permitted source allowed",
+    "passed": true,
+    "exit_code": 0,
+    "output": "Actual permitted-source TCP connection established",
+    "error": ""
+  },
+  {
+    "test": "M5 real allow-listed HackerNews fetch succeeds (cache flag explicit)",
+    "passed": true,
+    "exit_code": 0,
+    "output": "{\"http\": 200, \"source\": \"hackernews\", \"cache_hit\": false, \"external_source_data_id\": 8863}",
+    "error": ""
+  },
+  {
+    "test": "scouts direct access to same external source denied",
+    "passed": true,
+    "exit_code": 1,
+    "output": "",
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"/usr/local/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nTimeoutError: timed out\ncommand terminated with exit code 1"
+  },
+  {
+    "test": "kb direct access to same external source denied",
+    "passed": true,
+    "exit_code": 1,
+    "output": "",
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"/usr/local/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nTimeoutError: timed out\ncommand terminated with exit code 1"
+  },
+  {
+    "test": "profile direct access to same external source denied",
+    "passed": true,
+    "exit_code": 1,
+    "output": "",
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.12/socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"/usr/local/lib/python3.12/socket.py\", line 850, in create_connection\n    sock.connect(sa)\nTimeoutError: timed out\ncommand terminated with exit code 1"
+  },
+  {
+    "test": "M3 internal KB communication allowed",
+    "passed": true,
+    "exit_code": 0,
+    "output": "200",
+    "error": ""
+  },
+  {
+    "test": "M4 internal M5 communication allowed",
+    "passed": true,
+    "exit_code": 0,
+    "output": "200",
+    "error": ""
+  },
+  {
+    "test": "KB runtime role cannot read M2 users",
+    "passed": true,
+    "exit_code": 0,
+    "output": "KB cards 1717\nPASS: KB runtime denied M2 users table",
+    "error": ""
+  }
+]

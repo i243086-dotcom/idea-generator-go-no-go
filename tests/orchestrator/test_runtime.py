@@ -232,3 +232,66 @@ def test_readiness_requires_actual_dependencies(backend):
     assert client.get("/ready").status_code == 503
     assert client.get("/health").status_code == 200
     client.close()
+
+
+@pytest.mark.asyncio
+async def test_phase2_empty_retrieval_bounded_scout_and_durable_replay(backend, monkeypatch):
+    """HTTP doubles test orchestration decisions; deployment evidence uses real services."""
+    from schemas import SearchResponse
+    from services.orchestrator.retrieval import retrieve
+
+    monkeypatch.setattr(orch, "KB_URL", "http://kb")
+    monkeypatch.setattr(orch, "SCOUTS_URL", "http://scouts")
+    original = backend.handle
+    counts = defaultdict(int)
+
+    def handle(request):
+        assert request.headers["X-Internal-Token"] == SECRET
+        if request.url.host == "kb":
+            counts["search"] += 1
+            body = json.loads(request.content)
+            assert body["top_k"] == 8
+            result = SearchResponse.model_validate({
+                "query": body["query"], "mode": "hybrid_rerank", "results": [],
+                "corpus": {"corpus_version": "synthetic-v1", "unique_cards": 0,
+                    "chunks": 0, "source_counts": {}, "missing_publication_dates": 0,
+                    "stale_cards": 0, "latest_fetched_at": None, "niche_counts": {}},
+                "cache_hit": False, "latency_ms": 1, "embedding_version": "test-only",
+                "reranker_version": "test-only", "insufficient_reason": "Synthetic empty corpus"})
+            return httpx.Response(200, json=result.model_dump(mode="json"))
+        if request.url.host == "scouts":
+            counts["scout"] += 1
+            body = json.loads(request.content)
+            assert body["limit"] == 5 and body["source"] == "github"
+            return httpx.Response(200, json={"source": "github", "cards": [],
+                "next_cursor": None, "rejected": 0, "errors": [],
+                "fetched": 0, "checkpoint_id": "synthetic_checkpoint"})
+        return original(request)
+
+    monkeypatch.setattr(backend, "handle", handle)
+    async with orch.client(SECRET) as client:
+        result = await retrieve(client, backend.run, orch.KB_URL, orch.SCOUTS_URL)
+        assert not result.results
+        # A new Journal instance reads durable checkpoints, not in-memory cached responses.
+        assert Journal(orch.STORE).retrieval(backend.run.run_id) == result
+        again = await retrieve(client, backend.run, orch.KB_URL, orch.SCOUTS_URL)
+        assert again == result
+    assert counts == {"search": 1, "scout": 1}
+    assert {key[1] for key in backend.traces} == {10, 11, 13}
+
+
+@pytest.mark.asyncio
+async def test_phase2_kb_outage_fails_run_and_retains_error_trace(backend, monkeypatch):
+    monkeypatch.setattr(orch, "KB_URL", "http://kb")
+    original = backend.handle
+
+    def handle(request):
+        if request.url.host == "kb":
+            raise httpx.ConnectError("Synthetic KB outage", request=request)
+        return original(request)
+
+    monkeypatch.setattr(backend, "handle", handle)
+    await orch.execute(backend.run, SECRET)
+    assert backend.run.state == "failed" and backend.run.result is None
+    assert not any(request.url.path == "/verdict" for request in backend.calls)
+    assert backend.traces[(backend.run.run_id, 10)].error is not None

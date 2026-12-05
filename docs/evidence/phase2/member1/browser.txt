@@ -1,0 +1,2 @@
+2026-12-05: node services/ui/scripts/smoke-phase2.mjs
+PASS: actual updated Compose UI browser registration/login, profile v1/v2, validation, persisted M11 abstention verdict, six missing-evidence dimensions, live progress, mobile layout and logout. Desktop/mobile screenshots recaptured after source-record-date label correction.

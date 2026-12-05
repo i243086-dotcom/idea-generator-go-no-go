@@ -1,5 +1,13 @@
 # Project agent instructions
 
+Current coordinator authorization: Phase 1 accepted and PR10 merged as e1f392a. Member 1 owns
+Phase 2 M4/M5/M6/M6i/M7 implementation and necessary shared integration on feat/p2-data-rag.
+Member 2 independently owns eval/retrieval/ and its supporting evaluation tests/docs: do not edit
+those files. Publish stable canonical retrieval contracts first, then integrate their reviewed PR
+after human merge. This supersedes earlier phase/ownership restrictions only for this task.
+No Phase 3, synthetic corpus/labels, self approval, unreviewed merge or security bypass.
+See AI_COORDINATION/tasks/P2-M1.md. Preserve original assignment documents and all prior evidence.
+
 Coordinator override for centralized Phase 1 completion: Member 2 handed over and stopped at
 c458b1050b3fa3515cbd72671c2a5529145afda1. Member 1 may correct all Phase 1 services/rubrics/shared
 files and perform the full Phase 1 integration on feat/p1-completion. Preserve history/authorship

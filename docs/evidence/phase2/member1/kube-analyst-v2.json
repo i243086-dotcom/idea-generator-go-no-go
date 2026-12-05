@@ -1,0 +1,8 @@
+{
+  "corpus_version": "kb-v44",
+  "algorithm_version": "spherical-kmeans-monthly-v2",
+  "niche_count": 8,
+  "monthly_points": 1628,
+  "months_with_nonnull_launch_count": 0,
+  "insufficient_data_niches": 8
+}

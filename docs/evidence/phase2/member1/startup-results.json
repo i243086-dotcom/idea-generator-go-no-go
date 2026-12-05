@@ -1,0 +1,46 @@
+[
+  {
+    "service": "profile",
+    "exit_code": 0
+  },
+  {
+    "service": "gateway",
+    "exit_code": 0
+  },
+  {
+    "service": "ui",
+    "exit_code": 0
+  },
+  {
+    "service": "orchestrator",
+    "exit_code": 0
+  },
+  {
+    "service": "verdict",
+    "exit_code": 0
+  },
+  {
+    "service": "agentops",
+    "exit_code": 0
+  },
+  {
+    "service": "tools",
+    "exit_code": 0
+  },
+  {
+    "service": "scouts",
+    "exit_code": 0
+  },
+  {
+    "service": "kb",
+    "exit_code": 0
+  },
+  {
+    "service": "analyst",
+    "exit_code": 0
+  },
+  {
+    "job": "ingestion",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "zip_sha256": "9bcc7cbbe9ec663332a603beecdbcd42726481e80c375cd3b0e8f3668c47dd79",
+  "bytes": 656352,
+  "manifest_ok": true,
+  "queries": 20,
+  "candidates": 236,
+  "missing_card_ids": [],
+  "missing_evidence_ids": [],
+  "human_grade_count": 0,
+  "ai_grade_distribution": {
+    "0": 200,
+    "1": 29,
+    "2": 6,
+    "3": 1
+  },
+  "original_candidate_ids_identical": true,
+  "corpus_version": "kb-v46"
+}

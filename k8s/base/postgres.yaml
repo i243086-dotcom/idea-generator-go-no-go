@@ -82,7 +82,8 @@
                   "idea_generator"
                 ]
               },
-              "periodSeconds": 5
+              "periodSeconds": 5,
+              "timeoutSeconds": 3
             },
             "livenessProbe": {
               "exec": {
@@ -95,7 +96,8 @@
                 ]
               },
               "initialDelaySeconds": 30,
-              "periodSeconds": 15
+              "periodSeconds": 15,
+              "timeoutSeconds": 3
             }
           }
         ]

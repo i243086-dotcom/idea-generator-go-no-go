@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cursor": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cursor"
+    },
+    "limit": {
+      "default": 25,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "query": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Query",
+      "type": "string"
+    },
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "hackernews",
+        "github",
+        "producthunt"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "step_id": {
+      "default": 100,
+      "minimum": 10,
+      "title": "Step Id",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "source",
+    "run_id"
+  ],
+  "title": "ScoutRequest",
+  "type": "object"
+}

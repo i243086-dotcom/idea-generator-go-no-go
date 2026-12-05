@@ -1,0 +1,68 @@
+[
+  {
+    "service": "kb",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 5.61
+  },
+  {
+    "service": "tools",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 5.02
+  },
+  {
+    "service": "scouts",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 6.55
+  },
+  {
+    "service": "analyst",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 10.3
+  },
+  {
+    "service": "profile",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 7.11
+  },
+  {
+    "service": "gateway",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 5.16
+  },
+  {
+    "service": "orchestrator",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 7.56
+  },
+  {
+    "service": "verdict",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 11.34
+  },
+  {
+    "service": "agentops",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 13.0
+  },
+  {
+    "service": "ui",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 8.02
+  },
+  {
+    "service": "ingestion",
+    "tag": "ca3a54b",
+    "exit_code": 0,
+    "seconds": 5.39
+  }
+]

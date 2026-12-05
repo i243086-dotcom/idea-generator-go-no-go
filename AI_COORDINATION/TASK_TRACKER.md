@@ -44,3 +44,13 @@ Earlier P1-M2 and integration-blocked rows describe historical pre-takeover stat
 over at c458b10; its PR6 remains open/unmerged, not approved. Authorized full integration now passed
 locally through actual services, without requiring the incomplete original PR6 merge. Human peer
 review/coordinator acceptance pending; no Phase2 task started. Full details: handoffs/P1-COMPLETION.md.
+
+## Phase2 superseding task status
+
+| Task | Owner | Dependencies | Status | Branch | Issue | PR |
+|---|---|---|---|---|---|---|
+| P2-M1 | Member1 primary | Accepted PR10; merged PR13/15 | IN PROGRESS: actual implementation/Compose/Kube/policy and AI-only provisional four-mode metrics verified; human release benchmark pending | feat/p2-data-rag |11| PR16 ready for personal technical review; no merge before release gate |
+| P2-M2 evaluation | Member2 | Stable schemas/P2_RETRIEVAL.md, frozen Compose kb-v50 identity-compatible with kb-v46 pool | IN PROGRESS: harness PR13 and drafts PR15 merged; final ZIP has AI-only grades, zero human verification | separate Member2 branches |12/14|13/15 MERGED |
+
+Earlier historical no-Phase2/open-PR6 notes are superseded by the authorized task and merged PR10.
+No human benchmark authorship/relevance approval is inferred from draft-code PR approval.

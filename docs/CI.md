@@ -123,3 +123,34 @@ the original private file remains unchanged and its harness failures are disclos
 were silently weakened. Local discovery/lint/types/image inventories and deployment results are
 in completion evidence. Final latest online checks are recorded in P1-COMPLETION handoff.
 The same eight mandatory check names remain unchanged; no protection/review relaxation needed.
+
+## Phase2 implemented-module checks
+
+Inventory now builds/starts10runtime images and builds the independent ingestion job image. docker-verify
+aggregates service-inventory, all applicable docker-build matrix jobs and job-build; it fails if a present
+job fails. Job startup runs offline --check as non-root; this does not claim database readiness. Canonical
+schemas and foundation checker remain active. Python scope automatically includes jobs/services/schemas/eval/
+tests. Tested head `7dad374` passed all21 GitHub checks (run47544969446); downloaded JUnit reports
+270 backend tests, zero failures/errors/skips. Six analyst cases and12 UI cases passed locally with
+Ruff/mypy/UI lint/types/build. A subsequent handoff-only commit needs its own check readback;
+previous-head success is never called latest-head evidence.
+
+Coordinator-authorized provisional AI-assisted evaluation is separate from the required human
+release gate. `scripts/provisional_retrieval_eval.py` is in the shared Ruff/mypy scope and produces
+observed AI-only metrics with no approved floor. Its tested head `0c1b5a7` passed all21 GitHub
+checks (run47547491537) with downloaded JUnit270/0/0/0. Member2's `--release` evaluator and an
+actual human-approved baseline remain required; CI fixture success does not substitute for them.
+UI12component tests pass. Model artifacts are preloaded only in explicit build/test setup, with pinned hashes.
+
+New retrieval-check executes actual ONNX+PostgreSQL retrieval regression on explicitly synthetic fixtures and
+the reviewed Member2 evaluator unit tests. It is a fixture gate, not full-corpus quality. Full-corpus human
+queries/qrels/measured versioned baseline remain separately required. Existing eight required status names
+are unchanged: foundation-check,python-lint,python-types,schema-check,python-tests,ui-check,manifest-check,
+docker-verify. No review/protection rule was changed. After peer review, administrator may additionally require
+retrieval-check; do not replace the eight existing checks or remove up-to-date/human review requirements.
+
+Genuine initial PR16 failure: foundation whitespace check detected trailing blank lines in copied evidence
+logs; normalized formatting and preserved actual result content. Other20checks passed at e0105d0.
+At `ca3a54b`, Python CI failed five tests because a test-only local runner modified the Redis URL for
+subsequent tests; `73d28a7` restored the environment and all21 checks passed. Genuine failure evidence
+is retained privately. Latest-head outcomes are recorded in P2-M1 handoff after publication.

@@ -82,7 +82,8 @@ services:
       - CMD
       - python
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
@@ -106,7 +107,8 @@ services:
       - CMD
       - python
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
@@ -124,7 +126,8 @@ services:
       - CMD
       - python
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
@@ -144,6 +147,8 @@ services:
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
       ORCHESTRATOR_STORE: /var/lib/orchestrator/state.sqlite3
       ENGINE_CONFIG_PATH: /etc/idea/engine-v1.json
+      KB_URL: http://kb:8000
+      SCOUTS_URL: http://scouts:8000
     depends_on:
       profile:
         condition: service_healthy
@@ -151,12 +156,17 @@ services:
         condition: service_healthy
       agentops:
         condition: service_healthy
+      kb:
+        condition: service_healthy
+      scouts:
+        condition: service_healthy
     healthcheck:
       test:
       - CMD
       - python
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
@@ -180,7 +190,8 @@ services:
       - CMD
       - python
       - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=3)
       interval: 10s
       timeout: 5s
       retries: 10
@@ -207,10 +218,167 @@ services:
       timeout: 5s
       retries: 10
     mem_limit: 128m
+  tools:
+    image: idea-tools:${IMAGE_TAG:-p2-dev}
+    build:
+      context: .
+      dockerfile: services/tools/Dockerfile
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      PRODUCTHUNT_TOKEN: ${PRODUCTHUNT_TOKEN:?configure the authorized official API
+        token}
+      AGENTOPS_URL: http://agentops:8000
+      TOOLS_STORE: /var/lib/tools/state.sqlite3
+    depends_on:
+      agentops:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=5)
+      interval: 15s
+      timeout: 8s
+      retries: 20
+      start_period: 15s
+    mem_limit: 256m
+    restart: unless-stopped
+    volumes:
+    - tools-data:/var/lib/tools
+  scouts:
+    image: idea-scouts:${IMAGE_TAG:-p2-dev}
+    build:
+      context: .
+      dockerfile: services/scouts/Dockerfile
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      TOOLS_URL: http://tools:8000
+      SCOUT_STORE: /var/lib/scouts/checkpoints.sqlite3
+    depends_on:
+      tools:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=5)
+      interval: 15s
+      timeout: 8s
+      retries: 20
+      start_period: 15s
+    mem_limit: 256m
+    restart: unless-stopped
+    volumes:
+    - scouts-data:/var/lib/scouts
+  kb-migrate:
+    image: idea-kb:${IMAGE_TAG:-p2-dev}
+    build:
+      context: .
+      dockerfile: services/kb/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://app:${POSTGRES_PASSWORD}@postgres:5432/idea_generator
+      KB_DB_PASSWORD: ${KB_DB_PASSWORD:?run scripts/init_p2_env.py}
+    command:
+    - python
+    - -m
+    - services.kb.bootstrap
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+    mem_limit: 256m
+  kb:
+    image: idea-kb:${IMAGE_TAG:-p2-dev}
+    build:
+      context: .
+      dockerfile: services/kb/Dockerfile
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      KB_DATABASE_URL: postgresql+psycopg://kb_app:${KB_DB_PASSWORD}@postgres:5432/idea_generator
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      kb-migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=5)
+      interval: 15s
+      timeout: 8s
+      retries: 20
+      start_period: 15s
+    mem_limit: 768m
+    restart: unless-stopped
+  analyst:
+    image: idea-analyst:${IMAGE_TAG:-p2-dev}
+    build:
+      context: .
+      dockerfile: services/analyst/Dockerfile
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      KB_URL: http://kb:8000
+      ANALYST_STORE: /var/lib/analyst/niches.sqlite3
+    depends_on:
+      kb:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',
+        timeout=5)
+      interval: 15s
+      timeout: 8s
+      retries: 20
+      start_period: 15s
+    mem_limit: 384m
+    restart: unless-stopped
+    volumes:
+    - analyst-data:/var/lib/analyst
+  ingestion:
+    image: idea-ingestion:${IMAGE_TAG:-p2-dev}
+    build:
+      context: .
+      dockerfile: jobs/ingestion/Dockerfile
+    profiles:
+    - jobs
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      SCOUTS_URL: http://scouts:8000
+      KB_URL: http://kb:8000
+    command:
+    - --source
+    - hackernews
+    - --max-batches
+    - '1'
+    - --limit
+    - '20'
+    volumes:
+    - ingestion-data:/var/lib/ingestion
+    depends_on:
+      kb:
+        condition: service_healthy
+      scouts:
+        condition: service_healthy
+    mem_limit: 768m
 volumes:
   postgres-data: null
   agentops-data: null
   orchestrator-data: null
+  tools-data: null
+  scouts-data: null
+  analyst-data: null
+  ingestion-data: null
 networks:
   default:
     internal: false
