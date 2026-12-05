@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "NicheMembership": {
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Card Id",
+          "type": "string"
+        },
+        "niche_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Niche Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "card_id",
+        "niche_id"
+      ],
+      "title": "NicheMembership",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "expected_corpus_version": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Expected Corpus Version",
+      "type": "string"
+    },
+    "memberships": {
+      "items": {
+        "$ref": "#/$defs/NicheMembership"
+      },
+      "maxItems": 10000,
+      "title": "Memberships",
+      "type": "array"
+    }
+  },
+  "required": [
+    "expected_corpus_version",
+    "memberships"
+  ],
+  "title": "NicheIndexRequest",
+  "type": "object"
+}

@@ -1,4 +1,5 @@
 """Canonical Phase 2 data/search contracts; IdeaCard/EvidenceItem remain defined once."""
+
 from __future__ import annotations
 
 from datetime import date
@@ -32,8 +33,11 @@ class FetchRequest(Contract):
 
     @model_validator(mode="after")
     def source_operation(self) -> Self:
-        allowed = {"hackernews": {"hn_list", "hn_item"}, "github": {"github_search"},
-                   "producthunt": {"producthunt_posts"}}
+        allowed = {
+            "hackernews": {"hn_list", "hn_item"},
+            "github": {"github_search"},
+            "producthunt": {"producthunt_posts"},
+        }
         if self.operation not in allowed[self.source]:
             raise ValueError("operation does not belong to source")
         return self
@@ -70,7 +74,10 @@ class CollectedCard(Contract):
 
     @model_validator(mode="after")
     def matching_source(self) -> Self:
-        if self.card.source != self.provenance.source or self.card.url != self.provenance.source_url:
+        if (
+            self.card.source != self.provenance.source
+            or self.card.url != self.provenance.source_url
+        ):
             raise ValueError("card and provenance source/URL must match")
         return self
 
@@ -197,6 +204,7 @@ class NicheResult(Contract):
     evidence_ids: list[ShortText]
     gaps: list[GapRecord]
     limitations: list[Text]
+    member_card_ids: list[OpaqueID] = Field(default_factory=list, max_length=10000)
 
 
 class TrendResponse(Contract):
@@ -204,3 +212,13 @@ class TrendResponse(Contract):
     algorithm_version: ShortText
     niches: list[NicheResult]
     generated_at: Timestamp
+
+
+class NicheMembership(Contract):
+    card_id: OpaqueID
+    niche_id: OpaqueID
+
+
+class NicheIndexRequest(Contract):
+    expected_corpus_version: ShortText
+    memberships: list[NicheMembership] = Field(max_length=10000)
