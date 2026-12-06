@@ -1,0 +1,15 @@
+{
+  "apiVersion": "batch/v1", "kind": "Job",
+  "metadata": {"name": "agentops-evaluation", "namespace": "idea-validator"},
+  "spec": {"backoffLimit": 0, "activeDeadlineSeconds": 180,
+    "template": {"metadata": {"labels": {"app": "agentops-evaluator"}},
+      "spec": {"automountServiceAccountToken": false, "restartPolicy": "Never",
+        "securityContext": {"runAsNonRoot": true, "runAsUser": 10001, "runAsGroup": 10001, "fsGroup": 10001, "seccompProfile": {"type": "RuntimeDefault"}},
+        "containers": [{"name": "evaluation", "image": "idea-agentops:p4-dev", "imagePullPolicy": "Never",
+          "command": ["python", "-m", "eval.agentops"], "args": ["--output", "/data/faults.json", "--agentops-url", "http://agentops:8000"],
+          "env": [{"name": "INTERNAL_SERVICE_TOKEN", "valueFrom": {"secretKeyRef": {"name": "app-secrets", "key": "INTERNAL_SERVICE_TOKEN"}}}],
+          "securityContext": {"allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true, "capabilities": {"drop": ["ALL"]}},
+          "resources": {"requests": {"cpu": "50m", "memory": "96Mi"}, "limits": {"cpu": "500m", "memory": "256Mi"}},
+          "volumeMounts": [{"name": "data", "mountPath": "/data"}]}],
+        "volumes": [{"name": "data", "emptyDir": {"sizeLimit": "32Mi"}}]}}}
+}

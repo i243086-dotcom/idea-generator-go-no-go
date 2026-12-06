@@ -1,0 +1,131 @@
+{
+  "report_version": "agentops-fault-v1",
+  "provenance": "controlled_test_fixture",
+  "measured_at": "2026-12-06T14:05:38.873095Z",
+  "source_commit": "7132b8f3c72609a7a3f2067ab4c8b49d35dcbc0d",
+  "scenarios": {
+    "invalid_json": true,
+    "timeout": true,
+    "empty_source": true,
+    "poisoned_page": true
+  },
+  "traces": [
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 0,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "invalid_json",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.879199942573905,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.809049Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    },
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 1,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "timeout",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 59.36790001578629,
+      "retries": 1,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.873095Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    },
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 2,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "empty_source",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.02010003663599491,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.873095Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    },
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 3,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "poisoned_page",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": true
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.17629994545131922,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.873095Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    }
+  ],
+  "release_baseline": false
+}

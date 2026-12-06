@@ -1,0 +1,9 @@
+{
+  "release": "v0.9.1",
+  "manifest_url": "https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.1/components.yaml",
+  "manifest_sha256": "3c7f57cdbee0f57fb0259a150e8f6d6cb4f29d72d1aa5dce8803151dd6d4c2a1",
+  "kubelet_leaf_sha256": "0cb31b6139f6711edeea05bf3423a02c35e2a1ba20fa6c785f314d700b35469b",
+  "tls_verification_disabled": false,
+  "temporary_serving_certificate_days": 7,
+  "top": ""
+}

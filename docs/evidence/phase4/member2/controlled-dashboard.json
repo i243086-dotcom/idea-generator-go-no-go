@@ -1,0 +1,366 @@
+{
+  "metrics": {
+    "trace_events": 4,
+    "runs": 1,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0,
+    "unknown_cost_events": 0,
+    "latency_ms_total": 60.44349994044751,
+    "latency_ms_p50": 0.17629994545131922,
+    "latency_ms_p95": 59.36790001578629,
+    "cache_hits": 0,
+    "cache_hit_rate": 0.0,
+    "retries": 1,
+    "fallbacks": 0,
+    "fallback_unknown": 0,
+    "approvals": 0,
+    "declines": 0,
+    "errors": 0,
+    "blocked_injections": 1,
+    "agents": {
+      "fault-evaluation": 4
+    },
+    "unknown_usage_events": 0
+  },
+  "recent_traces": [
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 0,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "invalid_json",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.879199942573905,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.809049Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    },
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 1,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "timeout",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 59.36790001578629,
+      "retries": 1,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.873095Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    },
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 2,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "empty_source",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.02010003663599491,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.873095Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    },
+    {
+      "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+      "step_id": 3,
+      "parent_step": null,
+      "agent": "fault-evaluation",
+      "kind": "tool_call",
+      "tool": "poisoned_page",
+      "input": {
+        "provenance": "controlled_test_fixture"
+      },
+      "output": {
+        "passed": true,
+        "blocked_injection": true
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.17629994545131922,
+      "retries": 0,
+      "model": null,
+      "cache_hit": false,
+      "error": null,
+      "ts": "2026-12-06T14:05:38.873095Z",
+      "versions": {
+        "suite": "agentops-fault-v1"
+      },
+      "fallback": false,
+      "approval": null
+    }
+  ],
+  "evaluation": {
+    "report_version": "agentops-fault-v1",
+    "provenance": "controlled_test_fixture",
+    "measured_at": "2026-12-06T14:05:38.873095Z",
+    "source_commit": "7132b8f3c72609a7a3f2067ab4c8b49d35dcbc0d",
+    "scenarios": {
+      "invalid_json": true,
+      "timeout": true,
+      "empty_source": true,
+      "poisoned_page": true
+    },
+    "traces": [
+      {
+        "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+        "step_id": 0,
+        "parent_step": null,
+        "agent": "fault-evaluation",
+        "kind": "tool_call",
+        "tool": "invalid_json",
+        "input": {
+          "provenance": "controlled_test_fixture"
+        },
+        "output": {
+          "passed": true,
+          "blocked_injection": false
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0.879199942573905,
+        "retries": 0,
+        "model": null,
+        "cache_hit": false,
+        "error": null,
+        "ts": "2026-12-06T14:05:38.809049Z",
+        "versions": {
+          "suite": "agentops-fault-v1"
+        },
+        "fallback": false,
+        "approval": null
+      },
+      {
+        "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+        "step_id": 1,
+        "parent_step": null,
+        "agent": "fault-evaluation",
+        "kind": "tool_call",
+        "tool": "timeout",
+        "input": {
+          "provenance": "controlled_test_fixture"
+        },
+        "output": {
+          "passed": true,
+          "blocked_injection": false
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 59.36790001578629,
+        "retries": 1,
+        "model": null,
+        "cache_hit": false,
+        "error": null,
+        "ts": "2026-12-06T14:05:38.873095Z",
+        "versions": {
+          "suite": "agentops-fault-v1"
+        },
+        "fallback": false,
+        "approval": null
+      },
+      {
+        "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+        "step_id": 2,
+        "parent_step": null,
+        "agent": "fault-evaluation",
+        "kind": "tool_call",
+        "tool": "empty_source",
+        "input": {
+          "provenance": "controlled_test_fixture"
+        },
+        "output": {
+          "passed": true,
+          "blocked_injection": false
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0.02010003663599491,
+        "retries": 0,
+        "model": null,
+        "cache_hit": false,
+        "error": null,
+        "ts": "2026-12-06T14:05:38.873095Z",
+        "versions": {
+          "suite": "agentops-fault-v1"
+        },
+        "fallback": false,
+        "approval": null
+      },
+      {
+        "run_id": "fault-eval-147a4ec2ea144c22bf3a72d0fa373814",
+        "step_id": 3,
+        "parent_step": null,
+        "agent": "fault-evaluation",
+        "kind": "tool_call",
+        "tool": "poisoned_page",
+        "input": {
+          "provenance": "controlled_test_fixture"
+        },
+        "output": {
+          "passed": true,
+          "blocked_injection": true
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "latency_ms": 0.17629994545131922,
+        "retries": 0,
+        "model": null,
+        "cache_hit": false,
+        "error": null,
+        "ts": "2026-12-06T14:05:38.873095Z",
+        "versions": {
+          "suite": "agentops-fault-v1"
+        },
+        "fallback": false,
+        "approval": null
+      }
+    ],
+    "release_baseline": false
+  },
+  "drift": {
+    "report_version": "agentops-drift-v1",
+    "provenance": "controlled_test_fixture",
+    "corpus_version": "p4-control-only",
+    "as_of": "2026-12-06T12:00:00+00:00",
+    "cards": 3,
+    "publication_unknown": 1,
+    "publication_future": 0,
+    "freshness_days": 90,
+    "fresh_fraction_known_dates": 0.5,
+    "niche_counts": {
+      "education": 3
+    },
+    "niche_coverage": 0.5,
+    "missing_niches": [
+      "accessibility"
+    ],
+    "verdict_count": 1,
+    "verdict_distribution": {
+      "GO": 1
+    },
+    "verdict_scope": "supplied distinct run/idea/version outcomes; not human ground truth",
+    "release_baseline": false
+  },
+  "registry": {
+    "registry_version": "agentops-registry-v1",
+    "entries": [
+      {
+        "kind": "prompt_source",
+        "version": "m10-scoring-v1",
+        "path": "services/scorer/core.py",
+        "sha256": "0ad83f6676c33faf57e5edbae742c84681ab2fd6ee5f04f5dfae4e249799b054"
+      },
+      {
+        "kind": "prompt_source",
+        "version": "m8-debate-v1",
+        "path": "services/ideation/app.py",
+        "sha256": "c87f44cf646cf06a7b3eba15e3a1184b32d6c48fdb6193ccf31cde42f5ade455"
+      },
+      {
+        "kind": "prompt_source",
+        "version": "m9-validation-v1",
+        "path": "services/validators/app.py",
+        "sha256": "2b5d8c4c8b9cd317b048d19381a06d11c8ba5c12e0beb244e2bf41127628ba88"
+      },
+      {
+        "kind": "rubric",
+        "version": "1",
+        "dimension": "demand_pain",
+        "path": "rubrics/demand_pain.yaml",
+        "sha256": "c7929a10178c4e02039ff96c50bbdbc6bc92bc3504ecd99462e27dd9468a3ccb"
+      },
+      {
+        "kind": "rubric",
+        "version": "1",
+        "dimension": "competition",
+        "path": "rubrics/competition.yaml",
+        "sha256": "c1b8a67298ffa72fe130680b53834b347159d3e758930f5659bcd5475a207f77"
+      },
+      {
+        "kind": "rubric",
+        "version": "1",
+        "dimension": "differentiation",
+        "path": "rubrics/differentiation.yaml",
+        "sha256": "24e01f1bc5928c31388f017177f8a689c43ae37617fd3135363ad1966727cbe6"
+      },
+      {
+        "kind": "rubric",
+        "version": "1",
+        "dimension": "feasibility",
+        "path": "rubrics/feasibility.yaml",
+        "sha256": "0a0f5931c575e1f209de84c75e1edbdc2e0da6c55020c47021beb66b11247f8a"
+      },
+      {
+        "kind": "rubric",
+        "version": "1",
+        "dimension": "risk",
+        "path": "rubrics/risk.yaml",
+        "sha256": "f33386100cd92fdeac4e5b1745bd1f19c1013619bbb07ecefe46fba112a35e32"
+      },
+      {
+        "kind": "rubric",
+        "version": "1",
+        "dimension": "learning",
+        "path": "rubrics/learning.yaml",
+        "sha256": "a38bd902c7f39967b4206146f3e6b4f1518362b2f69986d88835e3bf27fc1031"
+      }
+    ],
+    "identity": "version plus SHA256; source hash changes require review"
+  },
+  "scope": "All stored traces; fault-evaluation traces are controlled fixtures."
+}

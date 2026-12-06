@@ -1,0 +1,24 @@
+{
+  "report_version": "agentops-drift-v1",
+  "provenance": "controlled_test_fixture",
+  "corpus_version": "p4-control-only",
+  "as_of": "2026-12-06T12:00:00+00:00",
+  "cards": 3,
+  "publication_unknown": 1,
+  "publication_future": 0,
+  "freshness_days": 90,
+  "fresh_fraction_known_dates": 0.5,
+  "niche_counts": {
+    "education": 3
+  },
+  "niche_coverage": 0.5,
+  "missing_niches": [
+    "accessibility"
+  ],
+  "verdict_count": 1,
+  "verdict_distribution": {
+    "GO": 1
+  },
+  "verdict_scope": "supplied distinct run/idea/version outcomes; not human ground truth",
+  "release_baseline": false
+}
