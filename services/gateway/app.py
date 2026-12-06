@@ -14,7 +14,10 @@ from pydantic import BaseModel, ValidationError
 
 from schemas import (
     Credentials,
+    DiscoverInput,
+    DiscoverResponse,
     ErrorResponse,
+    InternalDiscoverInput,
     InternalValidateInput,
     LoginResponse,
     ProfileUpdate,
@@ -274,6 +277,17 @@ def create_app(
             ),
             RunStart,
         )
+
+    @app.post("/discover", response_model=DiscoverResponse)
+    async def discover(body: DiscoverInput, authorization: str = Header(default="")) -> DiscoverResponse:
+        user_id = await identity(authorization)
+        response = await upstream(
+            "orchestrator", "POST", "/internal/discover",
+            json=InternalDiscoverInput(
+                user_id=user_id, **body.model_dump()
+            ).model_dump(mode="json"),
+        )
+        return decode(response, DiscoverResponse)
 
     @app.get("/runs/{run_id}", response_model=RunRecord)
     async def get_run(run_id: Id, authorization: str = Header(default="")) -> RunRecord:

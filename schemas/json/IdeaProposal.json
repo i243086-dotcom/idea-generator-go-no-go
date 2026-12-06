@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "idea_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Idea Id",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "rounds": {
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Rounds",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "rejected"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idea_id",
+    "text",
+    "evidence_ids",
+    "rounds",
+    "status",
+    "reason"
+  ],
+  "title": "IdeaProposal",
+  "type": "object"
+}

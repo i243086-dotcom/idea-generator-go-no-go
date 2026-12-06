@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "HostedMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "system",
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "HostedMessage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "m10-fallback-proposal-v1",
+      "default": "m10-fallback-proposal-v1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "max_output_tokens": {
+      "default": 512,
+      "maximum": 512,
+      "minimum": 1,
+      "title": "Max Output Tokens",
+      "type": "integer"
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/HostedMessage"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "title": "Messages",
+      "type": "array"
+    },
+    "run_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "messages"
+  ],
+  "title": "HostedGenerateRequest",
+  "type": "object"
+}

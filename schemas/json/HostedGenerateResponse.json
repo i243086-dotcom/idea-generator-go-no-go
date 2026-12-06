@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cache_hit": {
+      "default": false,
+      "title": "Cache Hit",
+      "type": "boolean"
+    },
+    "cost_usd": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Usd"
+    },
+    "model": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 16000,
+      "title": "Text",
+      "type": "string"
+    },
+    "tokens_in": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tokens In"
+    },
+    "tokens_out": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tokens Out"
+    }
+  },
+  "required": [
+    "text",
+    "model"
+  ],
+  "title": "HostedGenerateResponse",
+  "type": "object"
+}

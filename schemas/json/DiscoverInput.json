@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "query": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "profile_version"
+  ],
+  "title": "DiscoverInput",
+  "type": "object"
+}

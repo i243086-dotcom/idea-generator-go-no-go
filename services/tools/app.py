@@ -21,7 +21,13 @@ from urllib.parse import urlencode, urlsplit
 import httpx
 from fastapi import Depends, FastAPI, Request
 
-from schemas import FetchRequest, FetchResponse, TraceRecord
+from schemas import (
+    FetchRequest,
+    FetchResponse,
+    HostedGenerateRequest,
+    HostedGenerateResponse,
+    TraceRecord,
+)
 from services.common.http import ServiceError, install_errors
 from services.common.sqlite_health import writable
 from services.tools import security
@@ -398,6 +404,13 @@ def fetch(item: FetchRequest) -> FetchResponse:
             if db.execute("INSERT OR IGNORE INTO seen VALUES(?)", (identity,)).rowcount:
                 db.execute("INSERT INTO outbox VALUES(?,?)", (identity, trace.model_dump_json()))
         flush_traces()
+
+
+@app.post("/hosted/generate", response_model=HostedGenerateResponse, dependencies=[Depends(authorize)])
+def hosted_generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
+    from services.tools.hosted import generate
+
+    return generate(item)
 
 
 @app.get("/health")
