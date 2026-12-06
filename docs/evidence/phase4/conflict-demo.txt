@@ -1,1 +1,4 @@
-﻿review_decision=base-side; isolated demonstration only
+﻿review_decision=combined; isolated demonstration only
+base_contribution=base-side
+feature_contribution=feature-side
+Both independent contributions preserved; no application configuration changed.
