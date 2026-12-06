@@ -193,6 +193,8 @@ class Application:
             if prior is None:
                 raise ServiceError(404, "run_missing", "Run not found")
             original = RunRecord.model_validate(prior.data)
+            if " ".join(original.idea_text.split()) == " ".join(request.idea_text.split()):
+                raise ServiceError(422, "unchanged_revision", "Provide a result-changing clarification or revision")
             if original.state != "completed":
                 raise ServiceError(409, "run_not_completed", "Only completed runs can be revised")
             profile = repo.profile(request.user_id)

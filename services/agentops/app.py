@@ -87,8 +87,10 @@ def metrics(x_internal_token: str = Header(default=""), include_timing: bool = Q
         raise storage_error() from None
     result: dict[str, Any] = {
         "trace_events": len(items), "runs": len({item.run_id for item in items}),
-        "model_tokens": sum(item.tokens_in + item.tokens_out for item in items),
-        "model_cost_usd": sum(item.cost_usd or 0 for item in items),
+        "model_tokens": sum((item.tokens_in or 0) + (item.tokens_out or 0) for item in items)
+        if all(item.tokens_in is not None and item.tokens_out is not None for item in items) else None,
+        "model_cost_usd": sum(item.cost_usd or 0 for item in items)
+        if all(item.cost_usd is not None for item in items) else None,
     }
     if include_timing is True:
         result.update(latency_ms_total=sum(item.latency_ms for item in items),

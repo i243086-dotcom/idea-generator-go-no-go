@@ -661,8 +661,11 @@ async def deep_search(
         raise ServiceError(503, "deep_search_unavailable", "Search services are unavailable", True)
     started = time.perf_counter()
     async with client(x_internal_token) as http:
-        await call(http, "POST", f"{PROFILE_URL}/internal/runs/{run_id}/deep-search-decision",
-                   json=req.model_dump(mode="json"), retry_safe=True)
+        decision = await call(http, "POST", f"{PROFILE_URL}/internal/runs/{run_id}/deep-search-decision",
+                              json=req.model_dump(mode="json"), retry_safe=True)
+        if decision.json().get("created") is not True:
+            raise ServiceError(409, "approval_already_consumed",
+                               "Decision already recorded; search will not spend twice")
         await call(http, "POST", f"{AGENTOPS_URL}/trace", json=TraceRecord(
             run_id=run_id, step_id=30, parent_step=None, agent="orchestrator",
             kind="decision", tool=None,

@@ -48,6 +48,11 @@
               }
             ],
             "env": [
+              {"name": "M5_HOSTED_PROVIDER", "value": "groq"},
+              {"name": "M5_HOSTED_MODEL", "value": "openai/gpt-oss-20b"},
+              {"name": "M5_HOSTED_ENABLED", "value": "0"},
+              {"name": "M5_FREE_TIER_CONFIRMED", "value": "0"},
+              {"name": "GROQ_API_KEY", "valueFrom": {"secretKeyRef": {"name": "app-secrets", "key": "GROQ_API_KEY", "optional": true}}},
               {
                 "name": "INTERNAL_SERVICE_TOKEN",
                 "valueFrom": {

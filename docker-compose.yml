@@ -306,6 +306,8 @@ services:
       AGENTOPS_URL: http://agentops:8000
       TOOLS_STORE: /var/lib/tools/state.sqlite3
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      M5_HOSTED_PROVIDER: ${M5_HOSTED_PROVIDER:-groq}
       M5_HOSTED_ENABLED: ${M5_HOSTED_ENABLED:-0}
       M5_FREE_TIER_CONFIRMED: ${M5_FREE_TIER_CONFIRMED:-0}
       M5_HOSTED_MODEL: ${M5_HOSTED_MODEL:-}

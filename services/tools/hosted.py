@@ -72,16 +72,20 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
 
     if os.environ.get("M5_HOSTED_ENABLED") != "1" or os.environ.get("M5_FREE_TIER_CONFIRMED") != "1":
         raise ServiceError(503, "hosted_not_approved", "Hosted free-tier use is not approved")
-    key = os.environ.get("GEMINI_API_KEY", "")
+    provider = os.environ.get("M5_HOSTED_PROVIDER", "groq")
+    if provider not in {"groq", "gemini"}:
+        raise ServiceError(503, "hosted_not_configured", "Unknown hosted provider")
+    key = os.environ.get("GROQ_API_KEY" if provider == "groq" else "GEMINI_API_KEY", "")
     model = os.environ.get("M5_HOSTED_MODEL", "")
-    if not key or not re.fullmatch(r"models/gemini-[A-Za-z0-9._-]+", model):
+    pattern = r"openai/gpt-oss-20b" if provider == "groq" else r"models/gemini-[A-Za-z0-9._-]+"
+    if not key or not re.fullmatch(pattern, model):
         raise ServiceError(503, "hosted_not_configured", "Hosted model or credential unavailable")
     if sum(len(m.content) for m in item.messages) > 16000:
         raise ServiceError(413, "hosted_input_too_large", "Hosted prompt exceeds approved limit")
     if any(re.search(r"(?i)([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|-----BEGIN [A-Z ]+PRIVATE KEY-----)", m.content) for m in item.messages):
         raise ServiceError(422, "personal_or_secret_input", "Hosted input contains personal or secret data")
     fingerprint = hashlib.sha256(
-        (model + item.model_dump_json()).encode()
+        (provider + ":" + model + item.model_dump_json()).encode()
     ).hexdigest()
     with connection() as db:
         db.execute("CREATE TABLE IF NOT EXISTS hosted_cache (key TEXT PRIMARY KEY, expires REAL, data TEXT)")
@@ -105,11 +109,19 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
             "contents": contents,
             "generationConfig": {"maxOutputTokens": item.max_output_tokens, "temperature": 0},
         }).encode()
+        destination = f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent"
+        headers = {"x-goog-api-key": key, "Content-Type": "application/json", "User-Agent": "IdeaGeneratorAcademic/3.0"}
+        if provider == "groq":
+            destination = "https://api.groq.com/openai/v1/chat/completions"
+            headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "IdeaGeneratorAcademic/3.0"}
+            body = json.dumps({"model": model, "messages": [m.model_dump() for m in item.messages],
+                               "max_completion_tokens": item.max_output_tokens, "temperature": 0,
+                               "response_format": {"type": "json_object"}}).encode()
         for attempt in range(2):
             try:
                 status, _, raw = security.request(
-                    f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent",
-                    {"x-goog-api-key": key, "Content-Type": "application/json", "User-Agent": "IdeaGeneratorAcademic/3.0"},
+                    destination,
+                    headers,
                     body,
                     max_bytes=200_000,
                 )
@@ -126,13 +138,18 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
             raise ServiceError(502, "provider_rejected", "Hosted model request failed", status >= 500)
         data = security.json_body(raw)
         try:
-            text = "".join(p["text"] for p in data["candidates"][0]["content"]["parts"] if "text" in p)
-            usage = data.get("usageMetadata", {})
+            if provider == "groq":
+                text = data["choices"][0]["message"]["content"]
+                json.loads(text)  # Reject malformed JSON even if the provider ignored JSON mode.
+                usage = data.get("usage", {})
+            else:
+                text = "".join(p["text"] for p in data["candidates"][0]["content"]["parts"] if "text" in p)
+                usage = data.get("usageMetadata", {})
             result = HostedGenerateResponse(
                 text=text,
                 model=model,
-                tokens_in=usage.get("promptTokenCount"),
-                tokens_out=usage.get("candidatesTokenCount"),
+                tokens_in=usage.get("prompt_tokens" if provider == "groq" else "promptTokenCount"),
+                tokens_out=usage.get("completion_tokens" if provider == "groq" else "candidatesTokenCount"),
                 cost_usd=None,
             )
         except (KeyError, IndexError, TypeError, ValueError):
@@ -152,7 +169,7 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
     finally:
         trace = TraceRecord(
             run_id=item.run_id, step_id=20000 + step, parent_step=None,
-            agent="tools", kind="llm_call", tool="gemini_generate",
+            agent="tools", kind="llm_call", tool=provider + "_generate",
             input={"model": model, "max_output_tokens": item.max_output_tokens},
             output={"returned_content": result is not None},
             tokens_in=result.tokens_in if result else None,

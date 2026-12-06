@@ -315,8 +315,8 @@ class TraceRecord(Contract):
     tool: ShortText | None
     input: JsonValue
     output: JsonValue
-    tokens_in: Annotated[int, Field(strict=True, ge=0)]
-    tokens_out: Annotated[int, Field(strict=True, ge=0)]
+    tokens_in: Annotated[int, Field(strict=True, ge=0)] | None
+    tokens_out: Annotated[int, Field(strict=True, ge=0)] | None
     cost_usd: Nonnegative | None
     latency_ms: Nonnegative
     retries: Annotated[int, Field(strict=True, ge=0)]
