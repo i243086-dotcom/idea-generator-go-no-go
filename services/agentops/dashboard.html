@@ -3,7 +3,7 @@
 body{font:16px system-ui;background:#101b2d;color:#edf2fa;margin:0;padding:32px;max-width:1200px}h1{font-size:32px}p{color:#bdcce1}button,input{font:inherit;padding:10px;border-radius:6px}section{margin:24px 0;padding:20px;background:#1a2a43;border-radius:10px}#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.tile{background:#243852;padding:16px;border-radius:8px}.tile b{display:block;font-size:27px;margin-top:9px}pre{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin-bottom:10px}
 </style><h1>AgenticOps</h1><p>Measured trace telemetry. Unknown usage stays unknown. Controlled fault evaluations do not establish production retrieval quality.</p>
 <section id="login"><label>Internal service token (memory only; never stored)</label><input type="password" id="token" autocomplete="off"><button id="load">Load measurements</button><p id="status" role="status"></p></section>
-<div id="metrics"></div><section><h2>Controlled fault evaluations</h2><pre id="evaluation">Not loaded</pre></section><section><h2>Corpus and verdict drift</h2><pre id="drift">Not loaded</pre></section><section><h2>Versioned registry</h2><pre id="registry">Not loaded</pre></section>
+<div id="metrics"></div><section><h2>Recent run traces</h2><pre id="traces">Not loaded</pre></section><section><h2>Controlled fault evaluations</h2><pre id="evaluation">Not loaded</pre></section><section><h2>Corpus and verdict drift</h2><pre id="drift">Not loaded</pre></section><section><h2>Versioned registry</h2><pre id="registry">Not loaded</pre></section>
 <script>
 document.getElementById('load').onclick=async()=>{
 const token=document.getElementById('token').value;document.getElementById('token').value='';
@@ -12,8 +12,9 @@ if(!response.ok)throw Error('Authentication or storage check failed: '+response.
 const data=await response.json();const container=document.getElementById('metrics');container.replaceChildren();
 for(const [name,value]of Object.entries(data.metrics)){if(typeof value==='object'&&value!==null)continue;
 const tile=document.createElement('div');tile.className='tile';tile.textContent=name.replaceAll('_',' ');
-const b=document.createElement('b');b.textContent=value===null?'unknown':String(value);tile.append(b);container.append(tile);}
+const b=document.createElement('b');b.textContent=value===null?'unknown':typeof value==='number'?value.toLocaleString(undefined,{maximumFractionDigits:3}):String(value);tile.append(b);container.append(tile);}
 for(const key of ['evaluation','drift','registry'])document.getElementById(key).textContent=JSON.stringify(data[key],null,2);
+document.getElementById('traces').textContent=JSON.stringify(data.recent_traces,null,2);
 document.getElementById('status').textContent='Loaded actual stored measurements. '+data.scope;
 }catch(e){document.getElementById('status').textContent=e.message;}
 };

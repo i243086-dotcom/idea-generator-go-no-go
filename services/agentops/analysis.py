@@ -11,9 +11,22 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 from schemas.models import IdeaCard, TraceRecord, VerdictResult
 
 
+def injection_blocked(item: TraceRecord) -> bool | None:
+    if not isinstance(item.output, dict):
+        return None
+    flag = item.output.get("blocked_injection")
+    if isinstance(flag, bool):
+        return flag
+    count = item.output.get("sanitized_fields")
+    if isinstance(count, int) and not isinstance(count, bool) and count >= 0:
+        return count > 0
+    return None
+
+
 def aggregate(items: list[TraceRecord]) -> dict[str, Any]:
     latencies = sorted(item.latency_ms for item in items)
     count = len(items)
+    injection_events = [injection_blocked(item) for item in items]
     return {
         "trace_events": count,
         "runs": len({item.run_id for item in items}),
@@ -40,10 +53,8 @@ def aggregate(items: list[TraceRecord]) -> dict[str, Any]:
         "approvals": sum(item.approval is True for item in items),
         "declines": sum(item.approval is False for item in items),
         "errors": sum(item.error is not None for item in items),
-        "blocked_injections": sum(
-            isinstance(item.output, dict) and item.output.get("blocked_injection") is True
-            for item in items
-        ),
+        "blocked_injections": sum(flag is True for flag in injection_events),
+        "injection_checks_unknown": sum(flag is None for flag in injection_events),
         "agents": dict(sorted(Counter(item.agent for item in items).items())),
         "unknown_usage_events": sum(
             item.tokens_in is None or item.tokens_out is None for item in items

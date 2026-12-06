@@ -1,0 +1,6 @@
+{
+  "baseline_version": "agentops-controlled-fault-v1",
+  "provenance": "controlled_test_fixture",
+  "release_baseline": false,
+  "required_scenarios": {"invalid_json": true, "timeout": true, "empty_source": true, "poisoned_page": true}
+}

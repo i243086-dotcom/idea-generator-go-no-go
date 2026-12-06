@@ -81,7 +81,8 @@ async def evaluate() -> EvaluationReport:
         report_version="agentops-fault-v1",
         provenance="controlled_test_fixture",
         measured_at=measured_now(),
-        source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        source_commit=os.environ.get("SOURCE_REVISION")
+        or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         scenarios=scenarios,
         traces=records,
         release_baseline=False,
@@ -116,6 +117,9 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--agentops-url")
     parser.add_argument("--replay", type=Path)
+    parser.add_argument(
+        "--baseline", type=Path, default=Path(__file__).with_name("baseline-v1.json")
+    )
     args = parser.parse_args()
     result = replay(args.replay) if args.replay else asyncio.run(evaluate()).model_dump(mode="json")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -130,7 +134,22 @@ def main() -> int:
             client.post(base + "/reports/evaluation", json=result).raise_for_status()
             for record in report.traces:
                 client.post(base + "/trace", json=record.model_dump(mode="json")).raise_for_status()
-    return 0 if args.replay or all(result["scenarios"].values()) else 1
+    if args.replay:
+        return 0
+    baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
+    if (
+        baseline.get("provenance") != "controlled_test_fixture"
+        or baseline.get("release_baseline") is not False
+    ):
+        raise ValueError(
+            "fault baseline must be explicitly technical, never a human release baseline"
+        )
+    expected = baseline["required_scenarios"]
+    if set(expected) != set(result["scenarios"]) or not all(
+        value is True for value in expected.values()
+    ):
+        raise ValueError("all four required guards must remain in the fault baseline")
+    return 0 if result["scenarios"] == expected else 1
 
 
 if __name__ == "__main__":

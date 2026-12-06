@@ -192,7 +192,11 @@ def evaluation_report(
     report: EvaluationReport, x_internal_token: str = Header(default="")
 ) -> dict[str, str]:
     auth(x_internal_token)
-    save_report("evaluation", report.model_dump(mode="json"))
+    safe = report.model_dump(mode="json")
+    for record in safe["traces"]:
+        for field in ("input", "output", "error"):
+            record[field] = redact(record[field], [TOKEN or "", os.environ.get("JWT_SECRET", "")])
+    save_report("evaluation", safe)
     return {"status": "stored", "scope": "controlled_test_fixture; not a release baseline"}
 
 
@@ -220,6 +224,7 @@ def dashboard_data(x_internal_token: str = Header(default="")) -> dict[str, Any]
             }
         return {
             "metrics": aggregate(items),
+            "recent_traces": [item.model_dump(mode="json") for item in items[-20:]],
             **reports,
             "registry": registry(),
             "scope": "All stored traces; fault-evaluation traces are controlled fixtures.",
@@ -237,5 +242,6 @@ def dashboard() -> HTMLResponse:
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
             "Referrer-Policy": "no-referrer",
+            "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",
         },
     )
