@@ -153,7 +153,9 @@ def main() -> None:
                 response = client.post(
                     route, content=job_xml(), headers={"Content-Type": "application/xml"}
                 )
-                response.raise_for_status()
+                if response.status_code not in {200, 201, 302}:
+                    response.raise_for_status()
+                client.get(f"/job/{name}/api/json").raise_for_status()
             print(
                 "Configured two real SCM Pipeline jobs; no release approval or human labels created"
             )

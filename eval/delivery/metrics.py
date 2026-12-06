@@ -117,14 +117,11 @@ def main() -> None:
             }
         ),
     )
+    release = json.loads(run(["gh", "api", "repos/kubernetes-sigs/metrics-server/releases/latest"]))
     with httpx.Client(timeout=60, follow_redirects=True, trust_env=False) as client:
-        release = client.get(
-            "https://api.github.com/repos/kubernetes-sigs/metrics-server/releases/latest"
-        )
-        release.raise_for_status()
         url = next(
             asset["browser_download_url"]
-            for asset in release.json()["assets"]
+            for asset in release["assets"]
             if asset["name"] == "components.yaml"
         )
         response = client.get(url)
@@ -173,7 +170,7 @@ def main() -> None:
     )
     kube("wait", "--for=condition=Available", "apiservice/v1beta1.metrics.k8s.io", "--timeout=180s")
     output = {
-        "release": release.json()["tag_name"],
+        "release": release["tag_name"],
         "manifest_url": url,
         "manifest_sha256": hashlib.sha256(response.content).hexdigest(),
         "kubelet_leaf_sha256": cert.fingerprint(hashes.SHA256()).hex(),

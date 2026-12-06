@@ -28,6 +28,10 @@ def binary(name: str) -> str:
     found = shutil.which(name)
     if found:
         return found
+    if name == "gh":
+        github = Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "GitHub CLI/gh.exe"
+        if github.is_file():
+            return str(github)
     candidate = (
         Path(os.environ.get("LOCALAPPDATA", ""))
         / "Programs/DockerDesktop/resources/bin"
@@ -48,7 +52,7 @@ def validate_image(registry: str, sha: str) -> None:
 
 
 def run(command: list[str], *, data: str | None = None) -> str:
-    if command[0] in {"kubectl", "docker"}:
+    if command[0] in {"kubectl", "docker", "gh"}:
         command = [binary(command[0]), *command[1:]]
     result = subprocess.run(command, input=data, text=True, capture_output=True, timeout=1800)
     if result.returncode:
