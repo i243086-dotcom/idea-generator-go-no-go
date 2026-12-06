@@ -58,3 +58,12 @@ run kubectl --context kind-idea-p1 -n idea-validator get pods,jobs; rollout stat
 python docs/evidence/phase2/member1/reproduce_networkpolicy.py respectively. Save docs/evidence/screenshots/
 08-pods-running.png,09-rollout.png,11-networkpolicy.png using captions above. Include actual failures/history
 honestly; no simulated terminal images. SS21 awaits real human-verified >=20query metric output.
+
+## Human-supplied captures inspected on 6 December 2026
+
+| Filename in `docs/evidence/screenshots/` | Status | Caption and limit |
+|---|---|---|
+| `01-protected-main.png` | CAPTURED | Actual main protection page shows a required review, stale approval dismissal, mandatory checks and up-to-date branches. |
+| `08-pods-running.png` | CAPTURED, content review pending | Human-supplied Kubernetes pod screen; does not itself prove Phase 3 readiness. |
+| `09-rollout.png.png` | CAPTURED, content review pending | Human-supplied rollout screen; filename retained exactly to preserve original evidence. |
+| `11-networkpolicy.png` | CAPTURED, content review pending | Human-supplied NetworkPolicy screen; no Phase 3 enforcement claim. |

@@ -3,8 +3,9 @@ WORKDIR /app/services/ui
 COPY services/ui/package.json services/ui/package-lock.json ./
 RUN npm ci --no-fund --no-audit
 COPY services/ui ./
+COPY schemas/json /app/schemas/json
 COPY tests/schemas/fixtures /app/tests/schemas/fixtures
-RUN npm run build
+RUN npm run generate:types && npm run build
 
 FROM nginxinc/nginx-unprivileged:1.28-alpine AS runtime
 COPY services/ui/nginx.conf /etc/nginx/conf.d/default.conf
