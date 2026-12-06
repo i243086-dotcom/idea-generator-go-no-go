@@ -72,6 +72,8 @@ from .phase3 import (
     ClaimCheckRequest,
     ClaimCheckResponse,
     ClaimFinding,
+    DeepSearchDecision,
+    DeepSearchOutcome,
     DiscoverInput,
     DiscoverRequest,
     DiscoverResponse,
@@ -79,7 +81,10 @@ from .phase3 import (
     HostedGenerateResponse,
     HostedMessage,
     IdeaProposal,
+    InternalDeepSearchDecision,
     InternalDiscoverInput,
+    InternalRerunInput,
+    RerunInput,
     ValidationBatchRequest,
     ValidationBatchResponse,
 )
@@ -152,7 +157,7 @@ __all__ += ["NicheMembership", "NicheIndexRequest"]
 __all__ += ["CorpusInventory"]
 __all__ += [
     "Claim", "ClaimCheckRequest", "ClaimCheckResponse", "ClaimFinding",
-    "DiscoverRequest", "DiscoverResponse", "DiscoverInput", "InternalDiscoverInput", "HostedGenerateRequest",
+    "DiscoverRequest", "DiscoverResponse", "DiscoverInput", "InternalDiscoverInput", "RerunInput", "InternalRerunInput", "DeepSearchDecision", "InternalDeepSearchDecision", "DeepSearchOutcome", "HostedGenerateRequest",
     "HostedGenerateResponse", "HostedMessage", "IdeaProposal",
     "ValidationBatchRequest", "ValidationBatchResponse",
 ]

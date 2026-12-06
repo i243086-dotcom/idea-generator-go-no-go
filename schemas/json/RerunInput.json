@@ -1,0 +1,31 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "idea_text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Idea Text",
+      "type": "string"
+    },
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "reason": {
+      "enum": [
+        "clarification",
+        "whatif"
+      ],
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idea_text",
+    "profile_version",
+    "reason"
+  ],
+  "title": "RerunInput",
+  "type": "object"
+}

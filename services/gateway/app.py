@@ -16,13 +16,18 @@ from schemas import (
     Claim,
     ClaimCheckResponse,
     Credentials,
+    DeepSearchDecision,
+    DeepSearchOutcome,
     DiscoverInput,
     DiscoverResponse,
     ErrorResponse,
+    InternalDeepSearchDecision,
     InternalDiscoverInput,
+    InternalRerunInput,
     InternalValidateInput,
     LoginResponse,
     ProfileUpdate,
+    RerunInput,
     RunRecord,
     RunStart,
     SearchResponse,
@@ -290,6 +295,27 @@ def create_app(
             ).model_dump(mode="json"),
         )
         return decode(response, DiscoverResponse)
+
+    @app.post("/runs/{run_id}/rerun", response_model=RunStart, status_code=202)
+    async def rerun(run_id: Id, body: RerunInput, idempotency_key: Key,
+                    authorization: str = Header(default="")) -> RunStart:
+        user_id = await identity(authorization)
+        response = await upstream(
+            "orchestrator", "POST", f"/internal/runs/{run_id}/rerun",
+            json=InternalRerunInput(user_id=user_id, **body.model_dump()).model_dump(mode="json"),
+            headers={"Idempotency-Key": idempotency_key},
+        )
+        return decode(response, RunStart)
+
+    @app.post("/runs/{run_id}/deep-search", response_model=DeepSearchOutcome)
+    async def deep_search(run_id: Id, body: DeepSearchDecision,
+                          authorization: str = Header(default="")) -> DeepSearchOutcome:
+        user_id = await identity(authorization)
+        response = await upstream(
+            "orchestrator", "POST", f"/internal/runs/{run_id}/deep-search",
+            json=InternalDeepSearchDecision(user_id=user_id, **body.model_dump()).model_dump(mode="json"),
+        )
+        return decode(response, DeepSearchOutcome)
 
     @app.get("/runs/{run_id}", response_model=RunRecord)
     async def get_run(run_id: Id, authorization: str = Header(default="")) -> RunRecord:

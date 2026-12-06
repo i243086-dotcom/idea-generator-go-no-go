@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "approve": {
+      "title": "Approve",
+      "type": "boolean"
+    },
+    "max_cards": {
+      "default": 20,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Max Cards",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "approve"
+  ],
+  "title": "DeepSearchDecision",
+  "type": "object"
+}

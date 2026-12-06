@@ -12,7 +12,9 @@ def test_local_runner_ignores_application_database_environment(monkeypatch):
     # main() configures its CLI child process. Track/restore this key too so this unit
     # test never replaces the CI suite's Redis6379 endpoint with laptop Redis56379.
     monkeypatch.setenv("REDIS_URL", "redis://example.invalid:6379/9")
-    monkeypatch.delenv("TEST_DATABASE_URL", raising=False)
+    # Track this key even when it was initially absent. The runner writes it
+    # directly, so teardown must remove it before later DB fixtures execute.
+    monkeypatch.setenv("TEST_DATABASE_URL", "")
     monkeypatch.setattr(
         test_local, "dotenv_values", lambda _: {"POSTGRES_PASSWORD": "synthetic-test-only"}
     )

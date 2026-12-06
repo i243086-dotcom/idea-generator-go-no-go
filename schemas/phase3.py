@@ -103,6 +103,33 @@ class InternalDiscoverInput(DiscoverInput):
     user_id: OpaqueID
 
 
+class RerunInput(Contract):
+    idea_text: Text
+    profile_version: Version
+    reason: Literal["clarification", "whatif"]
+
+
+class InternalRerunInput(RerunInput):
+    user_id: OpaqueID
+
+
+class DeepSearchDecision(Contract):
+    approve: bool
+    max_cards: int = Field(default=20, ge=1, le=20)
+
+
+class InternalDeepSearchDecision(DeepSearchDecision):
+    user_id: OpaqueID
+
+
+class DeepSearchOutcome(Contract):
+    approved: bool
+    max_cards: int
+    fetched: int = 0
+    ingested: int = 0
+    reason: Text
+
+
 class IdeaProposal(Contract):
     idea_id: OpaqueID
     text: Text

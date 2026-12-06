@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "approve": {
+      "title": "Approve",
+      "type": "boolean"
+    },
+    "max_cards": {
+      "default": 20,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Max Cards",
+      "type": "integer"
+    },
+    "user_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approve",
+    "user_id"
+  ],
+  "title": "InternalDeepSearchDecision",
+  "type": "object"
+}

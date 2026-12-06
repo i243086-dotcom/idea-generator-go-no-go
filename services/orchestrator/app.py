@@ -7,6 +7,7 @@ import hmac
 import json
 import logging
 import os
+import re
 import sqlite3
 import time
 import uuid
@@ -29,6 +30,7 @@ from schemas import (
     Claim,
     ClaimCheckRequest,
     ClaimCheckResponse,
+    DeepSearchOutcome,
     DimensionAbstention,
     DimensionResult,
     DiscoverRequest,
@@ -36,13 +38,19 @@ from schemas import (
     ErrorDetail,
     ErrorResponse,
     GateFacts,
+    IngestionRun,
+    IngestRequest,
+    InternalDeepSearchDecision,
     InternalDiscoverInput,
+    InternalRerunInput,
     InternalValidateInput,
     RecoveryRunPage,
     RunCreateRequest,
     RunPatch,
     RunRecord,
     RunStart,
+    ScoutRequest,
+    ScoutResult,
     SearchRequest,
     SearchResponse,
     StudentProfile,
@@ -617,6 +625,79 @@ async def validate(
     if run.state not in TERMINAL:
         journal().admit(run)
     return RunStart(run_id=run.run_id, idea_id=run.idea_id, version=run.version, state=run.state)
+
+
+@app.post("/internal/runs/{run_id}/rerun", response_model=RunStart, status_code=202)
+async def rerun(
+    run_id: str, req: InternalRerunInput,
+    idempotency_key: Annotated[str, Header(min_length=1, max_length=128)],
+    x_internal_token: str = Header(default=""),
+) -> RunStart:
+    auth(x_internal_token)
+    prior = await get_run(run_id, req.user_id, x_internal_token)
+    async with client(x_internal_token) as http:
+        response = await call(
+            http, "POST", f"{PROFILE_URL}/internal/runs/{run_id}/versions",
+            json=req.model_dump(mode="json"), headers={"Idempotency-Key": idempotency_key},
+        )
+        created = RunRecord.model_validate_json(response.content)
+    if (created.user_id, created.idea_id, created.version) != (
+        prior.user_id, prior.idea_id, prior.version + 1
+    ):
+        raise ServiceError(502, "version_identity_mismatch", "Versioned run identity mismatch")
+    journal().admit(created)
+    return RunStart(run_id=created.run_id, idea_id=created.idea_id,
+                    version=created.version, state=created.state)
+
+
+@app.post("/internal/runs/{run_id}/deep-search", response_model=DeepSearchOutcome)
+async def deep_search(
+    run_id: str, req: InternalDeepSearchDecision,
+    x_internal_token: str = Header(default=""),
+) -> DeepSearchOutcome:
+    auth(x_internal_token)
+    run = await get_run(run_id, req.user_id, x_internal_token)
+    if not SCOUTS_URL or not KB_URL:
+        raise ServiceError(503, "deep_search_unavailable", "Search services are unavailable", True)
+    started = time.perf_counter()
+    async with client(x_internal_token) as http:
+        await call(http, "POST", f"{PROFILE_URL}/internal/runs/{run_id}/deep-search-decision",
+                   json=req.model_dump(mode="json"), retry_safe=True)
+        await call(http, "POST", f"{AGENTOPS_URL}/trace", json=TraceRecord(
+            run_id=run_id, step_id=30, parent_step=None, agent="orchestrator",
+            kind="decision", tool=None,
+            input={"action": "deep_search", "max_cards": req.max_cards},
+            output={"approved": req.approve}, tokens_in=0, tokens_out=0,
+            cost_usd=0, latency_ms=(time.perf_counter() - started) * 1000,
+            retries=0, model=None, cache_hit=False, error=None,
+            approval=req.approve, ts=datetime.now(timezone.utc),
+        ).model_dump(mode="json"), retry_safe=True)
+        if not req.approve:
+            return DeepSearchOutcome(approved=False, max_cards=req.max_cards,
+                                     reason="Student declined the bounded deep search")
+        from services.orchestrator.retrieval import step
+
+        query = " ".join(re.findall(r"[A-Za-z][A-Za-z0-9-]{2,}", run.idea_text)[:6])[:160]
+        scout = ScoutRequest(source="github", limit=req.max_cards,
+                             query=query + " stars:>=5 license:mit", run_id=run_id, step_id=200)
+        try:
+            batch = await step(http, run, 20, "approved_deep_search",
+                               SCOUTS_URL + "/scout", scout, ScoutResult)
+        except ServiceError as exc:
+            if exc.code != "scout_no_progress":
+                raise
+            await flush_tool_traces(http, run_id)
+            return DeepSearchOutcome(approved=True, max_cards=req.max_cards,
+                                     reason="Approved search found no new source cards")
+        added = 0
+        if batch.cards:
+            ingested = await step(http, run, 21, "approved_deep_ingest", KB_URL + "/ingest",
+                                  IngestRequest(run_id="deep_" + run_id, cards=batch.cards), IngestionRun)
+            added = ingested.added + ingested.updated
+        await flush_tool_traces(http, run_id)
+        return DeepSearchOutcome(approved=True, max_cards=req.max_cards,
+                                 fetched=len(batch.cards), ingested=added,
+                                 reason="Approved bounded search completed; rerun validation to use new evidence")
 
 
 @app.post("/internal/discover", response_model=DiscoverResponse)
