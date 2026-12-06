@@ -17,6 +17,10 @@ COPY config/engine-v1.json /app/config/engine-v1.json
 COPY services/__init__.py /app/services/__init__.py
 COPY services/common /app/services/common
 COPY services/agentops /app/services/agentops
+COPY rubrics /app/rubrics
+COPY services/scorer/core.py /app/services/scorer/core.py
+COPY services/ideation/app.py /app/services/ideation/app.py
+COPY services/validators/app.py /app/services/validators/app.py
 ENV TRACE_STORE=/var/lib/agentops/traces.jsonl ORCHESTRATOR_STORE=/var/lib/orchestrator/state.sqlite3
 USER 10001:10001
 EXPOSE 8000
