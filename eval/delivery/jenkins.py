@@ -131,6 +131,7 @@ def job_xml() -> bytes:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("operation", choices=["start", "configure", "run", "status"])
+    p.add_argument("--job", choices=JOBS)
     args = p.parse_args()
     if args.operation == "start":
         start()
@@ -160,7 +161,7 @@ def main() -> None:
                 "Configured two real SCM Pipeline jobs; no release approval or human labels created"
             )
         elif args.operation == "run":
-            for name in reversed(JOBS):
+            for name in [args.job] if args.job else reversed(JOBS):
                 route = f"/job/{name}/buildWithParameters"
                 response = client.post(
                     route,
@@ -188,9 +189,16 @@ def main() -> None:
                         (EVIDENCE / f"jenkins-{name}-{build['number']}.log").write_text(
                             text, encoding="utf-8"
                         )
-                        stages = client.get(f"/job/{name}/{build['number']}/wfapi/describe")
-                        if stages.status_code == 200:
-                            build["stages"] = stages.json().get("stages", [])
+                        try:
+                            stages = client.get(
+                                f"/job/{name}/{build['number']}/wfapi/describe", timeout=5
+                            )
+                            if stages.status_code == 200:
+                                build["stages"] = stages.json().get("stages", [])
+                        except httpx.TimeoutException:
+                            build["stage_details"] = (
+                                "unavailable: stage API timeout; core result retained"
+                            )
             (EVIDENCE / "jenkins-results.json").write_text(
                 json.dumps(results, indent=2), encoding="utf-8"
             )

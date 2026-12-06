@@ -1,0 +1,787 @@
+Started by user phase4-admin
+Obtained Jenkinsfile from git https://github.com/i243086-dotcom/idea-generator-go-no-go.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/phase4-technical-success
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 45 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/i243086-dotcom/idea-generator-go-no-go.git
+ > git init /var/jenkins_home/workspace/phase4-technical-success # timeout=10
+Fetching upstream changes from https://github.com/i243086-dotcom/idea-generator-go-no-go.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/i243086-dotcom/idea-generator-go-no-go.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/i243086-dotcom/idea-generator-go-no-go.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/feat/p4-agenticops-devops^{commit} # timeout=10
+Checking out Revision 2290609435beaadc17ffb93874fcdd568cf2ff50 (refs/remotes/origin/feat/p4-agenticops-devops)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 2290609435beaadc17ffb93874fcdd568cf2ff50 # timeout=10
+Commit message: "fix(devops): authenticate official metadata and verify Jenkins job creation"
+First time build. Skipping changelog.
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test and validate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
++ python scripts/check_foundation.py
+PASS: nonempty AGENTS.md
+PASS: nonempty README.md
+PASS: nonempty .gitignore
+PASS: nonempty .env.example
+PASS: nonempty .dockerignore
+PASS: nonempty AI_COORDINATION/MASTER_PLAN.md
+PASS: nonempty AI_COORDINATION/ARCHITECTURE.md
+PASS: nonempty AI_COORDINATION/TASK_TRACKER.md
+PASS: nonempty AI_COORDINATION/REQUIREMENTS_TRACKER.md
+PASS: nonempty AI_COORDINATION/CHATGPT_HANDOFF.md
+PASS: nonempty schemas/CONTRACTS.md
+PASS: nonempty docs/report/REPORT_DRAFT.md
+PASS: nonempty docs/SCREENSHOT_TRACKER.md
+PASS: nonempty docs/AI_USAGE_LOG.md
+PASS: nonempty docs/CONTRIBUTIONS.md
+PASS: nonempty docs/ENVIRONMENT_AUDIT.md
+PASS: nonempty .github/workflows/foundation.yml
+PASS: nonempty scripts/audit_environment.ps1
+PASS: documented services
+PASS: documented jobs
+PASS: documented schemas
+PASS: documented rubrics
+PASS: documented config
+PASS: documented eval
+PASS: documented k8s
+PASS: documented scripts
+PASS: documented tests
+PASS: documented docs
+PASS: documented docs/decisions
+PASS: documented docs/evidence
+PASS: documented docs/evidence/phase0
+PASS: documented docs/evidence/phase0/member1
+PASS: M1 owned by Member 1
+PASS: M1 boundary documented
+PASS: M1 requirement tracked
+PASS: M2 owned by Member 1
+PASS: M2 boundary documented
+PASS: M2 requirement tracked
+PASS: M3 owned by Member 2
+PASS: M3 boundary documented
+PASS: M3 requirement tracked
+PASS: M4 owned by Member 1
+PASS: M4 boundary documented
+PASS: M4 requirement tracked
+PASS: M5 owned by Member 1
+PASS: M5 boundary documented
+PASS: M5 requirement tracked
+PASS: M6 owned by Member 1
+PASS: M6 boundary documented
+PASS: M6 requirement tracked
+PASS: M6i owned by Member 1
+PASS: M6i boundary documented
+PASS: M6i requirement tracked
+PASS: M7 owned by Member 1
+PASS: M7 boundary documented
+PASS: M7 requirement tracked
+PASS: M8 owned by Member 2
+PASS: M8 boundary documented
+PASS: M8 requirement tracked
+PASS: M9 owned by Member 2
+PASS: M9 boundary documented
+PASS: M9 requirement tracked
+PASS: M10 owned by Member 2
+PASS: M10 boundary documented
+PASS: M10 requirement tracked
+PASS: M10t owned by Member 2
+PASS: M10t boundary documented
+PASS: M10t requirement tracked
+PASS: M11 owned by Member 2
+PASS: M11 boundary documented
+PASS: M11 requirement tracked
+PASS: M12 owned by Member 2
+PASS: M12 boundary documented
+PASS: M12 requirement tracked
+PASS: M13 owned by Member 2
+PASS: M13 boundary documented
+PASS: M13 requirement tracked
+PASS: M14 owned by Member 1
+PASS: M14 boundary documented
+PASS: M14 requirement tracked
+PASS: complete individually keyed requirement inventory
+PASS: requirements use allowed traceability statuses
+PASS: 22 separately tracked required screenshot frames
+PASS: screenshots have owners, honest status, filenames, instructions and captions
+PASS: captured screenshot exists: SS-04
+PASS: captured screenshot exists: SS-05
+PASS: captured screenshot exists: SS-12
+PASS: captured screenshot exists: SS-13
+PASS: captured screenshot exists: SS-14
+PASS: captured screenshot exists: SS-15
+PASS: captured screenshot exists: SS-16
+PASS: captured screenshot exists: SS-17
+PASS: exact eight source report sections
+PASS: report PDF page limit recorded
+PASS: official table template in docs/AI_USAGE_LOG.md
+PASS: official table template in docs/CONTRIBUTIONS.md
+PASS: three genuine decisions use complete template
+PASS: Guide API capabilities all specified for review
+PASS: six minimum Guide records specified
+PASS: separate member handoff sections: Task Information
+PASS: separate member handoff sections: Implementation
+PASS: separate member handoff sections: GitHub
+PASS: separate member handoff sections: Tests and Verification
+PASS: separate member handoff sections: Integration Information
+PASS: separate member handoff sections: Issues and Remaining Work
+PASS: separate member handoff sections: Suggested Next Task
+PASS: workflow parses as JSON-compatible YAML with real stable PR check and read-only permissions
+PASS: environment example has empty secret/integration values
+PASS: no large artifacts: []
+PASS: no disallowed tracked/candidate files: []
+PASS: no recognizable credential patterns (heuristic, not exhaustive): []
+PASS: original excluded: Project.md
+PASS: original excluded: Project_Guide.md
+PASS: original excluded: Updated_AI_Assisted_Project_Development_and_Coordination_Plan.md
+PASS: original excluded: PHASE1_COORDINATOR_DECISIONS.md
+PASS: git diff --check
+PASS: git diff --cached --check
+Foundation result: 0 failure(s). Application verification is recorded separately by milestone.
+[Pipeline] sh
++ python -m scripts.ci_scope lint
+{
+  "runtime_services": [
+    "agentops",
+    "analyst",
+    "critic",
+    "gateway",
+    "ideation",
+    "kb",
+    "orchestrator",
+    "profile",
+    "scorer",
+    "scouts",
+    "tools",
+    "ui",
+    "validators",
+    "verdict"
+  ],
+  "job_images": [
+    "finetune",
+    "ingestion"
+  ],
+  "lint_files": [
+    "eval/__init__.py",
+    "eval/agentops/__init__.py",
+    "eval/agentops/__main__.py",
+    "eval/agentops/drift.py",
+    "eval/agentops/local.py",
+    "eval/delivery/__init__.py",
+    "eval/delivery/__main__.py",
+    "eval/delivery/jenkins.py",
+    "eval/delivery/kubernetes.py",
+    "eval/delivery/metrics.py",
+    "eval/delivery/provision.py",
+    "eval/retrieval/__init__.py",
+    "eval/retrieval/__main__.py",
+    "eval/retrieval/drafts.py",
+    "eval/retrieval/harness.py",
+    "eval/retrieval/test_drafts.py",
+    "eval/retrieval/test_harness.py",
+    "eval/verdict/__init__.py",
+    "eval/verdict/__main__.py",
+    "jobs/__init__.py",
+    "jobs/finetune/__init__.py",
+    "jobs/finetune/artifacts.py",
+    "jobs/finetune/dataset.py",
+    "jobs/finetune/evaluate.py",
+    "jobs/finetune/hosted.py",
+    "jobs/finetune/io.py",
+    "jobs/finetune/isolated_checks.py",
+    "jobs/finetune/make_notebook.py",
+    "jobs/finetune/make_preflight_notebook.py",
+    "jobs/finetune/pipeline.py",
+    "jobs/finetune/preflight.py",
+    "jobs/finetune/schemas.py",
+    "jobs/finetune/test_dataset.py",
+    "jobs/finetune/test_pipeline.py",
+    "jobs/finetune/test_preflight.py",
+    "jobs/finetune/train.py",
+    "jobs/finetune/verify.py",
+    "jobs/ingestion/__init__.py",
+    "jobs/ingestion/__main__.py",
+    "jobs/ingestion/pipeline.py",
+    "schemas/__init__.py",
+    "schemas/data.py",
+    "schemas/models.py",
+    "schemas/phase3.py",
+    "scripts/check_manifests.py",
+    "scripts/ci_docker_smoke.py",
+    "scripts/ci_scope.py",
+    "scripts/deploy_p1.py",
+    "scripts/deploy_p2.py",
+    "scripts/export_schemas.py",
+    "scripts/init_p2_env.py",
+    "scripts/prepare_rag_models.py",
+    "scripts/provisional_retrieval_eval.py",
+    "scripts/retrieval_adapter.py",
+    "scripts/test_local.py",
+    "services/__init__.py",
+    "services/agentops/analysis.py",
+    "services/agentops/app.py",
+    "services/agentops/registry.py",
+    "services/analyst/__init__.py",
+    "services/analyst/app.py",
+    "services/common/__init__.py",
+    "services/common/engine_config.py",
+    "services/common/http.py",
+    "services/common/rag_models.py",
+    "services/common/redaction.py",
+    "services/common/sqlite_health.py",
+    "services/critic/__init__.py",
+    "services/critic/app.py",
+    "services/gateway/__init__.py",
+    "services/gateway/app.py",
+    "services/gateway/config.py",
+    "services/gateway/tests/test_gateway.py",
+    "services/ideation/__init__.py",
+    "services/ideation/app.py",
+    "services/kb/__init__.py",
+    "services/kb/app.py",
+    "services/kb/bootstrap.py",
+    "services/kb/database.py",
+    "services/kb/migrations/__init__.py",
+    "services/kb/migrations/env.py",
+    "services/kb/migrations/versions/__init__.py",
+    "services/kb/migrations/versions/p2_0001.py",
+    "services/orchestrator/app.py",
+    "services/orchestrator/journal.py",
+    "services/orchestrator/retrieval.py",
+    "services/profile/__init__.py",
+    "services/profile/alembic/env.py",
+    "services/profile/alembic/versions/p1_0001_create_profile_persistence_and_session_.py",
+    "services/profile/app.py",
+    "services/profile/config.py",
+    "services/profile/database.py",
+    "services/profile/models/__init__.py",
+    "services/profile/models/tables.py",
+    "services/profile/repositories/__init__.py",
+    "services/profile/repositories/store.py",
+    "services/profile/routes/__init__.py",
+    "services/profile/routes/api.py",
+    "services/profile/service/__init__.py",
+    "services/profile/service/application.py",
+    "services/profile/tests/conftest.py",
+    "services/profile/tests/test_phase3_versions.py",
+    "services/profile/tests/test_profile.py",
+    "services/profile/tests/test_recovery.py",
+    "services/scorer/__init__.py",
+    "services/scorer/app.py",
+    "services/scorer/contracts.py",
+    "services/scorer/core.py",
+    "services/scorer/m5.py",
+    "services/scorer/test_scorer.py",
+    "services/scouts/__init__.py",
+    "services/scouts/app.py",
+    "services/tools/__init__.py",
+    "services/tools/app.py",
+    "services/tools/hosted.py",
+    "services/tools/robots.py",
+    "services/tools/security.py",
+    "services/validators/__init__.py",
+    "services/validators/app.py",
+    "services/verdict/__init__.py",
+    "services/verdict/analysis.py",
+    "services/verdict/app.py",
+    "services/verdict/config.py",
+    "tests/agentops/test_storage.py",
+    "tests/analyst/test_analyst.py",
+    "tests/ci/test_ci_scope.py",
+    "tests/ci/test_local_runner.py",
+    "tests/integration/test_native_workflow.py",
+    "tests/kb/test_kb.py",
+    "tests/orchestrator/test_phase3_actions.py",
+    "tests/orchestrator/test_runtime.py",
+    "tests/review/conftest.py",
+    "tests/review/test_adapter_provenance.py",
+    "tests/review/test_phase1_acceptance.py",
+    "tests/schemas/test_contracts.py",
+    "tests/schemas/test_data_contracts.py",
+    "tests/scouts/test_scouts.py",
+    "tests/test_agentops_phase4.py",
+    "tests/test_phase3_services.py",
+    "tests/test_phase4_delivery_verdict.py",
+    "tests/test_verdict.py",
+    "tests/test_verdict_analysis.py",
+    "tests/tools/test_groq.py",
+    "tests/tools/test_robots.py",
+    "tests/tools/test_tools.py",
+    "tests/verdict/test_acceptance.py"
+  ],
+  "type_files": [
+    "eval/__init__.py",
+    "eval/agentops/__init__.py",
+    "eval/agentops/__main__.py",
+    "eval/agentops/drift.py",
+    "eval/agentops/local.py",
+    "eval/delivery/__init__.py",
+    "eval/delivery/__main__.py",
+    "eval/delivery/jenkins.py",
+    "eval/delivery/kubernetes.py",
+    "eval/delivery/metrics.py",
+    "eval/delivery/provision.py",
+    "eval/retrieval/__init__.py",
+    "eval/retrieval/__main__.py",
+    "eval/retrieval/drafts.py",
+    "eval/retrieval/harness.py",
+    "eval/verdict/__init__.py",
+    "eval/verdict/__main__.py",
+    "jobs/__init__.py",
+    "jobs/finetune/__init__.py",
+    "jobs/finetune/artifacts.py",
+    "jobs/finetune/dataset.py",
+    "jobs/finetune/evaluate.py",
+    "jobs/finetune/hosted.py",
+    "jobs/finetune/io.py",
+    "jobs/finetune/isolated_checks.py",
+    "jobs/finetune/make_notebook.py",
+    "jobs/finetune/make_preflight_notebook.py",
+    "jobs/finetune/pipeline.py",
+    "jobs/finetune/preflight.py",
+    "jobs/finetune/schemas.py",
+    "jobs/finetune/train.py",
+    "jobs/finetune/verify.py",
+    "jobs/ingestion/__init__.py",
+    "jobs/ingestion/__main__.py",
+    "jobs/ingestion/pipeline.py",
+    "schemas/__init__.py",
+    "schemas/data.py",
+    "schemas/models.py",
+    "schemas/phase3.py",
+    "scripts/check_manifests.py",
+    "scripts/ci_docker_smoke.py",
+    "scripts/ci_scope.py",
+    "scripts/deploy_p1.py",
+    "scripts/deploy_p2.py",
+    "scripts/export_schemas.py",
+    "scripts/init_p2_env.py",
+    "scripts/prepare_rag_models.py",
+    "scripts/provisional_retrieval_eval.py",
+    "scripts/retrieval_adapter.py",
+    "services/__init__.py",
+    "services/agentops/analysis.py",
+    "services/agentops/app.py",
+    "services/agentops/registry.py",
+    "services/analyst/__init__.py",
+    "services/analyst/app.py",
+    "services/common/__init__.py",
+    "services/common/engine_config.py",
+    "services/common/http.py",
+    "services/common/rag_models.py",
+    "services/common/redaction.py",
+    "services/common/sqlite_health.py",
+    "services/critic/__init__.py",
+    "services/critic/app.py",
+    "services/gateway/__init__.py",
+    "services/gateway/app.py",
+    "services/gateway/config.py",
+    "services/ideation/__init__.py",
+    "services/ideation/app.py",
+    "services/kb/__init__.py",
+    "services/kb/app.py",
+    "services/kb/bootstrap.py",
+    "services/kb/database.py",
+    "services/kb/migrations/__init__.py",
+    "services/kb/migrations/env.py",
+    "services/kb/migrations/versions/__init__.py",
+    "services/kb/migrations/versions/p2_0001.py",
+    "services/orchestrator/app.py",
+    "services/orchestrator/journal.py",
+    "services/orchestrator/retrieval.py",
+    "services/profile/__init__.py",
+    "services/profile/alembic/env.py",
+    "services/profile/alembic/versions/p1_0001_create_profile_persistence_and_session_.py",
+    "services/profile/app.py",
+    "services/profile/config.py",
+    "services/profile/database.py",
+    "services/profile/models/__init__.py",
+    "services/profile/models/tables.py",
+    "services/profile/repositories/__init__.py",
+    "services/profile/repositories/store.py",
+    "services/profile/routes/__init__.py",
+    "services/profile/routes/api.py",
+    "services/profile/service/__init__.py",
+    "services/profile/service/application.py",
+    "services/scorer/__init__.py",
+    "services/scorer/app.py",
+    "services/scorer/contracts.py",
+    "services/scorer/core.py",
+    "services/scorer/m5.py",
+    "services/scouts/__init__.py",
+    "services/scouts/app.py",
+    "services/tools/__init__.py",
+    "services/tools/app.py",
+    "services/tools/hosted.py",
+    "services/tools/robots.py",
+    "services/tools/security.py",
+    "services/validators/__init__.py",
+    "services/validators/app.py",
+    "services/verdict/__init__.py",
+    "services/verdict/analysis.py",
+    "services/verdict/app.py",
+    "services/verdict/config.py"
+  ]
+}
+All checks passed!
+[Pipeline] sh
++ python -m scripts.ci_scope types
+{
+  "runtime_services": [
+    "agentops",
+    "analyst",
+    "critic",
+    "gateway",
+    "ideation",
+    "kb",
+    "orchestrator",
+    "profile",
+    "scorer",
+    "scouts",
+    "tools",
+    "ui",
+    "validators",
+    "verdict"
+  ],
+  "job_images": [
+    "finetune",
+    "ingestion"
+  ],
+  "lint_files": [
+    "eval/__init__.py",
+    "eval/agentops/__init__.py",
+    "eval/agentops/__main__.py",
+    "eval/agentops/drift.py",
+    "eval/agentops/local.py",
+    "eval/delivery/__init__.py",
+    "eval/delivery/__main__.py",
+    "eval/delivery/jenkins.py",
+    "eval/delivery/kubernetes.py",
+    "eval/delivery/metrics.py",
+    "eval/delivery/provision.py",
+    "eval/retrieval/__init__.py",
+    "eval/retrieval/__main__.py",
+    "eval/retrieval/drafts.py",
+    "eval/retrieval/harness.py",
+    "eval/retrieval/test_drafts.py",
+    "eval/retrieval/test_harness.py",
+    "eval/verdict/__init__.py",
+    "eval/verdict/__main__.py",
+    "jobs/__init__.py",
+    "jobs/finetune/__init__.py",
+    "jobs/finetune/artifacts.py",
+    "jobs/finetune/dataset.py",
+    "jobs/finetune/evaluate.py",
+    "jobs/finetune/hosted.py",
+    "jobs/finetune/io.py",
+    "jobs/finetune/isolated_checks.py",
+    "jobs/finetune/make_notebook.py",
+    "jobs/finetune/make_preflight_notebook.py",
+    "jobs/finetune/pipeline.py",
+    "jobs/finetune/preflight.py",
+    "jobs/finetune/schemas.py",
+    "jobs/finetune/test_dataset.py",
+    "jobs/finetune/test_pipeline.py",
+    "jobs/finetune/test_preflight.py",
+    "jobs/finetune/train.py",
+    "jobs/finetune/verify.py",
+    "jobs/ingestion/__init__.py",
+    "jobs/ingestion/__main__.py",
+    "jobs/ingestion/pipeline.py",
+    "schemas/__init__.py",
+    "schemas/data.py",
+    "schemas/models.py",
+    "schemas/phase3.py",
+    "scripts/check_manifests.py",
+    "scripts/ci_docker_smoke.py",
+    "scripts/ci_scope.py",
+    "scripts/deploy_p1.py",
+    "scripts/deploy_p2.py",
+    "scripts/export_schemas.py",
+    "scripts/init_p2_env.py",
+    "scripts/prepare_rag_models.py",
+    "scripts/provisional_retrieval_eval.py",
+    "scripts/retrieval_adapter.py",
+    "scripts/test_local.py",
+    "services/__init__.py",
+    "services/agentops/analysis.py",
+    "services/agentops/app.py",
+    "services/agentops/registry.py",
+    "services/analyst/__init__.py",
+    "services/analyst/app.py",
+    "services/common/__init__.py",
+    "services/common/engine_config.py",
+    "services/common/http.py",
+    "services/common/rag_models.py",
+    "services/common/redaction.py",
+    "services/common/sqlite_health.py",
+    "services/critic/__init__.py",
+    "services/critic/app.py",
+    "services/gateway/__init__.py",
+    "services/gateway/app.py",
+    "services/gateway/config.py",
+    "services/gateway/tests/test_gateway.py",
+    "services/ideation/__init__.py",
+    "services/ideation/app.py",
+    "services/kb/__init__.py",
+    "services/kb/app.py",
+    "services/kb/bootstrap.py",
+    "services/kb/database.py",
+    "services/kb/migrations/__init__.py",
+    "services/kb/migrations/env.py",
+    "services/kb/migrations/versions/__init__.py",
+    "services/kb/migrations/versions/p2_0001.py",
+    "services/orchestrator/app.py",
+    "services/orchestrator/journal.py",
+    "services/orchestrator/retrieval.py",
+    "services/profile/__init__.py",
+    "services/profile/alembic/env.py",
+    "services/profile/alembic/versions/p1_0001_create_profile_persistence_and_session_.py",
+    "services/profile/app.py",
+    "services/profile/config.py",
+    "services/profile/database.py",
+    "services/profile/models/__init__.py",
+    "services/profile/models/tables.py",
+    "services/profile/repositories/__init__.py",
+    "services/profile/repositories/store.py",
+    "services/profile/routes/__init__.py",
+    "services/profile/routes/api.py",
+    "services/profile/service/__init__.py",
+    "services/profile/service/application.py",
+    "services/profile/tests/conftest.py",
+    "services/profile/tests/test_phase3_versions.py",
+    "services/profile/tests/test_profile.py",
+    "services/profile/tests/test_recovery.py",
+    "services/scorer/__init__.py",
+    "services/scorer/app.py",
+    "services/scorer/contracts.py",
+    "services/scorer/core.py",
+    "services/scorer/m5.py",
+    "services/scorer/test_scorer.py",
+    "services/scouts/__init__.py",
+    "services/scouts/app.py",
+    "services/tools/__init__.py",
+    "services/tools/app.py",
+    "services/tools/hosted.py",
+    "services/tools/robots.py",
+    "services/tools/security.py",
+    "services/validators/__init__.py",
+    "services/validators/app.py",
+    "services/verdict/__init__.py",
+    "services/verdict/analysis.py",
+    "services/verdict/app.py",
+    "services/verdict/config.py",
+    "tests/agentops/test_storage.py",
+    "tests/analyst/test_analyst.py",
+    "tests/ci/test_ci_scope.py",
+    "tests/ci/test_local_runner.py",
+    "tests/integration/test_native_workflow.py",
+    "tests/kb/test_kb.py",
+    "tests/orchestrator/test_phase3_actions.py",
+    "tests/orchestrator/test_runtime.py",
+    "tests/review/conftest.py",
+    "tests/review/test_adapter_provenance.py",
+    "tests/review/test_phase1_acceptance.py",
+    "tests/schemas/test_contracts.py",
+    "tests/schemas/test_data_contracts.py",
+    "tests/scouts/test_scouts.py",
+    "tests/test_agentops_phase4.py",
+    "tests/test_phase3_services.py",
+    "tests/test_phase4_delivery_verdict.py",
+    "tests/test_verdict.py",
+    "tests/test_verdict_analysis.py",
+    "tests/tools/test_groq.py",
+    "tests/tools/test_robots.py",
+    "tests/tools/test_tools.py",
+    "tests/verdict/test_acceptance.py"
+  ],
+  "type_files": [
+    "eval/__init__.py",
+    "eval/agentops/__init__.py",
+    "eval/agentops/__main__.py",
+    "eval/agentops/drift.py",
+    "eval/agentops/local.py",
+    "eval/delivery/__init__.py",
+    "eval/delivery/__main__.py",
+    "eval/delivery/jenkins.py",
+    "eval/delivery/kubernetes.py",
+    "eval/delivery/metrics.py",
+    "eval/delivery/provision.py",
+    "eval/retrieval/__init__.py",
+    "eval/retrieval/__main__.py",
+    "eval/retrieval/drafts.py",
+    "eval/retrieval/harness.py",
+    "eval/verdict/__init__.py",
+    "eval/verdict/__main__.py",
+    "jobs/__init__.py",
+    "jobs/finetune/__init__.py",
+    "jobs/finetune/artifacts.py",
+    "jobs/finetune/dataset.py",
+    "jobs/finetune/evaluate.py",
+    "jobs/finetune/hosted.py",
+    "jobs/finetune/io.py",
+    "jobs/finetune/isolated_checks.py",
+    "jobs/finetune/make_notebook.py",
+    "jobs/finetune/make_preflight_notebook.py",
+    "jobs/finetune/pipeline.py",
+    "jobs/finetune/preflight.py",
+    "jobs/finetune/schemas.py",
+    "jobs/finetune/train.py",
+    "jobs/finetune/verify.py",
+    "jobs/ingestion/__init__.py",
+    "jobs/ingestion/__main__.py",
+    "jobs/ingestion/pipeline.py",
+    "schemas/__init__.py",
+    "schemas/data.py",
+    "schemas/models.py",
+    "schemas/phase3.py",
+    "scripts/check_manifests.py",
+    "scripts/ci_docker_smoke.py",
+    "scripts/ci_scope.py",
+    "scripts/deploy_p1.py",
+    "scripts/deploy_p2.py",
+    "scripts/export_schemas.py",
+    "scripts/init_p2_env.py",
+    "scripts/prepare_rag_models.py",
+    "scripts/provisional_retrieval_eval.py",
+    "scripts/retrieval_adapter.py",
+    "services/__init__.py",
+    "services/agentops/analysis.py",
+    "services/agentops/app.py",
+    "services/agentops/registry.py",
+    "services/analyst/__init__.py",
+    "services/analyst/app.py",
+    "services/common/__init__.py",
+    "services/common/engine_config.py",
+    "services/common/http.py",
+    "services/common/rag_models.py",
+    "services/common/redaction.py",
+    "services/common/sqlite_health.py",
+    "services/critic/__init__.py",
+    "services/critic/app.py",
+    "services/gateway/__init__.py",
+    "services/gateway/app.py",
+    "services/gateway/config.py",
+    "services/ideation/__init__.py",
+    "services/ideation/app.py",
+    "services/kb/__init__.py",
+    "services/kb/app.py",
+    "services/kb/bootstrap.py",
+    "services/kb/database.py",
+    "services/kb/migrations/__init__.py",
+    "services/kb/migrations/env.py",
+    "services/kb/migrations/versions/__init__.py",
+    "services/kb/migrations/versions/p2_0001.py",
+    "services/orchestrator/app.py",
+    "services/orchestrator/journal.py",
+    "services/orchestrator/retrieval.py",
+    "services/profile/__init__.py",
+    "services/profile/alembic/env.py",
+    "services/profile/alembic/versions/p1_0001_create_profile_persistence_and_session_.py",
+    "services/profile/app.py",
+    "services/profile/config.py",
+    "services/profile/database.py",
+    "services/profile/models/__init__.py",
+    "services/profile/models/tables.py",
+    "services/profile/repositories/__init__.py",
+    "services/profile/repositories/store.py",
+    "services/profile/routes/__init__.py",
+    "services/profile/routes/api.py",
+    "services/profile/service/__init__.py",
+    "services/profile/service/application.py",
+    "services/scorer/__init__.py",
+    "services/scorer/app.py",
+    "services/scorer/contracts.py",
+    "services/scorer/core.py",
+    "services/scorer/m5.py",
+    "services/scouts/__init__.py",
+    "services/scouts/app.py",
+    "services/tools/__init__.py",
+    "services/tools/app.py",
+    "services/tools/hosted.py",
+    "services/tools/robots.py",
+    "services/tools/security.py",
+    "services/validators/__init__.py",
+    "services/validators/app.py",
+    "services/verdict/__init__.py",
+    "services/verdict/analysis.py",
+    "services/verdict/app.py",
+    "services/verdict/config.py"
+  ]
+}
+Success: no issues found in 111 source files
+[Pipeline] sh
++ python scripts/export_schemas.py --check
+Traceback (most recent call last):
+  File "/var/jenkins_home/workspace/phase4-technical-success/scripts/export_schemas.py", line 8, in <module>
+    import schemas
+ModuleNotFoundError: No module named 'schemas'
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Nightly and release quality)
+Stage "Nightly and release quality" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build SHA images)
+Stage "Build SHA images" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push configured registry)
+Stage "Push configured registry" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy isolated Kubernetes)
+Stage "Deploy isolated Kubernetes" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Promotion)
+Stage "Promotion" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

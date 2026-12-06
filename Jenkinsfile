@@ -17,7 +17,7 @@ pipeline {
       sh 'python scripts/check_foundation.py'
       sh 'python -m scripts.ci_scope lint'
       sh 'python -m scripts.ci_scope types'
-      sh 'python scripts/export_schemas.py --check'
+      sh 'python -m scripts.export_schemas --check'
       sh 'python -m pytest -q --junitxml=.runtime/p4/junit.xml'
       sh 'python -m eval.agentops --output .runtime/p4/faults.json'
     } }

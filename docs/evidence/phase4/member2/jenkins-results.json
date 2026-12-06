@@ -1,0 +1,296 @@
+{
+  "phase4-technical-success": [
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "building": false,
+      "number": 1,
+      "result": "FAILURE",
+      "url": "http://127.0.0.1:18084/job/phase4-technical-success/1/",
+      "stages": [
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/8/wfapi/describe"
+            }
+          },
+          "id": "8",
+          "name": "Checkout",
+          "execNode": "",
+          "status": "SUCCESS",
+          "startTimeMillis": 1796577276624,
+          "durationMillis": 35918,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/18/wfapi/describe"
+            }
+          },
+          "id": "18",
+          "name": "Test and validate",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796577313574,
+          "durationMillis": 917433,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/30/wfapi/describe"
+            }
+          },
+          "id": "30",
+          "name": "Nightly and release quality",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796578231414,
+          "durationMillis": 1388,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/35/wfapi/describe"
+            }
+          },
+          "id": "35",
+          "name": "Build SHA images",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796578233098,
+          "durationMillis": 939,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/40/wfapi/describe"
+            }
+          },
+          "id": "40",
+          "name": "Push configured registry",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796578234403,
+          "durationMillis": 1090,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/45/wfapi/describe"
+            }
+          },
+          "id": "45",
+          "name": "Deploy isolated Kubernetes",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796578235859,
+          "durationMillis": 823,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/50/wfapi/describe"
+            }
+          },
+          "id": "50",
+          "name": "Promotion",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796578237125,
+          "durationMillis": 2626,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-technical-success/1/execution/node/55/wfapi/describe"
+            }
+          },
+          "id": "55",
+          "name": "Declarative: Post Actions",
+          "execNode": "",
+          "status": "SUCCESS",
+          "startTimeMillis": 1796578240078,
+          "durationMillis": 1031,
+          "pauseDurationMillis": 0
+        }
+      ]
+    }
+  ],
+  "phase4-failure-guard": [
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "building": false,
+      "number": 1,
+      "result": "FAILURE",
+      "url": "http://127.0.0.1:18084/job/phase4-failure-guard/1/",
+      "stages": [
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/8/wfapi/describe"
+            }
+          },
+          "id": "8",
+          "name": "Checkout",
+          "execNode": "",
+          "status": "SUCCESS",
+          "startTimeMillis": 1796577276584,
+          "durationMillis": 35930,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/18/wfapi/describe"
+            }
+          },
+          "id": "18",
+          "name": "Test and validate",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796577313566,
+          "durationMillis": 15026,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/27/wfapi/describe"
+            }
+          },
+          "id": "27",
+          "name": "Nightly and release quality",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796577329017,
+          "durationMillis": 2095,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/32/wfapi/describe"
+            }
+          },
+          "id": "32",
+          "name": "Build SHA images",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796577331363,
+          "durationMillis": 713,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/37/wfapi/describe"
+            }
+          },
+          "id": "37",
+          "name": "Push configured registry",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796577332607,
+          "durationMillis": 857,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/42/wfapi/describe"
+            }
+          },
+          "id": "42",
+          "name": "Deploy isolated Kubernetes",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796577334378,
+          "durationMillis": 1663,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/47/wfapi/describe"
+            }
+          },
+          "id": "47",
+          "name": "Promotion",
+          "execNode": "",
+          "status": "FAILED",
+          "error": {
+            "message": "script returned exit code 1",
+            "type": "hudson.AbortException"
+          },
+          "startTimeMillis": 1796577336897,
+          "durationMillis": 925,
+          "pauseDurationMillis": 0
+        },
+        {
+          "_links": {
+            "self": {
+              "href": "/job/phase4-failure-guard/1/execution/node/52/wfapi/describe"
+            }
+          },
+          "id": "52",
+          "name": "Declarative: Post Actions",
+          "execNode": "",
+          "status": "SUCCESS",
+          "startTimeMillis": 1796577341098,
+          "durationMillis": 1586,
+          "pauseDurationMillis": 0
+        }
+      ]
+    }
+  ]
+}

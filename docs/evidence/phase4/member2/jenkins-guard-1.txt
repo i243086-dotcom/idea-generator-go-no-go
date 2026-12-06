@@ -1,0 +1,92 @@
+Started by user phase4-admin
+Obtained Jenkinsfile from git https://github.com/i243086-dotcom/idea-generator-go-no-go.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/phase4-failure-guard
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 45 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+Cloning the remote Git repository
+Cloning repository https://github.com/i243086-dotcom/idea-generator-go-no-go.git
+ > git init /var/jenkins_home/workspace/phase4-failure-guard # timeout=10
+Fetching upstream changes from https://github.com/i243086-dotcom/idea-generator-go-no-go.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/i243086-dotcom/idea-generator-go-no-go.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/i243086-dotcom/idea-generator-go-no-go.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/feat/p4-agenticops-devops^{commit} # timeout=10
+Checking out Revision 2290609435beaadc17ffb93874fcdd568cf2ff50 (refs/remotes/origin/feat/p4-agenticops-devops)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 2290609435beaadc17ffb93874fcdd568cf2ff50 # timeout=10
+Commit message: "fix(devops): authenticate official metadata and verify Jenkins job creation"
+First time build. Skipping changelog.
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test and validate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ python -m eval.delivery reject-provisional
+Actual release guard rejected controlled provisional-AI input; promotion blocked
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Nightly and release quality)
+Stage "Nightly and release quality" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build SHA images)
+Stage "Build SHA images" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push configured registry)
+Stage "Push configured registry" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy isolated Kubernetes)
+Stage "Deploy isolated Kubernetes" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Promotion)
+Stage "Promotion" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
