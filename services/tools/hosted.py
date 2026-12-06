@@ -16,7 +16,7 @@ from services.common.http import ServiceError
 from services.tools import security
 
 
-def _reserve(run_id: str, tokens: int) -> int:
+def _reserve(run_id: str, tokens: int) -> tuple[int, int]:
     from services.tools.app import connection
 
     with connection() as db:
@@ -29,21 +29,20 @@ def _reserve(run_id: str, tokens: int) -> int:
             calls_minute INTEGER NOT NULL, tokens_minute INTEGER NOT NULL)""")
         day = datetime.now(timezone.utc).date().isoformat()
         row = db.execute(
-            "SELECT day,calls,reserved_tokens,updated FROM hosted_budget WHERE run_id=?", (run_id,)
+            "SELECT day,calls,reserved_tokens FROM hosted_budget WHERE run_id=?", (run_id,)
         ).fetchone()
         if row and row[0] == day:
-            count, spent, updated = row[1], row[2], row[3]
+            count, spent = row[1], row[2]
         else:
-            count, spent, updated = 0, 0, 0.0
+            count, spent = 0, 0
         max_calls = int(os.environ.get("M5_HOSTED_MAX_CALLS_PER_RUN", "6"))
         max_tokens = int(os.environ.get("M5_HOSTED_MAX_TOKENS_PER_RUN", "12000"))
         if not 1 <= max_calls <= 30 or not 512 <= max_tokens <= 100000:
             raise ServiceError(503, "invalid_hosted_budget", "Hosted budget is not configured")
         if count >= max_calls or spent + tokens > max_tokens:
             raise ServiceError(429, "hosted_budget_exhausted", "Approved run budget exhausted")
-        if time.time() - updated < 6:
-            raise ServiceError(429, "hosted_rate_limit", "Hosted requests are rate limited", True)
-        minute = int(time.time() // 60)
+        now = time.time()
+        minute = int(now // 60)
         global_row = db.execute(
             "SELECT calls_day,minute_bucket,calls_minute,tokens_minute FROM hosted_global WHERE day=?",
             (day,),
@@ -51,12 +50,13 @@ def _reserve(run_id: str, tokens: int) -> int:
         day_calls = int(global_row[0]) if global_row else 0
         minute_calls = int(global_row[2]) if global_row and global_row[1] == minute else 0
         minute_tokens = int(global_row[3]) if global_row and global_row[1] == minute else 0
-        if day_calls >= 100 or minute_calls >= 10 or minute_tokens + tokens > 100000:
+        # Below the confirmed Groq free-tier limits (30 RPM, 8,000 TPM, 1,000 RPD).
+        if day_calls >= 100 or minute_calls >= 10 or minute_tokens + tokens > 7500:
             raise ServiceError(429, "hosted_global_limit", "Conservative free-tier limit reached", True)
         db.execute(
             "INSERT INTO hosted_budget VALUES(?,?,?,?,?) ON CONFLICT(run_id) DO UPDATE SET "
             "day=excluded.day,calls=excluded.calls,reserved_tokens=excluded.reserved_tokens,updated=excluded.updated",
-            (run_id, day, count + 1, spent + tokens, time.time()),
+            (run_id, day, count + 1, spent + tokens, now),
         )
         db.execute(
             "INSERT INTO hosted_global VALUES(?,?,?,?,?) ON CONFLICT(day) DO UPDATE SET "
@@ -64,7 +64,27 @@ def _reserve(run_id: str, tokens: int) -> int:
             "calls_minute=excluded.calls_minute,tokens_minute=excluded.tokens_minute",
             (day, day_calls + 1, minute, minute_calls + 1, minute_tokens + tokens),
         )
-        return int(count) + 1
+        return int(count) + 1, minute
+
+
+def _reconcile(run_id: str, reserved: int, actual: int, minute: int) -> None:
+    """Replace a successful call's conservative reservation with provider-reported usage."""
+    from services.tools.app import connection
+
+    delta = actual - reserved
+    if delta == 0:
+        return
+    day = datetime.now(timezone.utc).date().isoformat()
+    with connection() as db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute(
+            "UPDATE hosted_budget SET reserved_tokens=MAX(0,reserved_tokens+?) "
+            "WHERE run_id=? AND day=?", (delta, run_id, day),
+        )
+        db.execute(
+            "UPDATE hosted_global SET tokens_minute=MAX(0,tokens_minute+?) "
+            "WHERE day=? AND minute_bucket=?", (delta, day, minute),
+        )
 
 
 def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
@@ -96,8 +116,10 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
     if cached:
         previous = HostedGenerateResponse.model_validate_json(cached[0])
         return previous.model_copy(update={"cache_hit": True, "tokens_in": None, "tokens_out": None})
-    reserved_tokens = item.max_output_tokens + sum(len(m.content.encode("utf-8")) + 128 for m in item.messages)
-    step = _reserve(item.run_id, reserved_tokens)
+    reserved_tokens = item.max_output_tokens + sum(
+        (len(m.content.encode("utf-8")) + 2) // 3 + 64 for m in item.messages
+    )
+    step, minute = _reserve(item.run_id, reserved_tokens)
     started = time.perf_counter()
     error: dict[str, Any] | None = None
     result: HostedGenerateResponse | None = None
@@ -136,6 +158,17 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
         if status == 429:
             raise ServiceError(429, "provider_quota", "Hosted model quota reached", True)
         if status != 200:
+            # Persist only the upstream status and machine-readable error identity.
+            # Provider messages can echo prompt text or request metadata.
+            provider_code = None
+            try:
+                provider_error = security.json_body(raw).get("error", {})
+                candidate = provider_error.get("code") or provider_error.get("type")
+                if isinstance(candidate, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", candidate):
+                    provider_code = candidate
+            except (TypeError, ValueError, AttributeError):
+                pass
+            error = {"code": "provider_rejected", "status": status, "provider_code": provider_code}
             raise ServiceError(502, "provider_rejected", "Hosted model request failed", status >= 500)
         data = security.json_body(raw)
         try:
@@ -153,6 +186,8 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
                 tokens_out=usage.get("completion_tokens" if provider == "groq" else "candidatesTokenCount"),
                 cost_usd=None,
             )
+            if result.tokens_in is not None and result.tokens_out is not None:
+                _reconcile(item.run_id, reserved_tokens, result.tokens_in + result.tokens_out, minute)
         except (KeyError, IndexError, TypeError, ValueError):
             raise ServiceError(502, "invalid_provider_response", "Hosted model returned no valid content") from None
         with connection() as db:
@@ -165,7 +200,8 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
         error = {"code": "provider_unavailable", "message": type(exc).__name__}
         raise ServiceError(503, "provider_unavailable", "Hosted model unavailable", True) from None
     except ServiceError as exc:
-        error = {"code": exc.code, "message": exc.message}
+        if error is None:
+            error = {"code": exc.code, "message": exc.message}
         raise
     finally:
         trace = TraceRecord(

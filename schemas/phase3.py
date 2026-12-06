@@ -30,7 +30,7 @@ class HostedGenerateRequest(Contract):
     contract_version: Literal["m10-fallback-proposal-v1"] = "m10-fallback-proposal-v1"
     run_id: OpaqueID
     messages: list[HostedMessage] = Field(min_length=2, max_length=4)
-    max_output_tokens: int = Field(default=512, ge=1, le=512)
+    max_output_tokens: int = Field(default=768, ge=1, le=768)
 
 
 class HostedGenerateResponse(Contract):

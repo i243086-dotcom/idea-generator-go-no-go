@@ -45,6 +45,10 @@ def parse_result(raw: str, request: ScoreRequest) -> DimensionResult:
         raise ValueError("dimension/rubric mismatch")
     if not set(result.evidence_ids) <= {e.evidence_id for e in request.evidence}:
         raise ValueError("unknown evidence IDs")
-    if result.features != request.features:
+    # Computed features are authoritative input, never model estimates. A model may
+    # omit them; copy the verified values, but still reject any invented values.
+    if not result.features and request.features:
+        result.features = request.features
+    elif result.features != request.features:
         raise ValueError("model must preserve supplied computed features")
     return result
