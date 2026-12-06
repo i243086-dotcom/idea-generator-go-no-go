@@ -1,1 +1,1 @@
-﻿review_decision=seed; isolated demonstration only
+﻿review_decision=base-side; isolated demonstration only
