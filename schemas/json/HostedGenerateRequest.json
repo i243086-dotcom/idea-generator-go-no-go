@@ -36,8 +36,8 @@
       "type": "string"
     },
     "max_output_tokens": {
-      "default": 512,
-      "maximum": 512,
+      "default": 768,
+      "maximum": 768,
       "minimum": 1,
       "title": "Max Output Tokens",
       "type": "integer"

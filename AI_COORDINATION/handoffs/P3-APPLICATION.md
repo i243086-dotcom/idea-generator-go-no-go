@@ -1,5 +1,49 @@
 # Phase 3 application handoff (working record)
 
+## Current Phase 3B completion update — 6 December 2026
+
+Successor branch `feat/p3b-m2-takeover`, Draft PR
+[#21](https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/21),
+Member 2 takeover base `73241c4`; Member 1 focused scoring fix checkpoint
+`fbb6ef0`. This update supersedes stale statements below that U4/U5/U7 were
+absent. Prior text remains as a historical checkpoint, not current status.
+PR #20 is superseded, unmerged. Member 2's commits/authorship remain in #21.
+
+M5's live Groq synthetic diagnostic isolated provider HTTP 400
+`json_validate_failed`; a bounded shorter prompt and 768-token output
+returned valid JSON. M10 now fills only omitted trusted computed features,
+rejects invented values, and records safe M5 rejection codes. Actual M5 usage
+on the successful synthetic call was 769 input/332 output tokens, cost unknown;
+the canonical M10 result was an abstention, not a numeric score or model-quality
+claim. Current local Compose scorer was temporarily left with hosted fallback
+disabled for the real-data workflow checks after automatic approval review
+rejected replaying an unproven-redacted stored payload. M5 remains gated by
+internal authentication and explicit free-tier flags. Human approval of a
+redacted permitted real evidence set is needed for numeric scoring acceptance.
+
+Positive U4 approval was exercised through real gateway/UI paths: one-card
+cap, zero fetched/ingested, replay HTTP 409 and persistent M13 decision trace.
+U5 clarification completed a new version and changed retrieved evidence 0→1;
+M11 honestly kept `INSUFFICIENT_EVIDENCE`. U7 applied version 2 and persisted
+six-dimension comparison was captured in Edge. Frozen KB after both paths:
+`kb-v50`, 1,705 cards, 1,747 chunks. No corpus or volume reset.
+
+Focused checks: 34 scorer/M5 including a four-worker SQLite reservation
+regression, 8 KB against isolated PostgreSQL, 33
+profile/integration/orchestrator, 33 schema and 12 UI tests passed (overlapping
+selections); Ruff, strict mypy on 97 production files, foundation, schema
+export and 96-resource manifest check passed. Tools and scorer images built
+and started in Compose; both rolled out 1/1 Ready in the preserved kind
+cluster. Exact commands, genuine screenshots and limits are in
+`docs/evidence/phase3/member1/P3B-FINAL.md` and its `screenshots/` folder.
+The parallel regression initially failed with a WAL lock and passed after M5
+initialized its SQLite store once under a process lock. Final Compose tools,
+scorer and KB reported healthy; kind tools/scorer remained 1/1 Ready.
+Latest-commit GitHub checks and PR readiness must be read after the final
+documentation commit/push; earlier green checks belong to `73241c4` only.
+Human Member 1 must personally review PR #21; this agent will not approve or
+merge it. Fine-tuning and Phase 4 remain unstarted.
+
 ## Member2 authorized takeover,6 December2026
 
 Preserved checkpoint6194215 and all13 interrupted files. First takeover milestonee9a49e0:

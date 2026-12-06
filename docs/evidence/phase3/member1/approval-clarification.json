@@ -1,0 +1,19 @@
+{
+  "source": "python -m scripts.verify_phase3b against local Compose on 2026-12-06",
+  "hosted_scoring_enabled_for_check": false,
+  "first_run": "run_d31545d88eaf29ea99b5b26a6e8c69ab",
+  "second_run": "run_cb8d854f179f254711a67235d7f43fed",
+  "approval": {
+    "approved": true,
+    "max_cards": 1,
+    "fetched": 0,
+    "ingested": 0
+  },
+  "approval_replay_http": 409,
+  "clarification_version": 2,
+  "first_verdict": "INSUFFICIENT_EVIDENCE",
+  "second_verdict": "INSUFFICIENT_EVIDENCE",
+  "first_evidence": 0,
+  "second_evidence": 1,
+  "evidence_changed": true
+}

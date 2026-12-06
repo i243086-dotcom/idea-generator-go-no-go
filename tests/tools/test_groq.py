@@ -86,7 +86,7 @@ def test_actual_budget_reservation_caps_repeated_work(configured, monkeypatch):
     assert exc.value.code == 'hosted_budget_exhausted'
 
 
-def test_successful_usage_reconciles_six_parallel_agent_allowance(configured, monkeypatch):
+def test_successful_usage_reconciles_six_calls(configured, monkeypatch):
     import sqlite3
 
     def request(url, headers, body, **kwargs):
@@ -105,3 +105,11 @@ def test_successful_usage_reconciles_six_parallel_agent_allowance(configured, mo
     with sqlite3.connect(tools.STORE) as db:
         assert db.execute("SELECT calls,reserved_tokens FROM hosted_budget").fetchone() == (6, 420)
         assert db.execute("SELECT tokens_minute FROM hosted_global").fetchone()[0] == 420
+
+
+def test_parallel_run_reservations_have_unique_steps(configured):
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: hosted._reserve(configured.run_id, 600)[0], range(6)))
+    assert sorted(results) == [1, 2, 3, 4, 5, 6]

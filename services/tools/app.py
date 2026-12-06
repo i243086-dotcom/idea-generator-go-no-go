@@ -9,6 +9,7 @@ import math
 import os
 import re
 import sqlite3
+import threading
 import time
 from collections.abc import Iterator
 from contextlib import asynccontextmanager, contextmanager, suppress
@@ -35,6 +36,8 @@ from services.tools.robots import allowed as robots_allowed
 
 TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN", "")
 STORE = Path(os.environ.get("TOOLS_STORE", ".runtime/tools/state.sqlite3"))
+_SCHEMA_READY: set[Path] = set()
+_SCHEMA_LOCK = threading.Lock()
 UA = "IdeaGeneratorAcademic/2.0 (+https://github.com/i243086-dotcom/idea-generator-go-no-go)"
 
 
@@ -65,13 +68,16 @@ install_errors(app)
 def connection() -> Iterator[sqlite3.Connection]:
     STORE.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(STORE, timeout=5)
-    db.execute("PRAGMA journal_mode=WAL")
-    db.executescript("""CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, expires REAL, data TEXT);
-      CREATE TABLE IF NOT EXISTS rate (source TEXT PRIMARY KEY, next_request REAL);
-      CREATE TABLE IF NOT EXISTS outbox (key TEXT PRIMARY KEY, data TEXT);
-      CREATE TABLE IF NOT EXISTS seen (key TEXT PRIMARY KEY);
-      CREATE TABLE IF NOT EXISTS step_fingerprints (key TEXT PRIMARY KEY,hash TEXT NOT NULL);""")
     try:
+        with _SCHEMA_LOCK:
+            if STORE not in _SCHEMA_READY:
+                db.execute("PRAGMA journal_mode=WAL")
+                db.executescript("""CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, expires REAL, data TEXT);
+                  CREATE TABLE IF NOT EXISTS rate (source TEXT PRIMARY KEY, next_request REAL);
+                  CREATE TABLE IF NOT EXISTS outbox (key TEXT PRIMARY KEY, data TEXT);
+                  CREATE TABLE IF NOT EXISTS seen (key TEXT PRIMARY KEY);
+                  CREATE TABLE IF NOT EXISTS step_fingerprints (key TEXT PRIMARY KEY,hash TEXT NOT NULL);""")
+                _SCHEMA_READY.add(STORE)
         with db:
             yield db
     finally:
