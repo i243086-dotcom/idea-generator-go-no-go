@@ -6,7 +6,11 @@ Overall project status: IN PROGRESS
 
 Current authoritative Phase 3B handoff: [P3-APPLICATION](handoffs/P3-APPLICATION.md).
 Member 2's takeover commit `73241c4` and Member 1's scoring correction
-checkpoint `fbb6ef0` are preserved on `feat/p3b-m2-takeover`. Focused live
+checkpoint `fbb6ef0` are preserved on `feat/p3b-m2-takeover`. Tested
+implementation/evidence commit `1ddeefb` passed all 26 PR #21 checks
+([run 47634783948](https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47634783948));
+the Python job reported 340 passed. PR #21 is ready for personal review.
+Focused live
 approval, clarification and versioned comparison passed; M11 remained honestly
 `INSUFFICIENT_EVIDENCE`. The frozen KB stayed `kb-v50` with 1,705 cards.
 Real Groq transport and a model abstention were verified only on a synthetic

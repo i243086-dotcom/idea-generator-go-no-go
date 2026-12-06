@@ -39,10 +39,14 @@ cluster. Exact commands, genuine screenshots and limits are in
 The parallel regression initially failed with a WAL lock and passed after M5
 initialized its SQLite store once under a process lock. Final Compose tools,
 scorer and KB reported healthy; kind tools/scorer remained 1/1 Ready.
-Latest-commit GitHub checks and PR readiness must be read after the final
-documentation commit/push; earlier green checks belong to `73241c4` only.
-Human Member 1 must personally review PR #21; this agent will not approve or
-merge it. Fine-tuning and Phase 4 remain unstarted.
+GitHub Actions run [47634783948](https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47634783948)
+on tested implementation/evidence commit `1ddeefb` passed all 26 checks,
+including the eight protected-main checks. The Python job reported 340
+passed, one warning. PR #21 was marked ready for Member 1's personal review;
+no agent approval or merge occurred. A later handoff-only documentation
+commit needs its own status read. CI detail:
+`docs/evidence/phase3/member1/pr21-ci.md`. Fine-tuning and Phase 4 remain
+unstarted.
 
 ## Member2 authorized takeover,6 December2026
 

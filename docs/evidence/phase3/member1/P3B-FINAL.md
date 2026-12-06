@@ -82,3 +82,6 @@ cards; it does not demonstrate a successful new-card ingest or spend. The
 clarification changed retrieved evidence, while the verdict remained honestly
 insufficient. Full numeric scoring and a trained model remain outside this
 verification.
+
+Latest tested implementation GitHub evidence: `pr21-ci.md` (26 successful
+checks and 340 passed backend cases at `1ddeefb`).
