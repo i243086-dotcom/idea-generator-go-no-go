@@ -31,6 +31,9 @@ def main() -> None:
         discovery = http.post(base + "/discover", headers=headers, json={
             "query": "AI", "profile_version": version,
         })
+        if not discovery.is_success:
+            print(json.dumps({"discovery_error_status": discovery.status_code,
+                              "discovery_error": discovery.json().get("error", {}).get("code")}))
         discovery.raise_for_status()
         start = http.post(base + "/validate", headers={**headers, "Idempotency-Key": uuid.uuid4().hex}, json={
             "title": "Developer study planner", "idea_text": "student developer productivity",
@@ -57,6 +60,8 @@ def main() -> None:
             "profile_version": version, "discovery": discovery.status_code,
             "discovery_proposals": len(discovery.json()["proposals"]),
             "discovery_evidence": len(discovery.json()["evidence"]),
+            "discovery_first_rank": discovery.json()["proposals"][0]["rank"] if discovery.json()["proposals"] else None,
+            "discovery_first_verdict": discovery.json()["proposals"][0]["verdict"]["verdict"] if discovery.json()["proposals"] else None,
             "run_state": run["state"],
             "run_error": run.get("error", {}).get("code") if run.get("error") else None,
             "verdict": run["result"]["verdict"] if run.get("result") else None,
@@ -64,6 +69,10 @@ def main() -> None:
             "unauthorized_history": cross_user.status_code,
         }
         if run["state"] == "completed":
+            whatif = http.get(base + f"/runs/{run_id}/whatif", headers=headers)
+            whatif.raise_for_status()
+            output["whatif_hypothetical"] = whatif.json().get("hypothetical")
+            output["whatif_suggestions"] = len(whatif.json().get("suggestions", []))
             evidence = http.get(base + f"/runs/{run_id}/evidence", headers=headers)
             evidence.raise_for_status()
             output["validation_evidence"] = len(evidence.json()["results"])

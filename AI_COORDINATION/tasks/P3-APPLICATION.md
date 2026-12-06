@@ -1,0 +1,5 @@
+# Phase 3 application task (consolidated coordinator criteria)
+
+This file summarizes the coordinator's Phase 3 application and 6 December 2026 resume instructions. It is not a verbatim original prompt. Member 1 is authorized to integrate M5 hosted egress, independent M8/M9/M12 services, M3 orchestration, M10/M11 contracts, U1–U10 workflows, UI, Compose, Kubernetes, NetworkPolicy, CI, tests and evidence on `feat/p3-application`. Preserve merged Phase 2 and Stage A, kb-v50, M10/M10t tooling and all genuine data. Do not claim an unmodified model is fine-tuned, fabricated scores, training permission or human review. M5 alone may call hosted models, and must fail closed without verified free-tier entitlement. M11 alone decides verdicts. Human review and the training/retrieval release gates remain mandatory. No Phase 4 work is authorized.
+
+The handoff `AI_COORDINATION/handoffs/P3-APPLICATION.md` tracks implementation, measured verification and unresolved U-workflow requirements. Issue #19 and draft PR #20 carry the branch for human review.

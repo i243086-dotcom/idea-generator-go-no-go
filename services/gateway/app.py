@@ -5,7 +5,7 @@ import time
 from collections import Counter
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
-from typing import Annotated, TypeVar
+from typing import Annotated, Any, TypeVar
 
 import httpx
 from fastapi import FastAPI, Header, Path, Request, Response
@@ -403,6 +403,14 @@ def create_app(
             "orchestrator", "POST", f"/internal/runs/{run_id}/challenge",
             params={"user_id": user_id}, json=body.model_dump(mode="json"),
         ), ClaimCheckResponse)
+
+    @app.get("/runs/{run_id}/whatif")
+    async def whatif(run_id: Id, authorization: str = Header(default="")) -> dict[str, Any]:
+        user_id = await identity(authorization)
+        result = await upstream("orchestrator", "GET", f"/internal/runs/{run_id}/whatif",
+                                params={"user_id": user_id})
+        data: dict[str, Any] = result.json()
+        return data
 
     @app.get("/health")
     async def health() -> dict[str, str]:

@@ -97,11 +97,7 @@ def emit(run_id: str, name: str, data: dict[str, JsonValue]) -> None:
 
 
 def abstentions() -> list[DimensionAbstention]:
-    reason = (
-        "Scoring agents and model are unavailable until Phase 3"
-        if KB_URL
-        else "knowledge base/scorer not implemented in P1"
-    )
+    reason = "No approved scoring backend produced a supported dimension score"
     return [
         DimensionAbstention(
             dimension=d, missing_evidence=[reason], reason=reason, rubric_version="r1", model=None
@@ -664,11 +660,30 @@ async def discover(
         cited = {item.evidence_id for item in evidence}
         if any(not set(item.evidence_ids) <= cited for item in result.proposals):
             raise ServiceError(502, "unknown_citation", "Discovery cited unknown evidence")
+        for rank, proposal in enumerate(
+            sorted(result.proposals, key=lambda item: (-len(item.evidence_ids), item.idea_id)), 1
+        ):
+            facts = GateFacts(
+                evidence=[item for item in evidence if item.evidence_id in proposal.evidence_ids],
+                estimated_hours=None, legal_safety_blocker=None, risk_reason=None,
+                duplicate_checked=False, duplicate_product=None,
+            )
+            decision = VerdictResult.model_validate_json((await call(
+                http, "POST", f"{VERDICT_URL}/verdict", json=VerdictRequest(
+                    idea_id=proposal.idea_id, version=1, run_id=run_id,
+                    profile=profile, scores=abstentions(), gate_facts=facts,
+                    config=load(profile.goal),
+                ).model_dump(mode="json"), retry_safe=True,
+            )).content)
+            proposal.rank, proposal.verdict = rank, decision
+        result.proposals.sort(key=lambda item: item.rank or 20)
         result.evidence = evidence
         trace = TraceRecord(
             run_id=run_id, step_id=1, parent_step=None, agent="orchestrator",
             kind="tool_call", tool="discover", input={"query": req.query},
-            output={"proposals": len(result.proposals), "evidence_ids": sorted(cited)},
+            output={"proposals": len(result.proposals),
+                    "verdicts": [item.verdict.verdict for item in result.proposals if item.verdict],
+                    "evidence_ids": sorted(cited)},
             tokens_in=0, tokens_out=0, cost_usd=0,
             latency_ms=(time.perf_counter() - started) * 1000,
             retries=0, model=None, cache_hit=search.cache_hit, error=None,
@@ -720,6 +735,31 @@ async def challenge(
             retries=0, model=None, cache_hit=False, error=None,
             ts=datetime.now(timezone.utc),
         ).model_dump(mode="json"), retry_safe=True)
+        return result
+
+
+@app.get("/internal/runs/{run_id}/whatif")
+async def whatif(
+    run_id: str, user_id: Id, x_internal_token: str = Header(default="")
+) -> dict[str, Any]:
+    run = await get_run(run_id, user_id, x_internal_token)
+    if run.result is None:
+        raise ServiceError(409, "verdict_pending", "Wait for the verdict before asking what if")
+    snapshot = journal().retrieval(run_id)
+    evidence = [item.evidence for item in snapshot.results] if snapshot else []
+    request = VerdictRequest(
+        idea_id=run.idea_id, version=run.version, run_id=run.run_id,
+        profile=run.profile, scores=run.result.scores,
+        gate_facts=GateFacts(
+            evidence=evidence, estimated_hours=None, legal_safety_blocker=None,
+            risk_reason=None, duplicate_checked=False, duplicate_product=None,
+        ),
+        config=load(run.profile.goal),
+    )
+    async with client(x_internal_token) as http:
+        response = await call(http, "POST", VERDICT_URL + "/whatif",
+                              json=request.model_dump(mode="json"), retry_safe=True)
+        result: dict[str, Any] = response.json()
         return result
 
 

@@ -16,6 +16,7 @@ from schemas.models import (
     OpaqueID,
     StudentProfile,
     Text,
+    VerdictResult,
     Version,
 )
 
@@ -109,6 +110,8 @@ class IdeaProposal(Contract):
     rounds: int = Field(ge=1, le=3)
     status: Literal["proposed", "rejected"]
     reason: Text
+    rank: int | None = Field(default=None, ge=1, le=20)
+    verdict: VerdictResult | None = None
 
     @model_validator(mode="after")
     def supported_proposal(self) -> Self:
