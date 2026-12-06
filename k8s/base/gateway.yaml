@@ -38,7 +38,7 @@
         "containers": [
           {
             "name": "gateway",
-            "image": "idea-gateway:p1-dev",
+            "image": "idea-gateway:p3-dev",
             "imagePullPolicy": "Never",
             "ports": [
               {

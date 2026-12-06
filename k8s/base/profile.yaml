@@ -38,7 +38,7 @@
         "containers": [
           {
             "name": "profile",
-            "image": "idea-profile:p1-dev",
+            "image": "idea-profile:p3-dev",
             "imagePullPolicy": "Never",
             "ports": [
               {

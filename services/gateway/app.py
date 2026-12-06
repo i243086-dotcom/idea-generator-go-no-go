@@ -13,6 +13,8 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ValidationError
 
 from schemas import (
+    Claim,
+    ClaimCheckResponse,
     Credentials,
     DiscoverInput,
     DiscoverResponse,
@@ -304,6 +306,18 @@ def create_app(
             )
         return record
 
+    @app.get("/history", response_model=list[RunRecord])
+    async def history(authorization: str = Header(default="")) -> list[RunRecord]:
+        user_id = await identity(authorization)
+        response = await upstream("profile", "GET", f"/internal/users/{user_id}/runs")
+        try:
+            records = [RunRecord.model_validate(item) for item in response.json()]
+        except (ValueError, TypeError):
+            raise ServiceError(502, "invalid_upstream_response", "Invalid history response") from None
+        if any(record.user_id != user_id for record in records):
+            raise ServiceError(502, "upstream_identity_mismatch", "Invalid history ownership")
+        return records
+
     @app.get("/runs/{run_id}/events")
     async def events(
         run_id: Id,
@@ -379,6 +393,16 @@ def create_app(
             ),
             SearchResponse,
         )
+
+    @app.post("/runs/{run_id}/challenge", response_model=ClaimCheckResponse)
+    async def challenge(
+        run_id: Id, body: Claim, authorization: str = Header(default="")
+    ) -> ClaimCheckResponse:
+        user_id = await identity(authorization)
+        return decode(await upstream(
+            "orchestrator", "POST", f"/internal/runs/{run_id}/challenge",
+            params={"user_id": user_id}, json=body.model_dump(mode="json"),
+        ), ClaimCheckResponse)
 
     @app.get("/health")
     async def health() -> dict[str, str]:

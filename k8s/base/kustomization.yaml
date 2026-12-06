@@ -22,6 +22,7 @@
     "orchestrator-pvc.yaml",
     "orchestrator-service.yaml",
     "orchestrator.yaml",
+    "phase3.yaml",
     "postgres-service.yaml",
     "postgres.yaml",
     "profile-service.yaml",

@@ -53,6 +53,10 @@ def router(service: Application) -> APIRouter:
         records, next_cursor = service.recovery_runs(cursor, limit)
         return RecoveryRunPage(records=records, next_cursor=next_cursor)
 
+    @routes.get("/users/{user_id}/runs", response_model=list[RunRecord])
+    def user_runs(user_id: str) -> list[RunRecord]:
+        return service.user_runs(user_id)
+
     @routes.get("/runs/{run_id}", response_model=RunRecord)
     def get_run(run_id: str, user_id: Annotated[str, Query(min_length=1, max_length=128)]) -> RunRecord:
         return service.get_run(run_id, user_id)

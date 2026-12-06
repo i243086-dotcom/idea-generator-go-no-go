@@ -40,7 +40,7 @@
         "containers": [
           {
             "name": "tools",
-            "image": "idea-tools:p2-dev",
+            "image": "idea-tools:p3-dev",
             "imagePullPolicy": "Never",
             "ports": [
               {

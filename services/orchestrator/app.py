@@ -690,6 +690,39 @@ async def get_evidence(
     return response
 
 
+@app.post("/internal/runs/{run_id}/challenge", response_model=ClaimCheckResponse)
+async def challenge(
+    run_id: str, claim: Claim, user_id: Id, x_internal_token: str = Header(default="")
+) -> ClaimCheckResponse:
+    await get_run(run_id, user_id, x_internal_token)
+    snapshot = journal().retrieval(run_id)
+    if snapshot is None or not CRITIC_URL:
+        raise ServiceError(503, "challenge_unavailable", "Citation check is unavailable", True)
+    cited = {item.evidence.evidence_id for item in snapshot.results}
+    if not claim.evidence_ids or not set(claim.evidence_ids) <= cited:
+        raise ServiceError(422, "unknown_citation", "Challenge must cite run evidence")
+    started = time.perf_counter()
+    async with client(x_internal_token) as http:
+        result = ClaimCheckResponse.model_validate_json((await call(
+            http, "POST", CRITIC_URL + "/check",
+            json=ClaimCheckRequest(
+                run_id=run_id, claims=[claim],
+                evidence=[item.evidence for item in snapshot.results],
+            ).model_dump(mode="json"), retry_safe=True,
+        )).content)
+        await call(http, "POST", AGENTOPS_URL + "/trace", json=TraceRecord(
+            run_id=run_id, step_id=100000 + uuid.uuid4().int % 100000000,
+            parent_step=None, agent="critic", kind="decision", tool=None,
+            input={"evidence_ids": claim.evidence_ids},
+            output={"status": result.findings[0].status},
+            tokens_in=0, tokens_out=0, cost_usd=0,
+            latency_ms=(time.perf_counter() - started) * 1000,
+            retries=0, model=None, cache_hit=False, error=None,
+            ts=datetime.now(timezone.utc),
+        ).model_dump(mode="json"), retry_safe=True)
+        return result
+
+
 @app.get("/internal/runs/{run_id}", response_model=RunRecord)
 async def get_run(
     run_id: str, user_id: Id, x_internal_token: str = Header(default="")

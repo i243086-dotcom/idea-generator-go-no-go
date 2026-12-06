@@ -183,6 +183,12 @@ class Application:
             records = [RunRecord.model_validate(row.data) for row in rows[:limit]]
             return records, records[-1].run_id if len(rows) > limit else None
 
+    def user_runs(self, user_id: str, limit: int = 50) -> list[RunRecord]:
+        from sqlalchemy import select
+        with self.sessions() as session:
+            rows = session.scalars(select(Run).where(Run.user_id == user_id).order_by(Run.id.desc()).limit(limit))
+            return [RunRecord.model_validate(row.data) for row in rows]
+
     def patch_run(self, run_id: str, user_id: str, patch: RunPatch) -> RunRecord:
         with self.sessions.begin() as session:
             row = Repository(session).owned_run(run_id, user_id, lock=True)

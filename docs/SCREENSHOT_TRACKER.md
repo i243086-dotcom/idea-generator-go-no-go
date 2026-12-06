@@ -64,6 +64,6 @@ honestly; no simulated terminal images. SS21 awaits real human-verified >=20quer
 | Filename in `docs/evidence/screenshots/` | Status | Caption and limit |
 |---|---|---|
 | `01-protected-main.png` | CAPTURED | Actual main protection page shows a required review, stale approval dismissal, mandatory checks and up-to-date branches. |
-| `08-pods-running.png` | CAPTURED, content review pending | Human-supplied Kubernetes pod screen; does not itself prove Phase 3 readiness. |
+| `08-pods-running.png` | CAPTURED, inspected | Actual prior deployment pod/job listing shows visible Ready project pods and completed migration jobs; does not prove Phase 3 readiness. |
 | `09-rollout.png.png` | CAPTURED, content review pending | Human-supplied rollout screen; filename retained exactly to preserve original evidence. |
 | `11-networkpolicy.png` | CAPTURED, content review pending | Human-supplied NetworkPolicy screen; no Phase 3 enforcement claim. |
