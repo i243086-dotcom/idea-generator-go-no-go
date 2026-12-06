@@ -1,0 +1,13 @@
+{
+  "sample_size": 60,
+  "human_checked": 0,
+  "numeric_targets": 0,
+  "mae": null,
+  "within_one": null,
+  "valid_json_rate": 0.0,
+  "valid_canonical_rate": 0.0,
+  "valid_evidence_ids_rate": 0.0,
+  "correct_abstention_rate": 0.0,
+  "mean_latency_ms": 31685.03022974995,
+  "cost_usd": null
+}

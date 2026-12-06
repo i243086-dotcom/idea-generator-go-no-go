@@ -1,0 +1,28 @@
+{
+  "base": {
+    "sample_size": 60,
+    "human_checked": 0,
+    "numeric_targets": 0,
+    "mae": null,
+    "within_one": null,
+    "valid_json_rate": 0.23333333333333334,
+    "valid_canonical_rate": 0.0,
+    "valid_evidence_ids_rate": 0.0,
+    "correct_abstention_rate": 0.0,
+    "mean_latency_ms": 9727.337405866669,
+    "cost_usd": null
+  },
+  "finetuned": {
+    "sample_size": 60,
+    "human_checked": 0,
+    "numeric_targets": 0,
+    "mae": null,
+    "within_one": null,
+    "valid_json_rate": 1.0,
+    "valid_canonical_rate": 1.0,
+    "valid_evidence_ids_rate": 1.0,
+    "correct_abstention_rate": 1.0,
+    "mean_latency_ms": 8570.541828849886,
+    "cost_usd": null
+  }
+}
