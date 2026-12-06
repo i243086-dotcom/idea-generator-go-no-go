@@ -5,7 +5,7 @@ import time
 from collections import Counter
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
-from typing import Annotated, TypeVar
+from typing import Annotated, Any, TypeVar
 
 import httpx
 from fastapi import FastAPI, Header, Path, Request, Response
@@ -13,11 +13,21 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ValidationError
 
 from schemas import (
+    Claim,
+    ClaimCheckResponse,
     Credentials,
+    DeepSearchDecision,
+    DeepSearchOutcome,
+    DiscoverInput,
+    DiscoverResponse,
     ErrorResponse,
+    InternalDeepSearchDecision,
+    InternalDiscoverInput,
+    InternalRerunInput,
     InternalValidateInput,
     LoginResponse,
     ProfileUpdate,
+    RerunInput,
     RunRecord,
     RunStart,
     SearchResponse,
@@ -275,6 +285,38 @@ def create_app(
             RunStart,
         )
 
+    @app.post("/discover", response_model=DiscoverResponse)
+    async def discover(body: DiscoverInput, authorization: str = Header(default="")) -> DiscoverResponse:
+        user_id = await identity(authorization)
+        response = await upstream(
+            "orchestrator", "POST", "/internal/discover",
+            json=InternalDiscoverInput(
+                user_id=user_id, **body.model_dump()
+            ).model_dump(mode="json"),
+        )
+        return decode(response, DiscoverResponse)
+
+    @app.post("/runs/{run_id}/rerun", response_model=RunStart, status_code=202)
+    async def rerun(run_id: Id, body: RerunInput, idempotency_key: Key,
+                    authorization: str = Header(default="")) -> RunStart:
+        user_id = await identity(authorization)
+        response = await upstream(
+            "orchestrator", "POST", f"/internal/runs/{run_id}/rerun",
+            json=InternalRerunInput(user_id=user_id, **body.model_dump()).model_dump(mode="json"),
+            headers={"Idempotency-Key": idempotency_key},
+        )
+        return decode(response, RunStart)
+
+    @app.post("/runs/{run_id}/deep-search", response_model=DeepSearchOutcome)
+    async def deep_search(run_id: Id, body: DeepSearchDecision,
+                          authorization: str = Header(default="")) -> DeepSearchOutcome:
+        user_id = await identity(authorization)
+        response = await upstream(
+            "orchestrator", "POST", f"/internal/runs/{run_id}/deep-search",
+            json=InternalDeepSearchDecision(user_id=user_id, **body.model_dump()).model_dump(mode="json"),
+        )
+        return decode(response, DeepSearchOutcome)
+
     @app.get("/runs/{run_id}", response_model=RunRecord)
     async def get_run(run_id: Id, authorization: str = Header(default="")) -> RunRecord:
         user_id = await identity(authorization)
@@ -289,6 +331,18 @@ def create_app(
                 502, "upstream_identity_mismatch", "Service returned an invalid run", True
             )
         return record
+
+    @app.get("/history", response_model=list[RunRecord])
+    async def history(authorization: str = Header(default="")) -> list[RunRecord]:
+        user_id = await identity(authorization)
+        response = await upstream("profile", "GET", f"/internal/users/{user_id}/runs")
+        try:
+            records = [RunRecord.model_validate(item) for item in response.json()]
+        except (ValueError, TypeError):
+            raise ServiceError(502, "invalid_upstream_response", "Invalid history response") from None
+        if any(record.user_id != user_id for record in records):
+            raise ServiceError(502, "upstream_identity_mismatch", "Invalid history ownership")
+        return records
 
     @app.get("/runs/{run_id}/events")
     async def events(
@@ -365,6 +419,24 @@ def create_app(
             ),
             SearchResponse,
         )
+
+    @app.post("/runs/{run_id}/challenge", response_model=ClaimCheckResponse)
+    async def challenge(
+        run_id: Id, body: Claim, authorization: str = Header(default="")
+    ) -> ClaimCheckResponse:
+        user_id = await identity(authorization)
+        return decode(await upstream(
+            "orchestrator", "POST", f"/internal/runs/{run_id}/challenge",
+            params={"user_id": user_id}, json=body.model_dump(mode="json"),
+        ), ClaimCheckResponse)
+
+    @app.get("/runs/{run_id}/whatif")
+    async def whatif(run_id: Id, authorization: str = Header(default="")) -> dict[str, Any]:
+        user_id = await identity(authorization)
+        result = await upstream("orchestrator", "GET", f"/internal/runs/{run_id}/whatif",
+                                params={"user_id": user_id})
+        data: dict[str, Any] = result.json()
+        return data
 
     @app.get("/health")
     async def health() -> dict[str, str]:

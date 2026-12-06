@@ -15,11 +15,13 @@ from urllib.parse import urljoin, urlsplit
 
 from services.common.http import ServiceError
 
-HOSTS = {"hacker-news.firebaseio.com", "api.github.com", "api.producthunt.com"}
+HOSTS = {"hacker-news.firebaseio.com", "api.github.com", "api.producthunt.com", "generativelanguage.googleapis.com", "api.groq.com"}
 PATHS = {
+    "api.groq.com": r"^/openai/v1/(chat/completions|models)$",
     "hacker-news.firebaseio.com": r"^/(robots\.txt|v0/(showstories\.json|item/[1-9][0-9]{0,11}\.json))$",
     "api.github.com": r"^/(robots\.txt|search/repositories)$",
     "api.producthunt.com": r"^/(robots\.txt|v2/api/graphql)$",
+    "generativelanguage.googleapis.com": r"^/v1beta/models/gemini-[A-Za-z0-9._-]+:generateContent$",
 }
 INSTRUCTIONS = re.compile(
     r"(?i)(ignore\s+(all\s+)?(previous|prior|above)\s+instructions|"

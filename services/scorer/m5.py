@@ -1,14 +1,17 @@
-"""Configurable internal adapter; no guessed endpoint and no direct provider egress.
+"""Authenticated M5 adapter; hosted provider egress remains inside the tools service."""
 
-Wire only after Member 1 approves the documented request/response proposal. Existing
-M5 does not yet implement hosted generation; the adapter remains disabled by default.
-"""
-
+import re
 from urllib.parse import urlparse
 
 import httpx
 
 from services.scorer.core import Generation
+
+
+class HostedInferenceError(RuntimeError):
+    def __init__(self, safe_code: str):
+        self.safe_code = safe_code
+        super().__init__(safe_code)
 
 
 class M5Backend:
@@ -51,10 +54,14 @@ class M5Backend:
                     "contract_version": "m10-fallback-proposal-v1",
                     "run_id": run_id,
                     "messages": messages,
-                    "max_output_tokens": 512,
+                    "max_output_tokens": 768,
                 },
             )
-            response.raise_for_status()
+            if response.status_code != 200:
+                code = response.json().get("error", {}).get("code", "upstream_error")
+                if not isinstance(code, str) or not re.fullmatch(r"[a-z0-9_]{1,64}", code):
+                    code = "upstream_error"
+                raise HostedInferenceError("m5_" + code)
             data = response.json()
             if not isinstance(data["text"], str) or not isinstance(data["model"], str):
                 raise ValueError("invalid M5 output")
@@ -66,4 +73,4 @@ class M5Backend:
                 data.get("cost_usd"),
             )
         except (httpx.HTTPError, KeyError, ValueError, TypeError):
-            raise RuntimeError("M5 hosted fallback failed") from None
+            raise HostedInferenceError("m5_transport_or_response_error") from None

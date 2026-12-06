@@ -1,0 +1,3 @@
+| Date | Tool | What you asked for | What you changed | Why |
+|---|---|---|---|---|
+| 2026-12-06 | OpenAI Codex, Member2 takeover | Resume6194215, complete remaining application/Groq work and verification | Codex preserved prior contributions, added fail-closed Groq transport/configuration, corrected trace unknown handling, approval replay and unchanged revisions, added workflow/DB/provider tests and deployed smoke extensions. Human review and genuine kb-v50/live entitlement verification remain pending. | Continue authorized Phase3B safely under deadline; no fabricated model results, approval, dataset or Phase4. |

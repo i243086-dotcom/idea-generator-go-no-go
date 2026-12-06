@@ -7,8 +7,10 @@ import hmac
 import json
 import logging
 import os
+import re
 import sqlite3
 import time
+import uuid
 from collections import defaultdict
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
@@ -25,18 +27,37 @@ from pydantic import JsonValue, ValidationError
 
 from schemas import (
     DIMENSIONS,
+    Claim,
+    ClaimCheckRequest,
+    ClaimCheckResponse,
+    DeepSearchOutcome,
     DimensionAbstention,
+    DimensionResult,
+    DiscoverRequest,
+    DiscoverResponse,
     ErrorDetail,
     ErrorResponse,
     GateFacts,
+    IngestionRun,
+    IngestRequest,
+    InternalDeepSearchDecision,
+    InternalDiscoverInput,
+    InternalRerunInput,
     InternalValidateInput,
     RecoveryRunPage,
     RunCreateRequest,
     RunPatch,
     RunRecord,
     RunStart,
+    ScoutRequest,
+    ScoutResult,
+    SearchRequest,
     SearchResponse,
+    StudentProfile,
     TraceRecord,
+    TrendResponse,
+    ValidationBatchRequest,
+    ValidationBatchResponse,
     VerdictRequest,
     VerdictResult,
 )
@@ -51,6 +72,10 @@ INTERNAL_TOKEN = os.environ.get("INTERNAL_SERVICE_TOKEN")
 STORE = Path(os.environ.get("ORCHESTRATOR_STORE", ".runtime/orchestrator/state.sqlite3"))
 KB_URL = os.environ.get("KB_URL", "").rstrip("/")
 SCOUTS_URL = os.environ.get("SCOUTS_URL", "").rstrip("/")
+VALIDATORS_URL = os.environ.get("VALIDATORS_URL", "").rstrip("/")
+CRITIC_URL = os.environ.get("CRITIC_URL", "").rstrip("/")
+IDEATION_URL = os.environ.get("IDEATION_URL", "").rstrip("/")
+ANALYST_URL = os.environ.get("ANALYST_URL", "").rstrip("/")
 events: dict[str, list[dict[str, Any]]] = defaultdict(list)  # Non-authoritative live mirror.
 tasks: dict[str, asyncio.Task[Any]] = {}
 retries: ContextVar[int] = ContextVar("orchestrator_retries", default=0)
@@ -80,11 +105,7 @@ def emit(run_id: str, name: str, data: dict[str, JsonValue]) -> None:
 
 
 def abstentions() -> list[DimensionAbstention]:
-    reason = (
-        "Scoring agents and model are unavailable until Phase 3"
-        if KB_URL
-        else "knowledge base/scorer not implemented in P1"
-    )
+    reason = "No approved scoring backend produced a supported dimension score"
     return [
         DimensionAbstention(
             dimension=d, missing_evidence=[reason], reason=reason, rubric_version="r1", model=None
@@ -326,13 +347,69 @@ async def execute(run: RunRecord, token: str) -> None:
                         "evidence_ready",
                         {"count": len(evidence), "cache_hit": retrieval.cache_hit},
                     )
+                if CRITIC_URL and evidence:
+                    claims = [
+                        Claim(text=item.quote, evidence_ids=[item.evidence_id])
+                        for item in evidence
+                    ]
+                    checked = ClaimCheckResponse.model_validate_json(
+                        (
+                            await call(
+                                http, "POST", f"{CRITIC_URL}/check",
+                                json=ClaimCheckRequest(
+                                    run_id=run.run_id, claims=claims, evidence=evidence
+                                ).model_dump(mode="json"),
+                                retry_safe=True,
+                            )
+                        ).content
+                    )
+                    evidence = [
+                        item for item, finding in zip(evidence, checked.findings, strict=True)
+                        if finding.status == "supported_quote"
+                    ]
+                    emit(run.run_id, "citations_checked", {"accepted": len(evidence)})
+                scores: list[DimensionResult] = [*abstentions()]
+                if VALIDATORS_URL:
+                    groups = len({item.source_group_id for item in evidence})
+                    platforms = len({item.platform for item in evidence})
+                    available = (
+                        run.profile.hours_per_week
+                        * run.profile.weeks_available
+                        * run.profile.team_size
+                    )
+                    features = {
+                        dimension: {
+                            "independent_source_groups": groups,
+                            "source_platforms": platforms,
+                            "available_person_hours": available,
+                        }
+                        for dimension in DIMENSIONS
+                    }
+                    emit(run.run_id, "validation_agents_started", {"agents": 4})
+                    batch = ValidationBatchResponse.model_validate_json(
+                        (
+                            await call(
+                                http, "POST", f"{VALIDATORS_URL}/validate",
+                                json=ValidationBatchRequest(
+                                    run_id=run.run_id, idea_id=run.idea_id,
+                                    version=run.version, idea_text=run.idea_text,
+                                    profile=run.profile, evidence=evidence, features=features,
+                                ).model_dump(mode="json"),
+                            )
+                        ).content
+                    )
+                    scores = batch.scores
+                    emit(
+                        run.run_id, "validation_agents_finished",
+                        {"scored": sum(item.status == "scored" for item in scores)},
+                    )
                 config = load(run.profile.goal)
                 request = VerdictRequest(
                     idea_id=run.idea_id,
                     version=run.version,
                     run_id=run.run_id,
                     profile=run.profile,
-                    scores=abstentions(),
+                    scores=scores,
                     gate_facts=GateFacts(
                         evidence=evidence,
                         estimated_hours=None,
@@ -550,6 +627,159 @@ async def validate(
     return RunStart(run_id=run.run_id, idea_id=run.idea_id, version=run.version, state=run.state)
 
 
+@app.post("/internal/runs/{run_id}/rerun", response_model=RunStart, status_code=202)
+async def rerun(
+    run_id: str, req: InternalRerunInput,
+    idempotency_key: Annotated[str, Header(min_length=1, max_length=128)],
+    x_internal_token: str = Header(default=""),
+) -> RunStart:
+    auth(x_internal_token)
+    prior = await get_run(run_id, req.user_id, x_internal_token)
+    async with client(x_internal_token) as http:
+        response = await call(
+            http, "POST", f"{PROFILE_URL}/internal/runs/{run_id}/versions",
+            json=req.model_dump(mode="json"), headers={"Idempotency-Key": idempotency_key},
+        )
+        created = RunRecord.model_validate_json(response.content)
+    if (created.user_id, created.idea_id, created.version) != (
+        prior.user_id, prior.idea_id, prior.version + 1
+    ):
+        raise ServiceError(502, "version_identity_mismatch", "Versioned run identity mismatch")
+    journal().admit(created)
+    return RunStart(run_id=created.run_id, idea_id=created.idea_id,
+                    version=created.version, state=created.state)
+
+
+@app.post("/internal/runs/{run_id}/deep-search", response_model=DeepSearchOutcome)
+async def deep_search(
+    run_id: str, req: InternalDeepSearchDecision,
+    x_internal_token: str = Header(default=""),
+) -> DeepSearchOutcome:
+    auth(x_internal_token)
+    run = await get_run(run_id, req.user_id, x_internal_token)
+    if req.approve and (not SCOUTS_URL or not KB_URL):
+        raise ServiceError(503, "deep_search_unavailable", "Search services are unavailable", True)
+    started = time.perf_counter()
+    async with client(x_internal_token) as http:
+        decision = await call(http, "POST", f"{PROFILE_URL}/internal/runs/{run_id}/deep-search-decision",
+                              json=req.model_dump(mode="json"), retry_safe=True)
+        if decision.json().get("created") is not True:
+            raise ServiceError(409, "approval_already_consumed",
+                               "Decision already recorded; search will not spend twice")
+        await call(http, "POST", f"{AGENTOPS_URL}/trace", json=TraceRecord(
+            run_id=run_id, step_id=30, parent_step=None, agent="orchestrator",
+            kind="decision", tool=None,
+            input={"action": "deep_search", "max_cards": req.max_cards},
+            output={"approved": req.approve}, tokens_in=0, tokens_out=0,
+            cost_usd=0, latency_ms=(time.perf_counter() - started) * 1000,
+            retries=0, model=None, cache_hit=False, error=None,
+            approval=req.approve, ts=datetime.now(timezone.utc),
+        ).model_dump(mode="json"), retry_safe=True)
+        if not req.approve:
+            return DeepSearchOutcome(approved=False, max_cards=req.max_cards,
+                                     reason="Student declined the bounded deep search")
+        from services.orchestrator.retrieval import step
+
+        query = " ".join(re.findall(r"[A-Za-z][A-Za-z0-9-]{2,}", run.idea_text)[:6])[:160]
+        scout = ScoutRequest(source="github", limit=req.max_cards,
+                             query=query + " stars:>=5 license:mit", run_id=run_id, step_id=200)
+        try:
+            batch = await step(http, run, 20, "approved_deep_search",
+                               SCOUTS_URL + "/scout", scout, ScoutResult)
+        except ServiceError as exc:
+            if exc.code != "scout_no_progress":
+                raise
+            await flush_tool_traces(http, run_id)
+            return DeepSearchOutcome(approved=True, max_cards=req.max_cards,
+                                     reason="Approved search found no new source cards")
+        added = 0
+        if len(batch.cards) > req.max_cards:
+            raise ServiceError(502, "search_budget_exceeded", "Source returned more than the approved card budget")
+        if batch.cards:
+            ingested = await step(http, run, 21, "approved_deep_ingest", KB_URL + "/ingest",
+                                  IngestRequest(run_id="deep_" + run_id, cards=batch.cards), IngestionRun)
+            added = ingested.added + ingested.updated
+        await flush_tool_traces(http, run_id)
+        return DeepSearchOutcome(approved=True, max_cards=req.max_cards,
+                                 fetched=len(batch.cards), ingested=added,
+                                 reason="Approved bounded search completed; rerun validation to use new evidence")
+
+
+@app.post("/internal/discover", response_model=DiscoverResponse)
+async def discover(
+    req: InternalDiscoverInput, x_internal_token: str = Header(default="")
+) -> DiscoverResponse:
+    auth(x_internal_token)
+    if not KB_URL or not IDEATION_URL:
+        raise ServiceError(503, "discover_unavailable", "Discovery services are unavailable", True)
+    run_id = uuid.uuid4().hex
+    started = time.perf_counter()
+    async with client(x_internal_token) as http:
+        profile = StudentProfile.model_validate_json(
+            (await call(http, "GET", f"{PROFILE_URL}/internal/profiles/{req.user_id}")).content
+        )
+        if profile.user_id != req.user_id:
+            raise ServiceError(502, "upstream_identity_mismatch", "Profile identity mismatch")
+        if profile.profile_version != req.profile_version:
+            raise ServiceError(409, "profile_version_conflict", "Reload your profile and retry")
+        search = SearchResponse.model_validate_json((await call(
+            http, "POST", f"{KB_URL}/search", json=SearchRequest(
+                query=req.query, top_k=20, run_id=run_id,
+                profile_version=profile.profile_version,
+            ).model_dump(mode="json"), retry_safe=True,
+        )).content)
+        evidence = [item.evidence for item in search.results]
+        gaps = []
+        if ANALYST_URL:
+            trends = TrendResponse.model_validate_json(
+                (await call(http, "GET", f"{ANALYST_URL}/niches")).content
+            )
+            visible = {item.evidence_id for item in evidence}
+            gaps = [gap for niche in trends.niches for gap in niche.gaps
+                    if set(gap.evidence_ids) <= visible][:20]
+        result = DiscoverResponse.model_validate_json((await call(
+            http, "POST", f"{IDEATION_URL}/discover", json=DiscoverRequest(
+                run_id=run_id, profile=profile, query=req.query, evidence=evidence,
+                gaps=gaps,
+            ).model_dump(mode="json"), retry_safe=True,
+        )).content)
+        cited = {item.evidence_id for item in evidence}
+        if any(not set(item.evidence_ids) <= cited for item in result.proposals):
+            raise ServiceError(502, "unknown_citation", "Discovery cited unknown evidence")
+        for rank, proposal in enumerate(
+            sorted(result.proposals, key=lambda item: (-len(item.evidence_ids), item.idea_id)), 1
+        ):
+            facts = GateFacts(
+                evidence=[item for item in evidence if item.evidence_id in proposal.evidence_ids],
+                estimated_hours=None, legal_safety_blocker=None, risk_reason=None,
+                duplicate_checked=False, duplicate_product=None,
+            )
+            decision = VerdictResult.model_validate_json((await call(
+                http, "POST", f"{VERDICT_URL}/verdict", json=VerdictRequest(
+                    idea_id=proposal.idea_id, version=1, run_id=run_id,
+                    profile=profile, scores=abstentions(), gate_facts=facts,
+                    config=load(profile.goal),
+                ).model_dump(mode="json"), retry_safe=True,
+            )).content)
+            proposal.rank, proposal.verdict = rank, decision
+        result.proposals.sort(key=lambda item: item.rank or 20)
+        result.evidence = evidence
+        trace = TraceRecord(
+            run_id=run_id, step_id=1, parent_step=None, agent="orchestrator",
+            kind="tool_call", tool="discover", input={"query": req.query},
+            output={"proposals": len(result.proposals),
+                    "verdicts": [item.verdict.verdict for item in result.proposals if item.verdict],
+                    "evidence_ids": sorted(cited)},
+            tokens_in=0, tokens_out=0, cost_usd=0,
+            latency_ms=(time.perf_counter() - started) * 1000,
+            retries=0, model=None, cache_hit=search.cache_hit, error=None,
+            ts=datetime.now(timezone.utc),
+        )
+        await call(http, "POST", f"{AGENTOPS_URL}/trace",
+                   json=trace.model_dump(mode="json"), retry_safe=True)
+    return result
+
+
 @app.get("/internal/runs/{run_id}/evidence", response_model=SearchResponse)
 async def get_evidence(
     run_id: str, user_id: Id, x_internal_token: str = Header(default="")
@@ -559,6 +789,64 @@ async def get_evidence(
     if response is None:
         raise ServiceError(404, "evidence_unavailable", "No retrieval snapshot exists for this run")
     return response
+
+
+@app.post("/internal/runs/{run_id}/challenge", response_model=ClaimCheckResponse)
+async def challenge(
+    run_id: str, claim: Claim, user_id: Id, x_internal_token: str = Header(default="")
+) -> ClaimCheckResponse:
+    await get_run(run_id, user_id, x_internal_token)
+    snapshot = journal().retrieval(run_id)
+    if snapshot is None or not CRITIC_URL:
+        raise ServiceError(503, "challenge_unavailable", "Citation check is unavailable", True)
+    cited = {item.evidence.evidence_id for item in snapshot.results}
+    if not claim.evidence_ids or not set(claim.evidence_ids) <= cited:
+        raise ServiceError(422, "unknown_citation", "Challenge must cite run evidence")
+    started = time.perf_counter()
+    async with client(x_internal_token) as http:
+        result = ClaimCheckResponse.model_validate_json((await call(
+            http, "POST", CRITIC_URL + "/check",
+            json=ClaimCheckRequest(
+                run_id=run_id, claims=[claim],
+                evidence=[item.evidence for item in snapshot.results],
+            ).model_dump(mode="json"), retry_safe=True,
+        )).content)
+        await call(http, "POST", AGENTOPS_URL + "/trace", json=TraceRecord(
+            run_id=run_id, step_id=100000 + uuid.uuid4().int % 100000000,
+            parent_step=None, agent="critic", kind="decision", tool=None,
+            input={"evidence_ids": claim.evidence_ids},
+            output={"status": result.findings[0].status},
+            tokens_in=0, tokens_out=0, cost_usd=0,
+            latency_ms=(time.perf_counter() - started) * 1000,
+            retries=0, model=None, cache_hit=False, error=None,
+            ts=datetime.now(timezone.utc),
+        ).model_dump(mode="json"), retry_safe=True)
+        return result
+
+
+@app.get("/internal/runs/{run_id}/whatif")
+async def whatif(
+    run_id: str, user_id: Id, x_internal_token: str = Header(default="")
+) -> dict[str, Any]:
+    run = await get_run(run_id, user_id, x_internal_token)
+    if run.result is None:
+        raise ServiceError(409, "verdict_pending", "Wait for the verdict before asking what if")
+    snapshot = journal().retrieval(run_id)
+    evidence = [item.evidence for item in snapshot.results] if snapshot else []
+    request = VerdictRequest(
+        idea_id=run.idea_id, version=run.version, run_id=run.run_id,
+        profile=run.profile, scores=run.result.scores,
+        gate_facts=GateFacts(
+            evidence=evidence, estimated_hours=None, legal_safety_blocker=None,
+            risk_reason=None, duplicate_checked=False, duplicate_product=None,
+        ),
+        config=load(run.profile.goal),
+    )
+    async with client(x_internal_token) as http:
+        response = await call(http, "POST", VERDICT_URL + "/whatif",
+                              json=request.model_dump(mode="json"), retry_safe=True)
+        result: dict[str, Any] = response.json()
+        return result
 
 
 @app.get("/internal/runs/{run_id}", response_model=RunRecord)
@@ -625,6 +913,9 @@ async def ready() -> dict[str, str]:
                     await call(http, "GET", base + "/ready")
                 if KB_URL:
                     await call(http, "GET", KB_URL + "/ready")
+                for base in (VALIDATORS_URL, CRITIC_URL):
+                    if base:
+                        await call(http, "GET", base + "/ready")
     except (OSError, sqlite3.Error, httpx.HTTPError, ServiceError, ValueError):
         raise ServiceError(
             503,

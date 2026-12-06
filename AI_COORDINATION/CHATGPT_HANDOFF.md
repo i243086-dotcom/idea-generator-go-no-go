@@ -1,8 +1,22 @@
 # CHATGPT HANDOFF REPORT
 
-Last updated: 5 December 2026 (Asia/Karachi).
-Current milestone: authorized centralized Phase2 data/RAG/integration; human benchmark review in progress.
+Last updated: 6 December 2026 (Asia/Karachi).
+Current milestone: Phase 3B successor PR #21 finishing technical checks and awaiting personal review.
 Overall project status: IN PROGRESS
+
+Current authoritative Phase 3B handoff: [P3-APPLICATION](handoffs/P3-APPLICATION.md).
+Member 2's takeover commit `73241c4` and Member 1's scoring correction
+checkpoint `fbb6ef0` are preserved on `feat/p3b-m2-takeover`. Tested
+implementation/evidence commit `1ddeefb` passed all 26 PR #21 checks
+([run 47634783948](https://github.com/i243086-dotcom/idea-generator-go-no-go/actions/runs/47634783948));
+the Python job reported 340 passed. PR #21 is ready for personal review.
+Focused live
+approval, clarification and versioned comparison passed; M11 remained honestly
+`INSUFFICIENT_EVIDENCE`. The frozen KB stayed `kb-v50` with 1,705 cards.
+Real Groq transport and a model abstention were verified only on a synthetic
+nonpersonal fixture; numeric scoring with permitted real evidence remains open.
+The Phase 2/earlier-phase statements below are historical snapshots. Phase 4
+and fine-tuning have not started under this task.
 
 Phase 0 correction (verified 4 December 2026): PRs #2 and #3 are merged; main b08e944 is accepted for progression. Member 2 GitHub CLI installation is human-confirmed; its exact laptop version is not verified here. Member 2 Phase 0 report below is preserved as a historical snapshot; its former pending-PR/tool notes are superseded by this correction. P1 original task reports: AI_COORDINATION/handoffs/P1-M1.md and P1-M2.md. The original pre-integration reports are preserved; the subsequent explicit takeover authorized full integration, now verified in the completion handoff.
 

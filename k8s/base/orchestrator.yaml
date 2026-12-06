@@ -40,7 +40,7 @@
         "containers": [
           {
             "name": "orchestrator",
-            "image": "idea-orchestrator:p1-dev",
+            "image": "idea-orchestrator:p3-dev",
             "imagePullPolicy": "Never",
             "ports": [
               {

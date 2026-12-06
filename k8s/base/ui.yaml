@@ -38,7 +38,7 @@
         "containers": [
           {
             "name": "ui",
-            "image": "idea-ui:p1-dev",
+            "image": "idea-ui:p3-dev",
             "imagePullPolicy": "Never",
             "ports": [
               {

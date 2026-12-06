@@ -16,6 +16,8 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from schemas import (
     Credentials,
+    InternalDeepSearchDecision,
+    InternalRerunInput,
     LoginResponse,
     ProfileUpdate,
     RunCreateRequest,
@@ -26,6 +28,7 @@ from schemas import (
 from services.common.http import ServiceError
 from services.profile.config import Settings
 from services.profile.models.tables import (
+    Approval,
     Conversation,
     DimensionRow,
     Idea,
@@ -173,6 +176,68 @@ class Application:
                 raise ServiceError(404, "run_missing", "Run not found")
             return RunRecord.model_validate(row.data)
 
+    def create_version(self, prior_run_id: str, request: InternalRerunInput, key: str) -> tuple[RunRecord, bool]:
+        from sqlalchemy import func, select
+
+        digest = hashlib.sha256(json.dumps({"prior_run_id": prior_run_id, **request.model_dump(mode="json")}, sort_keys=True).encode()).hexdigest()
+        with self.sessions.begin() as session:
+            repo = Repository(session)
+            if repo.user(request.user_id, lock=True) is None:
+                raise ServiceError(404, "user_missing", "User not found")
+            existing = repo.idempotent_run(request.user_id, key)
+            if existing:
+                if existing.payload_hash != digest:
+                    raise ServiceError(409, "idempotency_conflict", "Key was used with different content")
+                return RunRecord.model_validate(existing.data), False
+            prior = repo.owned_run(prior_run_id, request.user_id, lock=True)
+            if prior is None:
+                raise ServiceError(404, "run_missing", "Run not found")
+            original = RunRecord.model_validate(prior.data)
+            if " ".join(original.idea_text.split()) == " ".join(request.idea_text.split()):
+                raise ServiceError(422, "unchanged_revision", "Provide a result-changing clarification or revision")
+            if original.state != "completed":
+                raise ServiceError(409, "run_not_completed", "Only completed runs can be revised")
+            profile = repo.profile(request.user_id)
+            if profile is None or profile.version != request.profile_version:
+                raise ServiceError(409, "profile_version_conflict", "Reload your profile and retry")
+            latest = session.scalar(select(func.max(IdeaVersion.version)).where(IdeaVersion.idea_id == original.idea_id)) or 0
+            if prior.version != latest:
+                raise ServiceError(409, "stale_idea_version", "Revise the latest idea version")
+            now, run_id = utcnow(), identifier("run")
+            record = RunRecord(
+                run_id=run_id, user_id=request.user_id, idea_id=original.idea_id,
+                version=latest + 1, idea_text=request.idea_text, title=original.title,
+                profile=StudentProfile.model_validate(profile.data), state="queued",
+                result=None, error=None, created_at=now, updated_at=now,
+            )
+            session.add(IdeaVersion(idea_id=original.idea_id, version=record.version, text=record.idea_text, created_at=now))
+            session.flush()
+            session.add(Run(id=run_id, user_id=request.user_id, idea_id=record.idea_id, version=record.version,
+                            state="queued", idempotency_key=key, payload_hash=digest,
+                            data=record.model_dump(mode="json")))
+            session.add(TraceIndex(run_id=run_id, data={"status": "queued", "revision_reason": request.reason}))
+            conversation = session.get(Conversation, record.idea_id)
+            if conversation:
+                conversation.turns = [*conversation.turns, {"role": "user", "content": request.idea_text,
+                                                            "reason": request.reason, "version": record.version}]
+            return record, True
+
+    def decide_deep_search(self, run_id: str, request: InternalDeepSearchDecision) -> bool:
+        with self.sessions.begin() as session:
+            run = Repository(session).owned_run(run_id, request.user_id, lock=True)
+            if run is None:
+                raise ServiceError(404, "run_missing", "Run not found")
+            if run.state != "completed":
+                raise ServiceError(409, "run_not_completed", "Complete validation before deep search")
+            prior = session.get(Approval, (run_id, "deep_search"))
+            decision = request.model_dump(mode="json")
+            if prior is not None:
+                if prior.decision != decision:
+                    raise ServiceError(409, "approval_conflict", "Deep-search decision is already recorded")
+                return False
+            session.add(Approval(run_id=run_id, action="deep_search", decision=decision))
+            return True
+
     def recovery_runs(self, cursor: str | None, limit: int) -> tuple[list[RunRecord], str | None]:
         from sqlalchemy import select
         with self.sessions() as session:
@@ -182,6 +247,12 @@ class Application:
             rows = list(session.scalars(query.order_by(Run.id).limit(limit + 1)))
             records = [RunRecord.model_validate(row.data) for row in rows[:limit]]
             return records, records[-1].run_id if len(rows) > limit else None
+
+    def user_runs(self, user_id: str, limit: int = 50) -> list[RunRecord]:
+        from sqlalchemy import select
+        with self.sessions() as session:
+            rows = session.scalars(select(Run).where(Run.user_id == user_id).order_by(Run.id.desc()).limit(limit))
+            return [RunRecord.model_validate(row.data) for row in rows]
 
     def patch_run(self, run_id: str, user_id: str, patch: RunPatch) -> RunRecord:
         with self.sessions.begin() as session:

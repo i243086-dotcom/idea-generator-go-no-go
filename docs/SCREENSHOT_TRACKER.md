@@ -1,5 +1,11 @@
 # Screenshot tracker
 
+Phase 3B completion, 6 December: SS13–SS16 were captured from a real local Edge session
+with hosted scoring disabled for the disposable test account. They show actual corpus
+evidence, six honest abstentions, a citation challenge and persisted version comparison.
+The separate approval frame shows a real approved zero-card search; it does not claim
+new ingestion or numerical scoring.
+
 Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Phase 1 uses actual headless installed Edge where supported; CAPTURED rows give their exact path, overriding the default destination. Remaining PENDING rows require real capture. A human must open the screen below, use Windows Snipping Tool (Win+Shift+S), crop credentials/private details, save the exact filename under `docs/evidence/screenshots/`, and add the listed one-line caption. Capture only actual behavior; failing runs must be real. P0 may capture only current GitHub foundation artifacts; other screens await later authorized work.
 
 | ID | Owner member | Status | Filename (destination above) | Screen / exact instruction | One-line caption |
@@ -16,10 +22,10 @@ Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Pha
 | SS-10 | 1 | PENDING | 10-rollback.png | Terminal: kubectl rollout undo then status for gateway | A real deployment rollback completes. |
 | SS-11 | 1 | PENDING | 11-networkpolicy.png | Terminal: same external request denied in non-M5 pod and allowed in M5 | NetworkPolicy restricts internet egress to M5. |
 | SS-12 | 1 | CAPTURED | docs/evidence/phase1/member1/screenshots/02-saved-profile-desktop.png | Actual Edge capture of Compose UI after real registration and profile update to v2; mobile companion in phase1 screenshot directory | Student profile persisted and editable through real gateway/profile/PostgreSQL. |
-| SS-13 | 1 | PENDING | 13-ui-discover.png | Running UI actual Discover result list | Discover returns ranked evidence-backed ideas. |
-| SS-14 | 1+2 | PENDING | 14-ui-verdict.png | Running UI actual verdict card with six scores/gates/evidence | Verdict card exposes evidence and deterministic scoring. |
-| SS-15 | 1+2 | PENDING | 15-ui-challenge.png | Running UI actual claim challenge result | Critic rechecks a challenged claim. |
-| SS-16 | 1+2 | PENDING | 16-ui-whatif-v2.png | Running UI version 2 after applying actual what-if change | Applied what-if produces a recomputed version 2. |
+| SS-13 | 1 | CAPTURED | docs/evidence/phase3/member1/screenshots/13-ui-discover.png | Running UI actual Discover result list | Discover ranks a proposal with source-linked evidence. |
+| SS-14 | 1+2 | CAPTURED | docs/evidence/phase3/member1/screenshots/14-ui-verdict.png | Running UI actual verdict card with six abstentions, gates and evidence | M11 explains insufficient evidence without invented scores. |
+| SS-15 | 1+2 | CAPTURED | docs/evidence/phase3/member1/screenshots/15-ui-challenge.png | Running UI actual claim challenge result | M12 reports a supported source quote. |
+| SS-16 | 1+2 | CAPTURED | docs/evidence/phase3/member1/screenshots/16-ui-whatif-v2.png | Running UI version 2 after applying an idea change | Applied what-if persists version 2 and compares six dimensions. |
 | SS-17 | 1+2 | CAPTURED | docs/evidence/phase2/member1/screenshots/actual-retrieval-desktop.png | Actual updated Edge workflow with real citations, source-record date label, M11 insufficient-evidence result and six abstentions; mobile companion beside it | Missing scoring is explicit while real source citations remain visible. |
 | SS-18 | 2 | PENDING | 18-trace.png | Actual completed run trace viewer | Trace links agent and tool steps under one run. |
 | SS-19 | 2 | PENDING | 19-dashboard.png | Running AgenticOps dashboard populated with actual metrics | Dashboard shows measured agent operations. |
@@ -58,3 +64,22 @@ run kubectl --context kind-idea-p1 -n idea-validator get pods,jobs; rollout stat
 python docs/evidence/phase2/member1/reproduce_networkpolicy.py respectively. Save docs/evidence/screenshots/
 08-pods-running.png,09-rollout.png,11-networkpolicy.png using captions above. Include actual failures/history
 honestly; no simulated terminal images. SS21 awaits real human-verified >=20query metric output.
+
+## Human-supplied captures inspected on 6 December 2026
+
+| Filename in `docs/evidence/screenshots/` | Status | Caption and limit |
+|---|---|---|
+| `01-protected-main.png` | CAPTURED | Actual main protection page shows a required review, stale approval dismissal, mandatory checks and up-to-date branches. |
+| `08-pods-running.png` | CAPTURED, inspected | Actual prior deployment pod/job listing shows visible Ready project pods and completed migration jobs; does not prove Phase 3 readiness. |
+| `09-rollout.png.png` | CAPTURED, content review pending | Human-supplied rollout screen; filename retained exactly to preserve original evidence. |
+| `11-networkpolicy.png` | CAPTURED, content review pending | Human-supplied NetworkPolicy screen; no Phase 3 enforcement claim. |
+
+## Phase 3B local captures — 6 December 2026
+
+| Filename | Status | One-line caption |
+|---|---|---|
+| `docs/evidence/phase3/member1/screenshots/approval-ui.png` | CAPTURED | A student approved one bounded GitHub batch; the real request found zero new cards and preserved kb-v50. |
+
+All five Phase 3B frames came from `services/ui/scripts/capture-phase3b*.mjs` using the
+running Compose app and disposable test accounts. The displayed M11 verdict remains
+`INSUFFICIENT_EVIDENCE`; none is proof of a numeric M10 score or a fine-tuned model.

@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "idea_text": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Idea Text",
+      "type": "string"
+    },
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "reason": {
+      "enum": [
+        "clarification",
+        "whatif"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "user_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "idea_text",
+    "profile_version",
+    "reason",
+    "user_id"
+  ],
+  "title": "InternalRerunInput",
+  "type": "object"
+}

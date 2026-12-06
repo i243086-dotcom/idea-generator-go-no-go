@@ -67,6 +67,27 @@ from .models import (
     VerifyRequest,
     WhatIfSuggestion,
 )
+from .phase3 import (
+    Claim,
+    ClaimCheckRequest,
+    ClaimCheckResponse,
+    ClaimFinding,
+    DeepSearchDecision,
+    DeepSearchOutcome,
+    DiscoverInput,
+    DiscoverRequest,
+    DiscoverResponse,
+    HostedGenerateRequest,
+    HostedGenerateResponse,
+    HostedMessage,
+    IdeaProposal,
+    InternalDeepSearchDecision,
+    InternalDiscoverInput,
+    InternalRerunInput,
+    RerunInput,
+    ValidationBatchRequest,
+    ValidationBatchResponse,
+)
 
 __all__ = [
     "DIMENSIONS",
@@ -134,3 +155,9 @@ __all__ += [
 ]
 __all__ += ["NicheMembership", "NicheIndexRequest"]
 __all__ += ["CorpusInventory"]
+__all__ += [
+    "Claim", "ClaimCheckRequest", "ClaimCheckResponse", "ClaimFinding",
+    "DiscoverRequest", "DiscoverResponse", "DiscoverInput", "InternalDiscoverInput", "RerunInput", "InternalRerunInput", "DeepSearchDecision", "InternalDeepSearchDecision", "DeepSearchOutcome", "HostedGenerateRequest",
+    "HostedGenerateResponse", "HostedMessage", "IdeaProposal",
+    "ValidationBatchRequest", "ValidationBatchResponse",
+]

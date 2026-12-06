@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "profile_version": {
+      "minimum": 1,
+      "title": "Profile Version",
+      "type": "integer"
+    },
+    "query": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "user_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "profile_version",
+    "user_id"
+  ],
+  "title": "InternalDiscoverInput",
+  "type": "object"
+}

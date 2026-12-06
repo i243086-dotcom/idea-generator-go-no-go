@@ -4,6 +4,8 @@ from fastapi import APIRouter, Header, Query, Response
 
 from schemas import (
     Credentials,
+    InternalDeepSearchDecision,
+    InternalRerunInput,
     LoginResponse,
     ProfileUpdate,
     RecoveryRunPage,
@@ -53,9 +55,24 @@ def router(service: Application) -> APIRouter:
         records, next_cursor = service.recovery_runs(cursor, limit)
         return RecoveryRunPage(records=records, next_cursor=next_cursor)
 
+    @routes.get("/users/{user_id}/runs", response_model=list[RunRecord])
+    def user_runs(user_id: str) -> list[RunRecord]:
+        return service.user_runs(user_id)
+
     @routes.get("/runs/{run_id}", response_model=RunRecord)
     def get_run(run_id: str, user_id: Annotated[str, Query(min_length=1, max_length=128)]) -> RunRecord:
         return service.get_run(run_id, user_id)
+
+    @routes.post("/runs/{run_id}/versions", response_model=RunRecord, status_code=201)
+    def create_version(run_id: str, body: InternalRerunInput, response: Response,
+                       idempotency_key: Annotated[str, Header(min_length=1, max_length=128)]) -> RunRecord:
+        record, created = service.create_version(run_id, body, idempotency_key)
+        response.status_code = 201 if created else 200
+        return record
+
+    @routes.post("/runs/{run_id}/deep-search-decision")
+    def decide_deep_search(run_id: str, body: InternalDeepSearchDecision) -> dict[str, bool]:
+        return {"created": service.decide_deep_search(run_id, body)}
 
     @routes.patch("/runs/{run_id}", response_model=RunRecord)
     def patch_run(run_id: str, body: RunPatch, user_id: Annotated[str, Query(min_length=1, max_length=128)]) -> RunRecord:

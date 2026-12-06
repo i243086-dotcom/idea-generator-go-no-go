@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "approved": {
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "fetched": {
+      "default": 0,
+      "title": "Fetched",
+      "type": "integer"
+    },
+    "ingested": {
+      "default": 0,
+      "title": "Ingested",
+      "type": "integer"
+    },
+    "max_cards": {
+      "title": "Max Cards",
+      "type": "integer"
+    },
+    "reason": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approved",
+    "max_cards",
+    "reason"
+  ],
+  "title": "DeepSearchOutcome",
+  "type": "object"
+}

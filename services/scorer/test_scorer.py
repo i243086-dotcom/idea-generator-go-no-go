@@ -83,6 +83,17 @@ def test_reject_unsupported_output(change: dict[str, object]) -> None:
         parse_result(json.dumps(data), request())
 
 
+def test_missing_model_feature_echo_uses_trusted_computed_features() -> None:
+    req = request()
+    req.features = {"independent_source_groups": 3}
+    result = parse_result(valid(), req)
+    assert result.features == req.features
+    invented = json.loads(valid())
+    invented["features"] = {"invented": 5}
+    with pytest.raises(ValueError, match="features"):
+        parse_result(json.dumps(invented), req)
+
+
 def test_one_retry_then_valid() -> None:
     backend = Fake(["invalid", valid()])
     records: list[dict[str, object]] = []
@@ -130,6 +141,7 @@ def test_readiness_and_missing_artifact(tmp_path: Path) -> None:
 def test_prompt_removes_identity_and_rejects_rubric() -> None:
     req = request()
     messages = prompt(req, Path("rubrics"))
+    assert sum(len(item["content"].encode()) for item in messages) < 3500
     assert "user_id" not in messages[1]["content"]
     req.rubric_version = "unknown"
     with pytest.raises(ValueError):
@@ -147,7 +159,7 @@ def test_m5_rejects_external_or_secret_urls(url: str) -> None:
 def test_m5_adapter_native_request_and_failure() -> None:
     def handler(req: httpx.Request) -> httpx.Response:
         assert req.headers["X-Internal-Token"] == "s" * 32
-        assert json.loads(req.content)["max_output_tokens"] == 512
+        assert json.loads(req.content)["max_output_tokens"] == 768
         return httpx.Response(200, json={"text": valid(), "model": "test-hosted"})
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
@@ -156,6 +168,18 @@ def test_m5_adapter_native_request_and_failure() -> None:
     assert Scorer(local, Path("rubrics"), fallback).score(request()).model == "test-hosted"
     with pytest.raises(ValueError):
         M5Backend("http://tools/unapproved", "s" * 32)
+
+
+def test_m5_budget_rejection_has_safe_trace_code() -> None:
+    client = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(
+        429, json={"error": {"code": "hosted_global_limit", "message": "private text"}},
+    )))
+    records: list[dict[str, object]] = []
+    fallback = M5Backend("http://tools/hosted/generate", "s" * 32, approved=True, client=client)
+    result = Scorer(Fake(["bad"]), Path("rubrics"), fallback, record=records.append).score(request())
+    assert result.status == "abstained"
+    assert records[-1]["error"] == "m5_hosted_global_limit"
+    assert "private text" not in json.dumps(records)
 
 
 def test_native_http_process_without_artifact() -> None:

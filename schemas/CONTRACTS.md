@@ -50,7 +50,7 @@ Run-state proposal: queued, running, awaiting_answer, awaiting_approval, complet
 
 | ID | Endpoint | Proposed request -> response | Controls |
 |---|---|---|---|
-| API-17 | M5 POST /fetch | connector/source, URL or allowed hosted-model action, run_id, budget grant -> sanitized content/provenance or structured denial/error | allow-list, redirects, robots, cache, source rates, budgets; hosted request shape needs approval |
+| API-17 | M5 POST /fetch and /hosted/generate | named source fetch or approved `m10-fallback-proposal-v1` hosted request (run_id, messages, max 768 output tokens) -> sanitized source data or model text with measured/nullable usage | allow-list, redirects, robots, cache, free-tier gate, run/global budgets; M5 alone has external egress |
 | API-18 | M6 POST /search | query, top_k, date/source/niche filters, corpus version -> ranked EvidenceItem[], freshness, coverage | hybrid/rerank; validated citation ids |
 | API-19 | M10 POST /score | rubric/version, idea, profile context, evidence, computed features, dimension -> DimensionScore or abstention | validate, retry once, M5 hosted fallback, trace |
 | API-20 | M11 POST /verdict | idea/version/run, six scores, profile, gate facts, config/version -> Verdict | deterministic engine only |

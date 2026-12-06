@@ -135,10 +135,17 @@ async def retrieve(http: Any, run: RunRecord, kb_url: str, scouts_url: str) -> S
                 run_id=run.run_id,
                 step_id=100,
             )
-            batch = await step(
-                http, run, 11, "scout_on_demand", scouts_url + "/scout", scout, ScoutResult
-            )
-            if batch.cards:
+            try:
+                batch = await step(
+                    http, run, 11, "scout_on_demand", scouts_url + "/scout", scout, ScoutResult
+                )
+            except ServiceError as exc:
+                if exc.code != "scout_no_progress":
+                    raise
+                # A bounded source batch with no new cards is a data gap, not a
+                # failure of M2/M11/M13. M11 will decide from the empty evidence.
+                batch = None
+            if batch is not None and batch.cards:
                 ingestion = IngestRequest(run_id="ondemand_" + run.run_id, cards=batch.cards)
                 await step(
                     http, run, 12, "ingest_on_demand", kb_url + "/ingest", ingestion, IngestionRun
