@@ -57,3 +57,11 @@ def test_fixed_groq_destination():
     assert security.validate_url("https://api.groq.com/openai/v1/chat/completions")[0] == "api.groq.com"
     with pytest.raises(ServiceError):
         security.validate_url("https://api.groq.com/arbitrary")
+
+
+def test_actual_budget_reservation_caps_repeated_work(configured, monkeypatch):
+    monkeypatch.setenv('M5_HOSTED_MAX_CALLS_PER_RUN', '1')
+    assert hosted._reserve(configured.run_id, 600) == 1
+    with pytest.raises(ServiceError) as exc:
+        hosted._reserve(configured.run_id, 600)
+    assert exc.value.code == 'hosted_budget_exhausted'

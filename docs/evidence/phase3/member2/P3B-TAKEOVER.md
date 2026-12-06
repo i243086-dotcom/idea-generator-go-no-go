@@ -44,3 +44,35 @@ check actual M13 token/latency/error records. Never echo keys, dump .env or enab
 This configuration authorizes inference only, not training-label generation.
 
 Groq reference: https://console.groq.com/docs/structured-outputs and /docs/models.
+
+## Member1 genuine kb-v50 deployment and verification
+
+Run from your existing checkout with its preserved ignored secrets and volumes. Do not ingest,
+reset databases, run down -v, or replace the frozen corpus. After human review of the successor:
+
+```powershell
+git fetch origin
+git switch feat/p3b-m2-takeover
+git pull --ff-only origin feat/p3b-m2-takeover
+$env:IMAGE_TAG = (git rev-parse --short HEAD)
+docker compose build profile gateway orchestrator tools agentops ui
+docker compose up -d --no-deps profile gateway orchestrator tools agentops ui
+.\.venv\Scripts\python.exe -m scripts.smoke_phase3
+```
+
+This builds only affected application images; no ingestion or unchanged model/job builds.
+Confirm `/stats` still reports your real kb-v50 before and after smoke. The smoke creates a fresh
+test user and idea, declines search (no additional egress), verifies replay409, applies a changed
+idea, waits for real M9/M11 version2 and checks persisted version history. It does not fabricate GO.
+
+For the preserved kind cluster, load these six newly built images with
+`kind load docker-image idea-SERVICE:$env:IMAGE_TAG --name idea-p1` (replace SERVICE with each
+of profile,gateway,orchestrator,tools,agentops,ui), then update each deployment explicitly:
+`kubectl --context kind-idea-p1 -n idea-validator set image deployment/SERVICE SERVICE=idea-SERVICE:$env:IMAGE_TAG`.
+Check rollout status for each and rerun the same smoke through your existing gateway port-forward
+using SMOKE_BASE_URL. Tools' Groq env/optional secret template is in k8s/base/tools.yaml; flags remain
+disabled. Apply reviewed manifest changes without changing corpus PVCs or enabling free flags blindly.
+
+Capture actual applied-version/approval/history UI frames and sanitized smoke JSON. Full native
+deployed acceptance, Groq account entitlement and the old local KB fixture errors remain explicit
+verification dependencies, not successes inferred from unit doubles.

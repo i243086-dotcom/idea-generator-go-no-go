@@ -69,6 +69,36 @@ def main() -> None:
             "unauthorized_history": cross_user.status_code,
         }
         if run["state"] == "completed":
+            declined = http.post(base + f"/runs/{run_id}/deep-search", headers=headers,
+                                 json={"approve": False, "max_cards": 20})
+            declined.raise_for_status()
+            assert declined.json()["approved"] is False
+            repeated = http.post(base + f"/runs/{run_id}/deep-search", headers=headers,
+                                 json={"approve": False, "max_cards": 20})
+            assert repeated.status_code == 409
+            output["decline_persisted_replay_no_spend"] = True
+            changed = "student developer productivity for small university lab teams with Python skills"
+            revision = http.post(base + f"/runs/{run_id}/rerun", headers={**headers,
+                "Idempotency-Key": uuid.uuid4().hex}, json={"idea_text": changed,
+                "profile_version": version, "reason": "whatif"})
+            revision.raise_for_status()
+            revised = None
+            for _ in range(60):
+                revised_response = http.get(base + "/runs/" + revision.json()["run_id"], headers=headers)
+                revised_response.raise_for_status()
+                revised = revised_response.json()
+                if revised["state"] in ("completed", "failed"):
+                    break
+                time.sleep(1)
+            assert revised and revised["state"] == "completed", "Applied revision failed or timed out"
+            assert revised["version"] == 2 and revised["idea_id"] == run["idea_id"]
+            assert revised["result"]["version"] == 2
+            output["applied_version_two"] = {"state": revised["state"],
+                "version": revised["version"], "verdict": revised["result"]["verdict"]}
+            comparison = http.get(base + "/history", headers=headers)
+            comparison.raise_for_status()
+            assert {1, 2} <= {r["version"] for r in comparison.json() if r["idea_id"] == run["idea_id"]}
+            output["persistent_version_comparison"] = True
             whatif = http.get(base + f"/runs/{run_id}/whatif", headers=headers)
             whatif.raise_for_status()
             output["whatif_hypothetical"] = whatif.json().get("hypothetical")

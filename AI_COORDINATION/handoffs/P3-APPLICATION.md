@@ -1,5 +1,34 @@
 # Phase 3 application handoff (working record)
 
+## Member2 authorized takeover,6 December2026
+
+Preserved checkpoint6194215 and all13 interrupted files. First takeover milestonee9a49e0:
+Groq via existing M5 fixed TLS destination, authenticated internal boundary, fail-closed entitlement,
+provider JSON validation, existing SQLite budgets/rates/retries/cache/telemetry. Unknown token usage
+now canonical null rather than a masking validation failure; aggregate unknown costs/tokens stay null.
+Approval replay is blocked before any new egress; unchanged revisions rejected. Additional tests
+exercise decline/no-scout, replay409, version2 supervisor admission and actual six M9 scorer calls
+per version with real M11 recalculation. Provider/model calls are synthetic test doubles, not live
+inference. Actual Groq entitlement/key verification remains on Member1's laptop; no secret requested.
+
+Actual checks: focused tools/orchestrator/agentops/Phase3 suite45 passed; added action tests3 passed;
+six-score rerun test1 passed; latest quota/actions/runtime selection19 passed. These selections
+overlap and must not be summed as unique tests. UI TypeScript pass,12 component tests pass.
+Three new actual M2 database tests are locally SKIPPED (no TEST_DATABASE_URL), not counted passed.
+Full strict type inventory and Ruff pass after installing the missing required NumPy1.26.4.
+Manifest checker96 resources pass. Local Compose lacks application secrets and genuine kb-v50;
+no production data/secret fabricated. Previously reported8 KB fixture errors cannot be reproduced
+without isolated database resources; no assertion weakened or skipped fixture relabeled successful.
+
+Deployment instructions and live verification command: docs/evidence/phase3/member2/P3B-TAKEOVER.md.
+Expanded scripts/smoke_phase3.py verifies persisted decline, replay409 and real completed version2
+plus history comparison on Member1's actual deployment. It has NOT run against kb-v50 here.
+SS16 remains PENDING until actual applied-version screenshot. No deployment/model evidence invented.
+
+PR20 is authored by Member1. A linked Member2 successor is used for human Member1 review of takeover
+changes; no automatic approval/merge/closure of PR20. Member2 human still reviews Member1's prior
+contributions separately. Fine-tuning and Phase4 remain prohibited. This is not full runtime acceptance.
+
 Task branch: `feat/p3-application`; issue [#19](https://github.com/i243086-dotcom/idea-generator-go-no-go/issues/19). Phase 3 Stage A and the frozen kb-v50 corpus remain separate and unchanged.
 
 Tested implementation commit: `11522496099dbe12078e1ae6535bf7285b5cec07`. Draft PR [#20](https://github.com/i243086-dotcom/idea-generator-go-no-go/pull/20); personal review requested from `m-shaheer-shoaib`. At that commit, all 26 GitHub checks passed in Actions run `47613257428`, including the eight protected-main checks. This handoff is a later documentation-only record and does not claim its own commit was the tested implementation hash.

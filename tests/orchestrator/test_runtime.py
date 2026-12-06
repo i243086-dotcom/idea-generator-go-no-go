@@ -33,6 +33,39 @@ def sample_run():
         state="queued", created_at=datetime.now(timezone.utc), updated_at=datetime.now(timezone.utc))
 
 
+@pytest.mark.asyncio
+async def test_applied_revision_reruns_six_scores_and_real_m11(backend, monkeypatch):
+    from schemas import DimensionAbstention, ValidationBatchRequest
+    from services.validators import app as validators
+    monkeypatch.setattr(orch, "KB_URL", "")
+    monkeypatch.setattr(orch, "VALIDATORS_URL", "http://validators")
+    monkeypatch.setattr(validators, "TOKEN", SECRET)
+    original = backend.handle
+    scored = []
+    async def dispatch(request):
+        if request.url.path == "/validate":
+            batch = await validators.validate(ValidationBatchRequest.model_validate_json(request.content))
+            return httpx.Response(200, json=batch.model_dump(mode="json"))
+        if request.url.path == "/score":
+            from services.scorer.contracts import ScoreRequest
+            payload = ScoreRequest.model_validate_json(request.content)
+            scored.append((payload.version, payload.dimension, payload.idea_text))
+            result = DimensionAbstention(dimension=payload.dimension, rubric_version="r1",
+                reason="Synthetic transport fixture: no model", missing_evidence=["Fixture only"])
+            return httpx.Response(200, json=result.model_dump(mode="json"))
+        return original(request)
+    backend.handle = dispatch
+    await orch.execute(backend.run, SECRET)
+    assert backend.run.state == "completed" and backend.run.result.version == 1
+    backend.run = sample_run().model_copy(update={"run_id": "run_revised", "version": 2,
+        "idea_text": "Changed customer and project scope"})
+    await orch.execute(backend.run, SECRET)
+    assert backend.run.state == "completed" and backend.run.result.version == 2
+    assert len([s for s in scored if s[0] == 1]) == 6
+    assert len([s for s in scored if s[0] == 2]) == 6
+    assert all(s[2] == "Changed customer and project scope" for s in scored if s[0] == 2)
+
+
 class Backend:
     def __init__(self):
         self.run = sample_run()

@@ -96,7 +96,8 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
     if cached:
         previous = HostedGenerateResponse.model_validate_json(cached[0])
         return previous.model_copy(update={"cache_hit": True, "tokens_in": None, "tokens_out": None})
-    step = _reserve(item.run_id, item.max_output_tokens + 4000)
+    reserved_tokens = item.max_output_tokens + sum(len(m.content.encode("utf-8")) + 128 for m in item.messages)
+    step = _reserve(item.run_id, reserved_tokens)
     started = time.perf_counter()
     error: dict[str, Any] | None = None
     result: HostedGenerateResponse | None = None
@@ -131,7 +132,7 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
                     raise
                 retries = 1
                 time.sleep(6)
-                _reserve(item.run_id, item.max_output_tokens + 4000)
+                _reserve(item.run_id, reserved_tokens)
         if status == 429:
             raise ServiceError(429, "provider_quota", "Hosted model quota reached", True)
         if status != 200:

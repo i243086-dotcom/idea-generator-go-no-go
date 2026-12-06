@@ -657,7 +657,7 @@ async def deep_search(
 ) -> DeepSearchOutcome:
     auth(x_internal_token)
     run = await get_run(run_id, req.user_id, x_internal_token)
-    if not SCOUTS_URL or not KB_URL:
+    if req.approve and (not SCOUTS_URL or not KB_URL):
         raise ServiceError(503, "deep_search_unavailable", "Search services are unavailable", True)
     started = time.perf_counter()
     async with client(x_internal_token) as http:
@@ -693,6 +693,8 @@ async def deep_search(
             return DeepSearchOutcome(approved=True, max_cards=req.max_cards,
                                      reason="Approved search found no new source cards")
         added = 0
+        if len(batch.cards) > req.max_cards:
+            raise ServiceError(502, "search_budget_exceeded", "Source returned more than the approved card budget")
         if batch.cards:
             ingested = await step(http, run, 21, "approved_deep_ingest", KB_URL + "/ingest",
                                   IngestRequest(run_id="deep_" + run_id, cards=batch.cards), IngestionRun)

@@ -1,5 +1,10 @@
 # Screenshot tracker
 
+Phase3B takeover6December: SS16 stays PENDING. After deploying the reviewed takeover images,
+run scripts/smoke_phase3.py, open the completed revised run and History, and capture actual
+version1/version2 plus six dimensions. Approval/decline controls and persisted result must be
+captured separately from hypothetical what-if text. No new frame has been fabricated or marked captured.
+
 Source: every bullet of Project.md Section 6. Phase 0 captures were pending. Phase 1 uses actual headless installed Edge where supported; CAPTURED rows give their exact path, overriding the default destination. Remaining PENDING rows require real capture. A human must open the screen below, use Windows Snipping Tool (Win+Shift+S), crop credentials/private details, save the exact filename under `docs/evidence/screenshots/`, and add the listed one-line caption. Capture only actual behavior; failing runs must be real. P0 may capture only current GitHub foundation artifacts; other screens await later authorized work.
 
 | ID | Owner member | Status | Filename (destination above) | Screen / exact instruction | One-line caption |
