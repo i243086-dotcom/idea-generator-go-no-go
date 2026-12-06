@@ -1,5 +1,28 @@
 # Phase3B takeover working evidence
 
+## Execution blocker after verified milestones
+
+Milestonee9a49e0 was pushed to feat/p3-application. Follow-upaa3e592 was committed locally
+on feat/p3b-m2-takeover to allow independent human review, preserving all original history.
+Automatic approval review repeatedly timed out before launching authorized escalated commands.
+The normal sandbox can commit files, but cannot reach github.com:443 and cannot resolve the
+actual Python3.12 venv base executable (the supported escalated environment previously worked).
+Thus successor push/PR creation/latest CI and final deployed acceptance are NOT complete.
+No inference that the commands were unsafe: the review result explicitly states a deadline timeout.
+All local work is committed; actual recent targeted results19pass, UI12pass/typespass, strict97
+production sources pass. Three new DB tests locally skip; final two approval guard changes await
+execution in the working environment. Phase3B is NOT marked ready. Do not merge PR20.
+
+Human can publish the preserved successor from the real laptop terminal:
+
+```powershell
+git push -u origin feat/p3b-m2-takeover
+& 'C:\Program Files\GitHub CLI\gh.exe' pr create --base main --head feat/p3b-m2-takeover --draft --title 'Phase3B Member2 takeover: Groq and application workflows' --body-file .runtime/p3b-pr.md --reviewer i243086-dotcom
+```
+
+Resume final tests/CI and genuine deployed workflow verification after local execution access is
+restored. No fine-tuning, Phase4, human approval, live Groq result or new screenshot claimed.
+
 6 December2026. Authorized Member2 takeover of6194215 on feat/p3-application / draft PR20.
 Checkpoint and all previous contributions preserved. This working record is not acceptance.
 
