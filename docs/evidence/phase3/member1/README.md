@@ -2,6 +2,8 @@
 
 - `compose-http-smoke.json`: real local Compose HTTP flow on 6 December 2026. The script creates a random test account, saves a profile, calls Discover, completes Validate through M11, checks history and unauthorized access, replays SSE, and challenges one actual evidence quote. No credentials or private student profile are printed.
 - `targeted-pytest.txt`, `ci-scope-lint.txt`, `ci-scope-types.txt`: actual local command outputs, including skipped/error limitations where present.
+- `ci-latest.md`: 26/26 successful GitHub checks at tested implementation commit `1152249`.
+- `kubernetes-http-smoke.json` and `kubernetes-verification.md`: real port-forward workflow and positive/negative NetworkPolicy observations in the preserved kind cluster.
 - `scripts/smoke_phase3.py`: reproduction command is `.\.venv\Scripts\python.exe scripts/smoke_phase3.py` after `docker compose up -d`. It creates a new disposable test user per run.
 
 ## Screenshots to capture before submission
