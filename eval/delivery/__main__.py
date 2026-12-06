@@ -53,11 +53,32 @@ def run(command: list[str], *, data: str | None = None) -> str:
     result = subprocess.run(command, input=data, text=True, capture_output=True, timeout=1800)
     if result.returncode:
         # Never echo potentially secret Kubernetes bodies/credentials into Jenkins logs.
-        raise RuntimeError(f"{command[0]} {command[1]} failed with exit {result.returncode}")
+        detail = (
+            result.stderr[-1500:] if data is None else "request body withheld for credential safety"
+        )
+        raise RuntimeError(
+            f"{command[0]} {command[1]} failed with exit {result.returncode}: {detail}"
+        )
     return result.stdout
 
 
 def kube(*args: str, data: str | None = None) -> str:
+    if os.name == "nt":
+        # Own kind node only: bypass the broken Windows port-forwarder, never TLS verification.
+        return run(
+            [
+                "docker",
+                "exec",
+                "-i",
+                "idea-p4-control-plane",
+                "kubectl",
+                "--kubeconfig=/etc/kubernetes/admin.conf",
+                "-n",
+                NAMESPACE,
+                *args,
+            ],
+            data=data,
+        )
     return run(["kubectl", "--context", CONTEXT, "-n", NAMESPACE, *args], data=data)
 
 
@@ -115,11 +136,8 @@ def bootstrap() -> None:
     marker = json.loads(kube("get", "configmap", "phase4-owner", "-o", "json"))
     if marker.get("data", {}).get("project") != "idea-phase4":
         raise ValueError("dedicated namespace ownership marker required; provision first")
-    found = subprocess.run(
-        [binary("kubectl"), "--context", CONTEXT, "-n", NAMESPACE, "get", "secret", "app-secrets"],
-        capture_output=True,
-    )
-    if found.returncode == 0:
+    found = kube("get", "secret", "app-secrets", "--ignore-not-found", "-o", "name")
+    if found.strip():
         return
     password = secrets.token_urlsafe(32)
     body = {
@@ -134,7 +152,7 @@ def bootstrap() -> None:
             "DATABASE_URL": f"postgresql+psycopg://app:{password}@postgres:5432/idea_generator",
         },
     }
-    kube("apply", "-f", "-", data=json.dumps(body))
+    kube("create", "-f", "-", data=json.dumps(body))
 
 
 def render(registry: str, sha: str) -> list[dict[str, Any]]:

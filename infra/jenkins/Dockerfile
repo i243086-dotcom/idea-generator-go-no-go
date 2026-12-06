@@ -1,5 +1,5 @@
 FROM python:3.12.10-slim-bookworm AS python
-FROM docker:29-cli AS docker_cli
+FROM docker:29-cli@sha256:4e60c31615e83523afbb59773b25d055c0da9edcd5f80a4c6a6eebad49de1a25 AS docker_cli
 FROM jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
 USER root
 COPY --from=python /usr/local /usr/local
@@ -17,4 +17,3 @@ RUN jenkins-plugin-cli --plugins workflow-aggregator credentials-binding git pip
 COPY infra/jenkins/bootstrap.groovy /usr/share/jenkins/ref/init.groovy.d/p4-bootstrap.groovy
 COPY --from=docker_cli /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=docker_cli /usr/local/libexec/docker/cli-plugins/docker-buildx /usr/local/libexec/docker/cli-plugins/docker-buildx
-RUN jenkins-plugin-cli --plugins junit

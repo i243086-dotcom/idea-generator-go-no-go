@@ -19,6 +19,21 @@ JOBS = ("phase4-technical-success", "phase4-failure-guard")
 
 
 def start() -> None:
+    try:
+        existing = json.loads(run(["docker", "inspect", "idea-p4-jenkins"]))[0]
+    except RuntimeError:
+        existing = None
+    if existing is not None:
+        if existing["Config"].get("Labels", {}).get("project") != "idea-phase4":
+            raise ValueError("refusing to replace an unowned Jenkins container")
+        target = json.loads(run(["docker", "image", "inspect", "idea-p4-jenkins:7132b8f"]))[0]["Id"]
+        if existing["Image"] == target:
+            if not existing["State"]["Running"]:
+                run(["docker", "start", "idea-p4-jenkins"])
+            print("Owned Jenkins container already uses the current image")
+            return
+        run(["docker", "stop", "--time", "20", "idea-p4-jenkins"])
+        run(["docker", "rm", "idea-p4-jenkins"])  # retain the named home volume and credentials
     run(["docker", "volume", "create", "--label", "project=idea-phase4", "idea-p4-jenkins-home"])
     run(
         [
@@ -110,7 +125,7 @@ def job_xml() -> bytes:
     ET.SubElement(definition, "lightweight").text = "true"
     ET.SubElement(root, "triggers")
     ET.SubElement(root, "disabled").text = "false"
-    return ET.tostring(root, encoding="utf-8")
+    return str(ET.tostring(root, encoding="unicode")).encode("utf-8")
 
 
 def main() -> None:

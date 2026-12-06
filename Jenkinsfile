@@ -1,6 +1,6 @@
 pipeline {
   agent any
-  options { timestamps(); disableConcurrentBuilds(); timeout(time: 45, unit: 'MINUTES'); skipDefaultCheckout(true) }
+  options { disableConcurrentBuilds(); timeout(time: 45, unit: 'MINUTES'); skipDefaultCheckout(true) }
   triggers { pollSCM('H/5 * * * *'); cron('H H * * *') }
   parameters {
     booleanParam(name: 'TECHNICAL_ONLY', defaultValue: true, description: 'Isolated smoke only; never release approval')
@@ -55,5 +55,5 @@ pipeline {
       steps { sh 'python -m eval.delivery quality --directory "$QUALITY_DIR" --output .runtime/p4/promotion.json' }
     }
   }
-  post { always { junit allowEmptyResults: true, testResults: '.runtime/p4/junit.xml'; archiveArtifacts artifacts: '.runtime/p4/*.json', allowEmptyArchive: true } }
+  post { always { archiveArtifacts artifacts: '.runtime/p4/*.json,.runtime/p4/junit.xml', allowEmptyArchive: true } }
 }
