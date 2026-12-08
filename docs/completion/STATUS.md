@@ -55,3 +55,19 @@ No permanent source-code fix has been applied yet.
 - Updated Tool Layer deployed.
 - Updated scorer source tested but not yet deployed.
 - Real-data hosted scoring approval remains disabled.
+
+## Positive canonical scoring verification
+
+- Run ID: run_b0ee6b09a04cae16a217561d455ff9e5
+- Model: openai/gpt-oss-20b
+- Dimension: demand_pain
+- Expected score: 3/5
+- Actual score: 3/5
+- Model-reported confidence: 1.0
+- Five valid fixture citation IDs.
+- Trusted computed features preserved.
+- Backend model provenance correctly assigned.
+- Canonical validation passed.
+- Synthetic evidence only; no real-world accuracy claim.
+- Updated scorer prompt tested in an isolated process.
+- Running scorer container has not yet been updated.
