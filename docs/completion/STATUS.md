@@ -1,0 +1,41 @@
+﻿# Application Completion Status
+
+Date: 8 December 2026
+Baseline: d02710a
+Branch: fix/application-completion
+
+## Completed
+- Recovered all 16 Docker services.
+- Verified both database migration jobs.
+- Created PostgreSQL backup with completion marker.
+- Preserved 1705 cards and 1747 chunks.
+- Synchronized latest GitHub main.
+- Rebuilt and deployed AgenticOps.
+- Executed application API smoke test.
+- Verified registration, login and profile persistence.
+- Verified hosted Groq numerical inference using synthetic data.
+
+## Open defects
+- DEF-01: Weak retrieval relevance.
+- DEF-02: Generic idea generation.
+- DEF-03: Missing numerical dimension scores.
+- DEF-04: Only one recommendation in tested Discover request.
+- DEF-05: Poor verdict text formatting.
+- DEF-06: Intermittent run timestamp validation failure.
+- DEF-07: Hosted scorer fallback disabled and configuration inconsistent.
+
+## Hosted inference evidence
+Model: openai/gpt-oss-20b
+Synthetic score: 3/5
+Model-reported confidence: 0.7
+Input tokens: 156
+Output tokens: 245
+Cost: Unknown
+Canonical scoring and real-evidence accuracy remain unverified.
+
+## Next
+Verify the full scoring contract with synthetic data.
+Correct persistent configuration and readiness.
+Complete website acceptance testing.
+
+No permanent source-code fix has been applied yet.
