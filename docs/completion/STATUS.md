@@ -71,3 +71,23 @@ No permanent source-code fix has been applied yet.
 - Synthetic evidence only; no real-world accuracy claim.
 - Updated scorer prompt tested in an isolated process.
 - Running scorer container has not yet been updated.
+
+## Six-dimension synthetic scoring verification
+
+- Demand and Pain: expected 3, actual 3.
+- Competition: expected 3, actual 3.
+- Differentiation: expected 3, actual 3.
+- Feasibility: abstained.
+- Risk: expected 3, actual 3.
+- Learning: abstained.
+- All five requests in the latest batch returned canonical results.
+- Four of six dimensions achieved their expected numerical score.
+- Results are synthetic, not real-world accuracy measurements.
+
+## Additional confirmed integration gaps
+
+- DEF-08: Orchestrator supplies general features rather than
+  all rubric-specific computed features.
+- DEF-09: Estimated effort, legal/safety assessment and
+  duplicate detection facts are incomplete.
+- Real-data hosted scoring remains disabled.
