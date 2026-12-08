@@ -236,3 +236,34 @@ def test_native_http_process_without_artifact() -> None:
 def test_invalid_usage_is_not_reported_as_measured(usage: dict[str, Any]) -> None:
     with pytest.raises(ValueError):
         Generation("{}", "fixture", **usage)
+
+
+def test_abstention_preserves_null_model_and_trusted_features() -> None:
+    req = request()
+    req.features = {"independent_source_groups": 3}
+
+    response = {
+        "status": "abstained",
+        "dimension": "demand_pain",
+        "score": None,
+        "confidence": None,
+        "evidence_ids": [],
+        "missing_evidence": ["Costly workaround evidence missing"],
+        "features": {},
+        "reason": "Insufficient supporting evidence",
+        "rubric_version": "r1",
+        "model": None,
+    }
+
+    backend = Fake([json.dumps(response)])
+
+    result = Scorer(
+        backend,
+        Path("rubrics"),
+        record=lambda _: None,
+    ).score(req)
+
+    assert result.status == "abstained"
+    assert result.model is None
+    assert result.features == req.features
+    assert backend.calls == 1

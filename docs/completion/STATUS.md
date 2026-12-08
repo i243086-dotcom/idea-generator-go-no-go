@@ -39,3 +39,19 @@ Correct persistent configuration and readiness.
 Complete website acceptance testing.
 
 No permanent source-code fix has been applied yet.
+
+## Scoring improvements - 8 December 2026
+
+- Separated hosted inference and scoring approval configuration.
+- Restored persistent local hosted environment settings.
+- Configured low reasoning effort for Groq.
+- Improved canonical scoring prompt instructions.
+- Preserved null model provenance for abstentions.
+- Added an abstention regression test.
+- Tool Layer tests: 32 passed.
+- Scorer tests: 27 passed.
+- Live synthetic canonical abstention successfully validated.
+- Numerical canonical scoring remains unverified.
+- Updated Tool Layer deployed.
+- Updated scorer source tested but not yet deployed.
+- Real-data hosted scoring approval remains disabled.

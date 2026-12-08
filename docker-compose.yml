@@ -142,7 +142,7 @@ services:
       dockerfile: services/scorer/Dockerfile
     environment:
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?generate .env first}
-      M5_SCORING_CONTRACT_APPROVED: ${M5_HOSTED_ENABLED:-0}
+      M5_SCORING_CONTRACT_APPROVED: ${M5_SCORING_CONTRACT_APPROVED:-0}
       M5_SCORING_URL: http://tools:8000/hosted/generate
       SCORER_MODEL_MODE: base
     depends_on:

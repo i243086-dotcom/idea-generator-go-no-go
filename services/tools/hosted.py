@@ -138,7 +138,7 @@ def generate(item: HostedGenerateRequest) -> HostedGenerateResponse:
             destination = "https://api.groq.com/openai/v1/chat/completions"
             headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "IdeaGeneratorAcademic/3.0"}
             body = json.dumps({"model": model, "messages": [m.model_dump() for m in item.messages],
-                               "max_completion_tokens": item.max_output_tokens, "temperature": 0,
+                               "max_completion_tokens": item.max_output_tokens, "temperature": 0, "reasoning_effort": "low",
                                "response_format": {"type": "json_object"}}).encode()
         for attempt in range(2):
             try:
